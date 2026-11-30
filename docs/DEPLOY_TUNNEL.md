@@ -44,7 +44,8 @@ Khi xong, màn hình hiện địa chỉ, ví dụ `https://river-cat-blue.trycl
 | "Docker Desktop not found" hoặc chờ mãi | Mở Docker Desktop bằng tay, đợi biểu tượng cá voi đứng yên, rồi chạy lại |
 | "No address yet" | Đợi 1 phút rồi `tunnel.cmd status`; vẫn không có thì `tunnel.cmd stop` rồi `start` lại |
 | Mở địa chỉ báo lỗi 502 hoặc 1033 | App chưa khởi động xong, đợi 30 giây rồi tải lại trang |
-| Muốn đổi khóa Gemini hoặc Resend | Sửa `infra\deploy\.env`, rồi `tunnel.cmd start` lại |
+| Muốn thêm hoặc đổi khóa Resend | Bấm đúp `run\Online - Nhap khoa Resend.cmd` (link không đổi) |
+| Muốn đổi khóa Gemini | Sửa `infra\deploy\.env`, rồi `tunnel.cmd start` lại |
 | Muốn xóa sạch dữ liệu bản mạng | Hỏi lại trước khi làm: lệnh này xóa vĩnh viễn mọi tài khoản và tài liệu của bản mạng |
 
 ## Sau này muốn chạy 24/7

@@ -16,6 +16,7 @@ Có hai bản app, dữ liệu tách riêng nhau (tài khoản tạo ở bản n
 | `Online - Bat app.cmd` | Bật app, hiện địa chỉ `https://...trycloudflare.com` (đã chép vào clipboard). Lần đầu mất 5 đến 15 phút |
 | `Online - Xem dia chi.cmd` | Xem app có đang chạy không và địa chỉ hiện tại |
 | `Online - Cap quyen admin.cmd` | Hỏi email rồi cấp quyền quản trị cho tài khoản đó (phải đăng ký trước) |
+| `Online - Nhap khoa Resend.cmd` | Dán khóa Resend (dạng `re_...`) để app gửi được email. App tự áp dụng, link không đổi |
 | `Online - Tat app.cmd` | Tắt app (dữ liệu vẫn giữ) |
 
 Chi tiết và lỗi thường gặp: docs/DEPLOY_TUNNEL.md.

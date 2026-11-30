@@ -4,8 +4,9 @@
 #   tunnel.cmd stop             stop everything (data is kept)
 #   tunnel.cmd status           what is running and the current address
 #   tunnel.cmd admin you@x.com  make a registered account an admin
+#   tunnel.cmd resend           save a Resend key for emails and apply it
 param(
-    [ValidateSet("start", "stop", "status", "admin")]
+    [ValidateSet("start", "stop", "status", "admin", "resend")]
     [string]$Action = "start",
     [string]$Email = ""
 )
@@ -45,6 +46,22 @@ function Write-Utf8NoBom([string]$Path, [string]$Text) {
     [System.IO.File]::WriteAllText($Path, $Text.Replace("`r`n", "`n"), (New-Object System.Text.UTF8Encoding $false))
 }
 
+# Resend keys look like re_xxx; anything else (a stray character) is treated as "skip".
+function Read-ResendKey {
+    $secure = Read-Host "Resend API key for emails (hidden, Enter to skip)" -AsSecureString
+    $key = ([System.Net.NetworkCredential]::new("", $secure).Password).Trim().Trim('"', "'")
+    if ($key -and $key -notmatch '^re_[A-Za-z0-9_]+$') {
+        Write-Host "That does not look like a Resend key (re_...); skipped." -ForegroundColor Yellow
+        return ""
+    }
+    return $key
+}
+
+function Set-EnvValue([string]$Path, [string]$Name, [string]$Value) {
+    $lines = Get-Content $Path | ForEach-Object { if ($_ -match "^\s*$Name\s*=") { "$Name=$Value" } else { $_ } }
+    Write-Utf8NoBom $Path (($lines -join "`n") + "`n")
+}
+
 function Initialize-Settings {
     if (Test-Path $EnvFile) { return }
     Say "First run: writing settings and secrets to infra\deploy\.env (never committed)"
@@ -55,13 +72,7 @@ function Initialize-Settings {
         $secure = Read-Host "Gemini API key (hidden)" -AsSecureString
         $gemini = [System.Net.NetworkCredential]::new("", $secure).Password
     }
-    $resendSecure = Read-Host "Resend API key for emails (hidden, Enter to skip)" -AsSecureString
-    $resend = ([System.Net.NetworkCredential]::new("", $resendSecure).Password).Trim().Trim('"', "'")
-    # Resend keys look like re_xxx; anything else (a stray character) is ignored.
-    if ($resend -and $resend -notmatch '^re_[A-Za-z0-9_]+$') {
-        Write-Host "That does not look like a Resend key (re_...); skipping email. Edit infra\deploy\.env later." -ForegroundColor Yellow
-        $resend = ""
-    }
+    $resend = Read-ResendKey
 
     $text = @"
 # Written by tunnel.ps1. NEVER commit this file.
@@ -142,6 +153,19 @@ switch ($Action) {
         Invoke-Compose @("ps")
         $url = Get-TunnelUrl
         if ($url) { Write-Host "`nPublic address: $url" -ForegroundColor Cyan }
+    }
+    "resend" {
+        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (Online - Bat app)." }
+        $key = Read-ResendKey
+        if (-not $key) { throw "No key saved." }
+        Set-EnvValue $EnvFile "SMTP_PASSWORD" $key
+        Write-Host "Key saved to infra\deploy\.env."
+        if (Test-Docker) {
+            # Only the API and worker restart, so the public address stays the same.
+            Say "Restarting the API and worker with the new key"
+            Invoke-Compose @("up", "-d", "api", "worker")
+        }
+        Write-Host "`n  Done. Emails go out through Resend now (only to your own Resend email until you add a domain)." -ForegroundColor Cyan
     }
     "admin" {
         $Email = Read-Email $Email
