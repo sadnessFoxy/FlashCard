@@ -40,9 +40,11 @@ Khóa cần lấy **khi tới lát tương ứng** (agent sẽ nhắc, không l�
 - **Khóa Gemini API:** vào Google AI Studio tạo khóa, trước lát F5 (tải tài liệu, AI). Đừng dán khóa vào chat; chỉ đặt vào file `.env` của backend.
 - **Google OAuth client:** trong Google Cloud, trước lát F3 (đăng nhập Google). Làm theo **docs/SETUP_GOOGLE.md**.
 
-### Việc còn chờ bạn (cập nhật 2026-11-26)
-1. **Mở app cho người khác dùng (miễn phí, không cần thẻ):** bấm đúp `infra\deploy	unnel.cmd`, theo **docs/DEPLOY_TUNNEL.md**. Chỉ chạy khi máy bạn bật. Cần chạy 24/7 thì dùng máy ảo theo docs/DEPLOY_ORACLE.md.
-2. **Tài khoản quản trị:** đăng ký trong app rồi chạy `tunnel.cmd admin email-cua-ban` (bản đường hầm), `sudo bash infra/deploy/admin.sh email-cua-ban` (máy ảo), hoặc `make create-admin email=...` (khi lập trình).
+### Việc còn chờ bạn (cập nhật 2026-11-30)
+**Cách chạy app:** bấm đúp các file trong thư mục `run`, xem **docs/RUN_APP.md**.
+
+1. **Mở app cho người khác dùng (miễn phí, không cần thẻ):** bấm đúp `run\Online - Bat app.cmd`, theo **docs/DEPLOY_TUNNEL.md**. Chỉ chạy khi máy bạn bật. Cần chạy 24/7 thì dùng máy ảo theo docs/DEPLOY_ORACLE.md.
+2. **Tài khoản quản trị:** đăng ký trong app rồi bấm đúp `run\Online - Cap quyen admin.cmd` hoặc `run\Dev - Cap quyen admin.cmd`. Trên máy ảo thì chạy `sudo bash infra/deploy/admin.sh email-cua-ban`.
 3. **Đăng nhập Google (tùy chọn):** tạo OAuth client theo docs/SETUP_GOOGLE.md. Chưa làm thì app vẫn chạy, chỉ ẩn nút Google.
 4. **Thử bằng tài liệu thật (nên làm):** 3 đến 5 bản scan tiếng Việt thật và một file Word xuất từ Microsoft Word; báo lại chỗ đọc sai.
 5. **Đang hoãn:** xác thực hai bước cho quản trị viên, cảnh báo tự động (A6), OCR dự phòng chạy cục bộ, CI/CD (xem docs/DECISIONS.md).

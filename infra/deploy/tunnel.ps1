@@ -18,7 +18,7 @@ $RepoDir = (Resolve-Path (Join-Path $DeployDir "..\..")).Path
 $EnvFile = Join-Path $DeployDir ".env"
 $Compose = @("compose", "-f", "docker-compose.yml", "-f", "docker-compose.tunnel.yml")
 
-function Say([string]$Text) { Write-Host "`n==> $Text" -ForegroundColor Green }
+. (Join-Path $DeployDir "..\windows\common.ps1")
 
 function Invoke-Compose([string[]]$Arguments) {
     Push-Location $DeployDir
@@ -26,28 +26,6 @@ function Invoke-Compose([string[]]$Arguments) {
         & docker @Compose @Arguments
         if ($LASTEXITCODE -ne 0) { throw "docker compose $($Arguments -join ' ') failed" }
     } finally { Pop-Location }
-}
-
-function Test-Docker {
-    docker info *> $null
-    return $LASTEXITCODE -eq 0
-}
-
-function Start-DockerIfNeeded {
-    if (Test-Docker) { return }
-    Say "Starting Docker Desktop"
-    $candidates = @(
-        "$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe",
-        "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe"
-    )
-    $exe = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-    if (-not $exe) { throw "Docker Desktop not found. Open it manually, then run again." }
-    Start-Process $exe
-    for ($i = 0; $i -lt 60; $i++) {
-        if (Test-Docker) { return }
-        Start-Sleep -Seconds 3
-    }
-    throw "Docker Desktop did not start in 3 minutes."
 }
 
 function New-Secret([int]$Bytes) {
@@ -161,7 +139,7 @@ switch ($Action) {
         if ($url) { Write-Host "`nPublic address: $url" -ForegroundColor Cyan }
     }
     "admin" {
-        if (-not $Email) { throw "Usage: tunnel.cmd admin you@example.com" }
+        $Email = Read-Email $Email
         Invoke-Compose @("exec", "-T", "api", "python", "-m", "app.scripts.create_admin", $Email)
     }
 }

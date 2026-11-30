@@ -100,3 +100,6 @@ Thumbs.db
 # Server secrets written by infra/deploy/setup.sh
 infra/deploy/.env
 infra/deploy/s3.json
+
+# Window ids written by infra/windows/dev.ps1
+infra/windows/.dev-pids

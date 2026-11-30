@@ -7,7 +7,7 @@ App chạy ngay trên máy bạn (bằng Docker). Một "đường hầm" của 
 
 ## Cách dùng
 
-Mở thư mục `infra\deploy` trong dự án:
+Cách dễ nhất: bấm đúp các file `Online - ...` trong thư mục `run` (xem docs/RUN_APP.md). Hoặc dùng lệnh trong thư mục `infra\deploy`:
 
 | Việc | Cách làm |
 |---|---|
@@ -35,7 +35,7 @@ Khi xong, màn hình hiện địa chỉ, ví dụ `https://river-cat-blue.trycl
 - **Hỏi đáp:** khi thử (2026-11-30), câu trả lời vẫn hiện dần bình thường qua đường hầm. Cloudflare ghi là đường hầm miễn phí không bảo đảm kiểu truyền này, nên nếu có lúc câu trả lời hiện ra một lần ở cuối thì đó là lý do; nội dung vẫn đầy đủ.
 - **Tối đa khoảng 200 yêu cầu cùng lúc**, dư sức cho vài chục người dùng thử.
 - **Email:** chưa có tên miền thì Resend chỉ gửi tới email của bạn; người khác vẫn dùng app được (không bắt xác minh email trước khi tải tài liệu), chỉ chưa nhận thư quên mật khẩu.
-- **Dữ liệu bản này tách riêng** với dữ liệu khi bạn lập trình (`make dev`): tài khoản tạo trên bản mạng chỉ có ở bản mạng.
+- **Dữ liệu bản này tách riêng** với dữ liệu khi bạn lập trình (`run\Dev - Bat.cmd`): tài khoản tạo trên bản mạng chỉ có ở bản mạng.
 - **An toàn:** người ngoài chỉ tới được trang web của app. Database, kho file và các file khác trên máy bạn không mở ra ngoài. Cloudflare nói đường hầm miễn phí dành cho thử nghiệm, không cam kết luôn ổn định.
 
 ## Lỗi thường gặp
