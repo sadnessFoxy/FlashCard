@@ -94,7 +94,7 @@ except Exception as e:
     Push-Location $DeployDir
     try { $result = ($script | & docker @Compose exec -T api python - 2>&1) -join " " } finally { Pop-Location }
     if ($result -notmatch "GMAIL_OK") {
-        if ($result -notmatch "GMAIL_FAILED") { throw "The app is not running. Start it first (Online - Bat app)." }
+        if ($result -notmatch "GMAIL_FAILED") { throw "The app is not running. Start it first (run\1. Bat app)." }
         throw "Gmail refused. Check the address and the app password (2-Step Verification must be on)."
     }
     Write-Host "Test email sent. Gmail login works."
@@ -193,7 +193,7 @@ switch ($Action) {
         if ($url) { Write-Host "`nPublic address: $url" -ForegroundColor Cyan }
     }
     "resend" {
-        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (Online - Bat app)." }
+        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (run\1. Bat app)." }
         $key = Read-ResendKey
         if (-not $key) { throw "No key saved." }
         Set-EnvValue $EnvFile "SMTP_PASSWORD" $key
@@ -202,7 +202,7 @@ switch ($Action) {
         Write-Host "`n  Done. Emails go out through Resend now (only to your own Resend email until you add a domain)." -ForegroundColor Cyan
     }
     "gmail" {
-        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (Online - Bat app)." }
+        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (run\1. Bat app)." }
         $address = (Read-Host "Gmail address that sends the emails").Trim()
         if ($address -notmatch '^[^@\s]+@(gmail|googlemail)\.com$') { throw "Not a Gmail address." }
         $secure = Read-Host "App password, 16 letters (hidden)" -AsSecureString

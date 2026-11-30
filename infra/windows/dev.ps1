@@ -1,5 +1,5 @@
 # Run the app on this computer for development (same as "make dev").
-# Usage (or double-click the files in the run\ folder):
+# Usage (developers, from PowerShell):
 #   dev.ps1 start            services + migrations, then API, worker and web in 3 windows
 #   dev.ps1 stop             close those windows and stop the services (data is kept)
 #   dev.ps1 admin you@x.com  make a registered account an admin
@@ -109,7 +109,7 @@ switch ($Action) {
         Write-Host "  App:          http://localhost:8081  (opens in the browser by itself)" -ForegroundColor Cyan
         Write-Host "  Test mailbox: http://localhost:8025  (verification and reset codes)" -ForegroundColor Cyan
         Write-Host "  API docs:     http://localhost:8000/docs" -ForegroundColor Cyan
-        Write-Host "  Keep the 3 windows open. To stop: 'Dev - Tat' in the run folder."
+        Write-Host "  Keep the 3 windows open. To stop: dev.ps1 stop"
     }
     "stop" {
         Say "Closing the API, worker and web windows"
