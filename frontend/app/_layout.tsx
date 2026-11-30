@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 import { useEffect } from "react";
 
 import { onSessionExpired } from "../src/api/client";
+import { clearCacheWhenUserChanges, recheckWhenTabVisible } from "../src/features/auth/accountGuard";
 import { useAuthStore } from "../src/features/auth/useAuthStore";
 import "../src/i18n";
 
@@ -16,15 +17,19 @@ const queryClient = new QueryClient({
 export default function RootLayout() {
   const bootstrap = useAuthStore((s) => s.bootstrap);
   const sessionEnded = useAuthStore((s) => s.sessionEnded);
+  const recheck = useAuthStore((s) => s.recheck);
 
   useEffect(() => {
-    onSessionExpired(() => {
-      queryClient.clear(); // never show the previous user's cached data
-      sessionEnded();
-    });
+    const stopClearing = clearCacheWhenUserChanges(useAuthStore, queryClient);
+    const stopRechecking = recheckWhenTabVisible(() => void recheck());
+    onSessionExpired(sessionEnded);
     void bootstrap();
-    return () => onSessionExpired(null);
-  }, [bootstrap, sessionEnded]);
+    return () => {
+      stopClearing();
+      stopRechecking();
+      onSessionExpired(null);
+    };
+  }, [bootstrap, sessionEnded, recheck]);
 
   return (
     <QueryClientProvider client={queryClient}>

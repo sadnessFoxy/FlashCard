@@ -20,6 +20,8 @@ interface AuthState {
   /** Local-only sign-out, e.g. when refresh failed. */
   sessionEnded: () => void;
   logout: () => Promise<void>;
+  /** Ask the server who is signed in now; another browser tab may have switched accounts. */
+  recheck: () => Promise<void>;
 }
 
 /** The interface follows the language saved on the account (U10). */
@@ -28,7 +30,7 @@ function applyAccountLanguage(user: User): User {
   return user;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   status: "unknown",
   user: null,
 
@@ -52,5 +54,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: async () => {
     await logoutRequest();
     set({ status: "signedOut", user: null });
+  },
+
+  recheck: async () => {
+    try {
+      const me = await getMe();
+      if (me.id !== get().user?.id) set({ status: "signedIn", user: applyAccountLanguage(me) });
+    } catch (error) {
+      if (error instanceof ApiError && error.isUnauthorized) set({ status: "signedOut", user: null });
+    }
   },
 }));
