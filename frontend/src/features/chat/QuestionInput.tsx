@@ -1,8 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { StyleSheet, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 
-import { Button } from "../../components/ui/Button";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Icon } from "../../components/ui/Icon";
+import { colors, fontSize, spacing } from "../../theme/tokens";
 
 export const MAX_QUESTION_CHARS = 2000;
 
@@ -18,6 +24,7 @@ export function QuestionInput({
   busy: boolean;
 }) {
   const { t } = useTranslation();
+  const disabled = busy || value.trim().length === 0;
   return (
     <View style={styles.row}>
       <TextInput
@@ -32,13 +39,25 @@ export function QuestionInput({
         accessibilityLabel={t("chat.placeholder")}
         testID="chat-input"
       />
-      <Button
-        label={t("chat.send")}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("chat.send")}
+        accessibilityState={{ disabled, busy }}
         onPress={onSend}
-        loading={busy}
-        disabled={busy || value.trim().length === 0}
+        disabled={disabled}
+        style={({ pressed }) => [
+          styles.send,
+          disabled && styles.sendDisabled,
+          pressed && styles.sendPressed,
+        ]}
         testID="chat-send"
-      />
+      >
+        {busy ? (
+          <ActivityIndicator color={colors.onPrimary} />
+        ) : (
+          <Icon name="send" size={22} color={colors.onPrimary} />
+        )}
+      </Pressable>
     </View>
   );
 }
@@ -47,15 +66,25 @@ const styles = StyleSheet.create({
   row: { alignItems: "flex-end", flexDirection: "row", gap: spacing.sm },
   input: {
     backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    borderWidth: 1,
+    borderColor: colors.inputBorder,
+    borderRadius: 24,
+    borderWidth: 1.5,
     color: colors.text,
     flex: 1,
     fontSize: fontSize.md,
     maxHeight: 140,
-    minHeight: 46,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    minHeight: 48,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 13,
   },
+  send: {
+    alignItems: "center",
+    backgroundColor: colors.primary,
+    borderRadius: 24,
+    height: 48,
+    justifyContent: "center",
+    width: 48,
+  },
+  sendDisabled: { opacity: 0.5 },
+  sendPressed: { backgroundColor: colors.primaryPressed },
 });

@@ -105,14 +105,6 @@ export function ChatTab({ spaceId, initialConversationId }: Props) {
   return (
     <View style={styles.container} testID="chat-tab">
       <View style={styles.toolbar}>
-        <Text style={styles.muted} testID="chat-quota">
-          {usage.data
-            ? t("chat.quota", {
-                remaining: usage.data.remaining,
-                limit: usage.data.daily_limit,
-              })
-            : " "}
-        </Text>
         <View style={styles.toolbarLinks}>
           <Link
             label={t("chat.history")}
@@ -198,6 +190,14 @@ export function ChatTab({ spaceId, initialConversationId }: Props) {
         </Text>
       ) : null}
 
+      <Text style={styles.quota} testID="chat-quota">
+        {usage.data
+          ? t("chat.quota", {
+              remaining: usage.data.remaining,
+              limit: usage.data.daily_limit,
+            })
+          : " "}
+      </Text>
       <QuestionInput
         value={draft}
         onChange={setDraft}
@@ -234,14 +234,20 @@ function Link({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, gap: spacing.md, minHeight: 420 },
+  container: {
+    flex: 1,
+    gap: spacing.md,
+    minHeight: 420,
+    paddingBottom: spacing.md,
+  },
   center: { alignItems: "center", padding: spacing.xl },
   empty: {
     alignItems: "center",
+    backgroundColor: colors.surface,
     borderColor: colors.border,
     borderRadius: radius.lg,
     borderStyle: "dashed",
-    borderWidth: 1,
+    borderWidth: 1.5,
     gap: spacing.sm,
     padding: spacing.xxl,
   },
@@ -251,7 +257,12 @@ const styles = StyleSheet.create({
   toolbar: {
     alignItems: "center",
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
+  },
+  quota: {
+    color: colors.textMuted,
+    fontSize: fontSize.xs,
+    textAlign: "center",
   },
   toolbarLinks: { flexDirection: "row", gap: spacing.lg },
   messages: { flex: 1 },

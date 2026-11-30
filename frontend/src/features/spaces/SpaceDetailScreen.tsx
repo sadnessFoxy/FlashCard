@@ -1,17 +1,13 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/errors";
 import { Button } from "../../components/ui/Button";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { IconButton } from "../../components/ui/IconButton";
+import { SegmentedTabs } from "../../components/ui/SegmentedTabs";
+import { colors, fontSize, spacing } from "../../theme/tokens";
 import { ChatTab } from "../chat/ChatTab";
 import { DocumentsTab } from "../documents/DocumentsTab";
 import { DecksTab } from "../flashcards/DecksTab";
@@ -46,6 +42,7 @@ export function SpaceDetailScreen({ id, initialTab, conversationId }: Props) {
   }, [initialTab, conversationId]);
   const [renaming, setRenaming] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const backToList = () => router.replace("/spaces");
 
@@ -76,47 +73,60 @@ export function SpaceDetailScreen({ id, initialTab, conversationId }: Props) {
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityRole="link" onPress={backToList}>
-        <Text style={styles.link}>{t("spaces.backToList")}</Text>
-      </Pressable>
-
-      <View style={styles.header}>
+      <View style={styles.topBar}>
+        <IconButton
+          icon="chevronLeft"
+          label={t("spaces.backToList")}
+          onPress={backToList}
+          testID="space-back"
+        />
         <Text
           style={styles.title}
           accessibilityRole="header"
+          numberOfLines={1}
           testID="space-title"
         >
           {space.data.name}
         </Text>
-        <View style={styles.headerActions}>
+        <IconButton
+          icon="more"
+          label={t("spaces.options")}
+          onPress={() => setMenuOpen((v) => !v)}
+          testID="space-options"
+        />
+      </View>
+
+      {menuOpen ? (
+        <View style={styles.menu} testID="space-menu">
           <Button
             label={t("spaces.rename")}
             variant="secondary"
-            onPress={() => setRenaming(true)}
+            icon="edit"
+            onPress={() => {
+              setMenuOpen(false);
+              setRenaming(true);
+            }}
           />
           <Button
             label={t("common.delete")}
             variant="danger"
-            onPress={() => setDeleting(true)}
+            icon="trash"
+            onPress={() => {
+              setMenuOpen(false);
+              setDeleting(true);
+            }}
           />
         </View>
-      </View>
+      ) : null}
 
-      <View style={styles.tabs} accessibilityRole="tablist">
-        {TABS.map((key) => (
-          <Pressable
-            key={key}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: tab === key }}
-            onPress={() => setTab(key)}
-            style={[styles.tab, tab === key && styles.tabActive]}
-          >
-            <Text style={[styles.tabText, tab === key && styles.tabTextActive]}>
-              {t(`spaces.tabs.${key}`)}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <SegmentedTabs
+        options={TABS.map((key) => ({
+          value: key,
+          label: t(`spaces.tabs.${key}`),
+        }))}
+        value={tab}
+        onChange={setTab}
+      />
 
       {tab === "documents" ? (
         <DocumentsTab spaceId={id} />
@@ -155,9 +165,10 @@ const styles = StyleSheet.create({
   container: {
     alignSelf: "center",
     flex: 1,
-    gap: spacing.lg,
+    gap: spacing.md,
     maxWidth: 720,
-    padding: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
     width: "100%",
   },
   center: {
@@ -167,32 +178,23 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  header: { flexWrap: "wrap", gap: spacing.md },
-  headerActions: { flexDirection: "row", gap: spacing.md },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
+  topBar: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: spacing.sm,
+    justifyContent: "space-between",
+  },
+  title: {
+    color: colors.text,
+    flex: 1,
+    fontSize: fontSize.lg,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  menu: { flexDirection: "row", gap: spacing.md, justifyContent: "flex-end" },
   muted: {
     color: colors.textMuted,
     fontSize: fontSize.md,
     textAlign: "center",
   },
-  tabs: {
-    backgroundColor: colors.border,
-    borderRadius: radius.md,
-    flexDirection: "row",
-    padding: 3,
-  },
-  tab: {
-    alignItems: "center",
-    borderRadius: radius.sm,
-    flex: 1,
-    paddingVertical: spacing.sm,
-  },
-  tabActive: { backgroundColor: colors.surface },
-  tabText: {
-    color: colors.textMuted,
-    fontSize: fontSize.sm,
-    fontWeight: "600",
-  },
-  tabTextActive: { color: colors.text },
 });

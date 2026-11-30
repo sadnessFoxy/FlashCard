@@ -1,8 +1,10 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Icon, type IconName } from "./Icon";
 
-type Variant = "primary" | "secondary" | "danger";
+/** primary: filled teal; outline: teal border; secondary: neutral border; danger: filled red. */
+type Variant = "primary" | "outline" | "secondary" | "danger";
 
 interface Props {
   label: string;
@@ -10,13 +12,29 @@ interface Props {
   loading?: boolean;
   disabled?: boolean;
   variant?: Variant;
+  icon?: IconName;
   testID?: string;
 }
 
-const FILLED: Record<Variant, boolean> = {
-  primary: true,
-  secondary: false,
-  danger: true,
+const LOOK: Record<Variant, { box: object; text: string }> = {
+  primary: { box: { backgroundColor: colors.primary }, text: colors.onPrimary },
+  outline: {
+    box: {
+      backgroundColor: colors.surface,
+      borderColor: colors.primary,
+      borderWidth: 1.5,
+    },
+    text: colors.primary,
+  },
+  secondary: {
+    box: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+    },
+    text: colors.text,
+  },
+  danger: { box: { backgroundColor: colors.danger }, text: colors.onPrimary },
 };
 
 export function Button({
@@ -25,10 +43,11 @@ export function Button({
   loading = false,
   disabled = false,
   variant = "primary",
+  icon,
   testID,
 }: Props) {
   const inactive = disabled || loading;
-  const filled = FILLED[variant];
+  const look = LOOK[variant];
   return (
     <Pressable
       accessibilityRole="button"
@@ -38,26 +57,18 @@ export function Button({
       testID={testID}
       style={({ pressed }) => [
         styles.base,
-        variant === "primary"
-          ? styles.primary
-          : variant === "danger"
-            ? styles.danger
-            : styles.secondary,
+        look.box,
         pressed && styles.pressed,
         inactive && styles.inactive,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={filled ? colors.onPrimary : colors.primary} />
+        <ActivityIndicator color={look.text} />
       ) : (
-        <Text
-          style={[
-            styles.label,
-            filled ? styles.labelFilled : styles.labelOutline,
-          ]}
-        >
-          {label}
-        </Text>
+        <>
+          {icon ? <Icon name={icon} size={18} color={look.text} /> : null}
+          <Text style={[styles.label, { color: look.text }]}>{label}</Text>
+        </>
       )}
     </Pressable>
   );
@@ -67,20 +78,13 @@ const styles = StyleSheet.create({
   base: {
     alignItems: "center",
     borderRadius: radius.md,
+    flexDirection: "row",
+    gap: spacing.sm,
     justifyContent: "center",
     minHeight: 48,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: 18,
   },
-  primary: { backgroundColor: colors.primary },
-  secondary: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-  },
-  danger: { backgroundColor: colors.danger },
   pressed: { opacity: 0.85 },
-  inactive: { opacity: 0.6 },
+  inactive: { opacity: 0.55 },
   label: { fontSize: fontSize.md, fontWeight: "600" },
-  labelFilled: { color: colors.onPrimary },
-  labelOutline: { color: colors.text },
 });

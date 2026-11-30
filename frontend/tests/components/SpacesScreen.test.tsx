@@ -229,7 +229,8 @@ describe("SpaceDetailScreen", () => {
     remove.mockResolvedValue(undefined);
     renderWithQuery(<SpaceDetailScreen id="a" />);
 
-    fireEvent.press(await screen.findByText("Xóa"));
+    fireEvent.press(await screen.findByTestId("space-options"));
+    fireEvent.press(screen.getByText("Xóa"));
     fireEvent.press(screen.getByTestId("space-delete-confirm"));
 
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/spaces"));

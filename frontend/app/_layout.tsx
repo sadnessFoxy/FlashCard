@@ -1,11 +1,32 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 
 import { onSessionExpired } from "../src/api/client";
-import { clearCacheWhenUserChanges, recheckWhenTabVisible } from "../src/features/auth/accountGuard";
+import {
+  clearCacheWhenUserChanges,
+  recheckWhenTabVisible,
+} from "../src/features/auth/accountGuard";
 import { useAuthStore } from "../src/features/auth/useAuthStore";
 import "../src/i18n";
+import { installAppFont } from "../src/theme/fonts";
+import { colors } from "../src/theme/tokens";
+
+installAppFont();
+
+// Navigation containers use the app's paper background instead of the default grey.
+const navigationTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: colors.background,
+    card: colors.surface,
+    border: colors.border,
+    primary: colors.primary,
+    text: colors.text,
+  },
+};
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,8 +53,15 @@ export default function RootLayout() {
   }, [bootstrap, sessionEnded, recheck]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }} />
-    </QueryClientProvider>
+    <ThemeProvider value={navigationTheme}>
+      <QueryClientProvider client={queryClient}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        />
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

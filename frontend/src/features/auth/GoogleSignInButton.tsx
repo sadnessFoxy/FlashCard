@@ -51,7 +51,8 @@ function GoogleButton({ onSignedIn, onError }: Props) {
   return (
     <Button
       label={t("auth.google.button")}
-      variant="secondary"
+      variant="outline"
+      icon="globe"
       onPress={() => void prompt()}
       disabled={!request}
       loading={busy}

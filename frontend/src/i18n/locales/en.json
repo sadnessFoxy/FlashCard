@@ -144,7 +144,8 @@
       "nameRequired": "Enter a space name",
       "nameTooLong": "At most {{max}} characters",
       "nameTaken": "You already have a space with this name"
-    }
+    },
+    "options": "Space options"
   },
   "splash": {
     "unreachable": "Can't reach the server. Check your connection and try again."

@@ -12,6 +12,8 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { Button } from "../../components/ui/Button";
+import { Icon, LogoMark } from "../../components/ui/Icon";
+import { SegmentedTabs } from "../../components/ui/SegmentedTabs";
 import { TextField } from "../../components/ui/TextField";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { login, register } from "./api";
@@ -98,29 +100,25 @@ export function LoginScreen() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.title} accessibilityRole="header">
-          {t("common.appName")}
-        </Text>
-        <Text style={styles.subtitle}>{t("auth.tagline")}</Text>
-
-        <View style={styles.tabs} accessibilityRole="tablist">
-          {(["login", "register"] as const).map((m) => (
-            <Pressable
-              key={m}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: mode === m }}
-              onPress={() => switchMode(m)}
-              style={[styles.tab, mode === m && styles.tabActive]}
-              testID={`auth-tab-${m}`}
-            >
-              <Text
-                style={[styles.tabText, mode === m && styles.tabTextActive]}
-              >
-                {t(m === "login" ? "auth.login" : "auth.register")}
-              </Text>
-            </Pressable>
-          ))}
+        <View style={styles.brand}>
+          <LogoMark size={44} />
+          <View>
+            <Text style={styles.title} accessibilityRole="header">
+              {t("common.appName")}
+            </Text>
+            <Text style={styles.subtitle}>{t("auth.tagline")}</Text>
+          </View>
         </View>
+
+        <SegmentedTabs
+          options={(["login", "register"] as const).map((m) => ({
+            value: m,
+            label: t(m === "login" ? "auth.login" : "auth.register"),
+          }))}
+          value={mode}
+          onChange={switchMode}
+          testID="auth-tab"
+        />
 
         <View style={styles.form}>
           <TextField
@@ -132,6 +130,7 @@ export function LoginScreen() {
             keyboardType="email-address"
             inputMode="email"
             error={fieldErrors.email}
+            icon="mail"
             testID="auth-email"
           />
           <TextField
@@ -143,6 +142,7 @@ export function LoginScreen() {
             }
             secureToggle={toggle}
             error={fieldErrors.password}
+            icon="lock"
             testID="auth-password"
           />
           {mode === "register" && (
@@ -153,6 +153,7 @@ export function LoginScreen() {
               autoComplete="new-password"
               secureToggle={toggle}
               error={fieldErrors.confirm}
+              icon="lock"
               testID="auth-confirm"
             />
           )}
@@ -161,7 +162,12 @@ export function LoginScreen() {
           )}
 
           {formError && (
-            <View style={styles.formError} testID="auth-form-error">
+            <View
+              style={styles.formError}
+              accessibilityRole="alert"
+              testID="auth-form-error"
+            >
+              <Icon name="alert" size={20} color={colors.danger} />
               <Text style={styles.formErrorText}>{formError}</Text>
             </View>
           )}
@@ -200,46 +206,40 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     gap: spacing.lg,
     maxWidth: 420,
-    padding: spacing.xl,
-    paddingTop: spacing.xxl * 2,
+    paddingHorizontal: spacing.lg + 4,
+    paddingBottom: spacing.xl,
+    paddingTop: 36,
     width: "100%",
   },
-  title: {
-    color: colors.text,
-    fontSize: fontSize.xl,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: fontSize.md,
-    textAlign: "center",
-  },
-  tabs: {
-    backgroundColor: colors.border,
-    borderRadius: radius.md,
-    flexDirection: "row",
-    padding: 3,
-  },
-  tab: {
+  brand: {
     alignItems: "center",
-    borderRadius: radius.sm,
-    flex: 1,
-    paddingVertical: spacing.sm,
+    flexDirection: "row",
+    gap: spacing.md,
+    marginBottom: spacing.sm,
   },
-  tabActive: { backgroundColor: colors.surface },
-  tabText: {
-    color: colors.textMuted,
-    fontSize: fontSize.md,
-    fontWeight: "600",
+  title: {
+    color: colors.primaryPressed,
+    fontSize: 26,
+    fontWeight: "700",
+    letterSpacing: -0.3,
   },
-  tabTextActive: { color: colors.text },
+  subtitle: { color: colors.textMuted, fontSize: 14 },
   form: { gap: spacing.lg },
   hint: { color: colors.textMuted, fontSize: fontSize.sm },
   formError: {
+    alignItems: "flex-start",
     backgroundColor: colors.dangerBg,
     borderRadius: radius.md,
-    padding: spacing.md,
+    flexDirection: "row",
+    gap: 10,
+    paddingHorizontal: 14,
+    paddingVertical: spacing.md,
   },
-  formErrorText: { color: colors.danger, fontSize: fontSize.md },
+  formErrorText: {
+    color: colors.danger,
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "500",
+    lineHeight: 20,
+  },
 });

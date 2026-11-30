@@ -1,37 +1,28 @@
-import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { fontSize } from "../../theme/tokens";
+import { Badge } from "../../components/ui/Badge";
+import type { IconName } from "../../components/ui/Icon";
+import type { Tone } from "../../theme/tokens";
 import type { DocumentStatus } from "./api";
 
-const COLORS: Record<DocumentStatus, { fg: string; bg: string }> = {
-  UPLOADED: { fg: "#1e40af", bg: "#dbeafe" },
-  QUEUED: { fg: "#1e40af", bg: "#dbeafe" },
-  PROCESSING: { fg: "#1e40af", bg: "#dbeafe" },
-  READY: { fg: "#166534", bg: "#dcfce7" },
-  FAILED: { fg: "#991b1b", bg: "#fee2e2" },
-  PAUSED_QUOTA: { fg: "#92400e", bg: "#fef3c7" },
-  DELETING: { fg: "#4b5563", bg: "#f3f4f6" },
+const LOOK: Record<DocumentStatus, { tone: Tone; icon?: IconName }> = {
+  UPLOADED: { tone: "primary" },
+  QUEUED: { tone: "primary" },
+  PROCESSING: { tone: "primary" },
+  READY: { tone: "success", icon: "check" },
+  FAILED: { tone: "danger", icon: "alert" },
+  PAUSED_QUOTA: { tone: "warning", icon: "clock" },
+  DELETING: { tone: "neutral" },
 };
 
 export function StatusBadge({ status }: { status: DocumentStatus }) {
   const { t } = useTranslation();
-  const c = COLORS[status];
+  const { tone, icon } = LOOK[status];
   return (
-    <View style={[styles.badge, { backgroundColor: c.bg }]}>
-      <Text style={[styles.text, { color: c.fg }]}>
-        {t(`documents.status.${status}`)}
-      </Text>
-    </View>
+    <Badge
+      label={t(`documents.status.${status}`)}
+      tone={tone}
+      {...(icon ? { icon } : {})}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  badge: {
-    alignSelf: "flex-start",
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  text: { fontSize: fontSize.sm, fontWeight: "600" },
-});

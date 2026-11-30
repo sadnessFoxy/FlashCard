@@ -12,7 +12,8 @@ import { useTranslation } from "react-i18next";
 
 import { Dialog } from "../../components/feedback/Dialog";
 import { Button } from "../../components/ui/Button";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Icon } from "../../components/ui/Icon";
+import { colors, fontSize, radius, shadow, spacing } from "../../theme/tokens";
 import { uuidv4 } from "../../utils/uuid";
 import {
   SUPPORTED_MIME_TYPES,
@@ -47,9 +48,12 @@ function DocumentRow({ doc }: { doc: DocumentItem }) {
           params: { documentId: doc.id },
         })
       }
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       testID={`document-${doc.id}`}
     >
+      <View style={styles.docIcon}>
+        <Icon name="document" size={22} color={colors.textMuted} />
+      </View>
       <View style={styles.rowText}>
         <Text style={styles.rowTitle} numberOfLines={2}>
           {doc.filename}
@@ -160,18 +164,6 @@ export function DocumentsTab({ spaceId }: { spaceId: string }) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.toolbar}>
-        <Text style={styles.muted} testID="documents-count">
-          {t("documents.count", { count: total_documents, max: max_documents })}
-        </Text>
-        <Button
-          label={t("documents.upload")}
-          onPress={startUpload}
-          loading={upload.isPending}
-          disabled={atLimit || consent.isPending}
-          testID="documents-upload"
-        />
-      </View>
       {atLimit && (
         <Text style={styles.muted}>
           {t("documents.errors.limit", { max: max_documents })}
@@ -206,6 +198,20 @@ export function DocumentsTab({ spaceId }: { spaceId: string }) {
         </View>
       )}
 
+      <View style={styles.footer}>
+        <Text style={styles.count} testID="documents-count">
+          {t("documents.count", { count: total_documents, max: max_documents })}
+        </Text>
+        <Button
+          label={t("documents.upload")}
+          icon="upload"
+          onPress={startUpload}
+          loading={upload.isPending}
+          disabled={atLimit || consent.isPending}
+          testID="documents-upload"
+        />
+      </View>
+
       <Dialog
         visible={askConsent}
         title={t("documents.consent.title")}
@@ -232,11 +238,12 @@ export function DocumentsTab({ spaceId }: { spaceId: string }) {
 }
 
 const styles = StyleSheet.create({
-  container: { gap: spacing.md },
-  toolbar: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
+  container: { gap: spacing.md, paddingBottom: spacing.md },
+  footer: { gap: spacing.sm, marginTop: spacing.sm },
+  count: {
+    color: colors.textMuted,
+    fontSize: fontSize.xs,
+    textAlign: "center",
   },
   center: {
     alignItems: "center",
@@ -246,7 +253,7 @@ const styles = StyleSheet.create({
   emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   body: { color: colors.text, fontSize: fontSize.md, lineHeight: 22 },
-  list: { gap: spacing.sm },
+  list: { gap: 10 },
   row: {
     alignItems: "center",
     backgroundColor: colors.surface,
@@ -255,9 +262,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: "row",
     gap: spacing.md,
-    padding: spacing.lg,
+    padding: spacing.md,
+    ...shadow,
   },
-  rowText: { flex: 1, gap: spacing.xs },
+  rowPressed: { backgroundColor: colors.surfaceSubtle },
+  docIcon: {
+    alignItems: "center",
+    backgroundColor: colors.surfaceSubtle,
+    borderRadius: radius.sm + 2,
+    height: 44,
+    justifyContent: "center",
+    width: 44,
+  },
+  rowText: { flex: 1, gap: 2 },
   rowTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: "600" },
   errorBox: {
     backgroundColor: colors.dangerBg,

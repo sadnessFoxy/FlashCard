@@ -49,14 +49,13 @@ export function ChipGroup({
 const styles = StyleSheet.create({
   row: { gap: spacing.sm },
   chip: {
-    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 999,
-    borderWidth: 1,
     maxWidth: 240,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    paddingVertical: 6,
   },
-  chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-  text: { color: colors.text, fontSize: fontSize.sm },
-  textOn: { color: colors.onPrimary },
+  chipOn: { backgroundColor: colors.primarySoft },
+  text: { color: colors.neutralText, fontSize: fontSize.sm, fontWeight: "600" },
+  textOn: { color: colors.primary },
 });

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Icon, LogoMark } from "../../components/ui/Icon";
+import { colors, fontSize, radius, shadow, spacing } from "../../theme/tokens";
 import type { Citation, Message } from "./api";
 import { pagesLabel } from "./labels";
 
@@ -30,26 +31,30 @@ export function AnswerBubble(props: AnswerProps) {
   const canMakeCards =
     props.onMakeCards && props.mode === "answer" && props.status === "complete";
   return (
-    <View style={[styles.bubble, styles.answer]} testID="chat-answer">
-      <AnswerBody {...props} />
-      {showChips ? (
-        <CitationChips
-          citations={props.citations}
-          onOpen={props.onOpenCitation}
-        />
-      ) : null}
-      {canMakeCards ? (
-        <Pressable
-          accessibilityRole="button"
-          onPress={props.onMakeCards}
-          style={styles.makeCards}
-          testID="answer-make-cards"
-        >
-          <Text style={styles.makeCardsText}>
-            {t("cards.fromAnswerAction")}
-          </Text>
-        </Pressable>
-      ) : null}
+    <View style={styles.answerRow}>
+      <LogoMark size={28} />
+      <View style={[styles.bubble, styles.answer]} testID="chat-answer">
+        <AnswerBody {...props} />
+        {showChips ? (
+          <CitationChips
+            citations={props.citations}
+            onOpen={props.onOpenCitation}
+          />
+        ) : null}
+        {canMakeCards ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={props.onMakeCards}
+            style={styles.makeCards}
+            testID="answer-make-cards"
+          >
+            <Icon name="cards" size={14} color={colors.primary} />
+            <Text style={styles.makeCardsText}>
+              {t("cards.fromAnswerAction")}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -121,6 +126,7 @@ function CitationChips({
           accessibilityRole="button"
           testID={`citation-${c.index}`}
         >
+          <Icon name="document" size={14} color={colors.primary} />
           <Text style={styles.chipText} numberOfLines={1}>
             [{c.index}] {c.document_name} · {pagesLabel(c, t)}
           </Text>
@@ -131,21 +137,28 @@ function CitationChips({
 }
 
 const styles = StyleSheet.create({
-  bubble: { borderRadius: radius.lg, gap: spacing.sm, padding: spacing.md },
+  bubble: { gap: spacing.sm, paddingHorizontal: 15, paddingVertical: 11 },
   user: {
     alignSelf: "flex-end",
     backgroundColor: colors.primary,
-    maxWidth: "85%",
+    borderRadius: radius.lg,
+    borderBottomRightRadius: 4,
+    maxWidth: "82%",
   },
-  userText: { color: colors.onPrimary, fontSize: fontSize.md },
+  userText: { color: colors.onPrimary, fontSize: fontSize.md, lineHeight: 22 },
+  answerRow: { alignItems: "flex-start", flexDirection: "row", gap: 10 },
   answer: {
-    alignSelf: "flex-start",
     backgroundColor: colors.surface,
     borderColor: colors.border,
+    borderRadius: radius.lg,
+    borderTopLeftRadius: 4,
     borderWidth: 1,
-    maxWidth: "95%",
+    flex: 1,
+    paddingHorizontal: 14,
+    paddingVertical: spacing.md,
+    ...shadow,
   },
-  text: { color: colors.text, fontSize: fontSize.md, lineHeight: 22 },
+  text: { color: colors.text, fontSize: fontSize.md, lineHeight: 24 },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   notice: {
     color: colors.textMuted,
@@ -153,9 +166,8 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
   },
   passage: {
-    borderColor: colors.border,
+    backgroundColor: colors.surfaceSubtle,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: spacing.xs,
     padding: spacing.sm,
   },
@@ -164,18 +176,30 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     fontWeight: "600",
   },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 2 },
   chip: {
-    backgroundColor: colors.background,
-    borderColor: colors.border,
+    alignItems: "center",
+    backgroundColor: colors.primarySoft,
     borderRadius: radius.sm,
-    borderWidth: 1,
+    flexDirection: "row",
+    gap: 6,
     maxWidth: 260,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
+    minHeight: 32,
+    paddingHorizontal: 10,
   },
-  chipText: { color: colors.primary, fontSize: fontSize.sm },
-  makeCards: { alignSelf: "flex-end" },
+  chipText: {
+    color: colors.primary,
+    flexShrink: 1,
+    fontSize: 12.5,
+    fontWeight: "600",
+  },
+  makeCards: {
+    alignItems: "center",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    gap: 6,
+    minHeight: 32,
+  },
   makeCardsText: {
     color: colors.primary,
     fontSize: fontSize.sm,

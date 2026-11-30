@@ -11,7 +11,16 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { Button } from "../../components/ui/Button";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Card } from "../../components/ui/Card";
+import { Icon } from "../../components/ui/Icon";
+import {
+  colors,
+  fontSize,
+  radius,
+  spacing,
+  tones,
+  type Tone,
+} from "../../theme/tokens";
 import type { Space } from "./api";
 import {
   useCreateSpace,
@@ -21,6 +30,19 @@ import {
 } from "./hooks";
 import { VerifyEmailBanner } from "../auth/VerifyEmailBanner";
 import { DeleteSpaceDialog, SpaceNameDialog } from "./SpaceDialogs";
+
+const SPACE_TONES: Tone[] = ["primary", "amber", "indigo"];
+
+/** Tinted folder tile; the tint rotates so neighbouring spaces look different. */
+function SpaceIcon({ index }: { index: number }) {
+  const { bg, fg } =
+    tones[SPACE_TONES[index % SPACE_TONES.length] ?? "primary"];
+  return (
+    <View style={[styles.spaceIcon, { backgroundColor: bg }]}>
+      <Icon name="folder" size={24} color={fg} />
+    </View>
+  );
+}
 
 export function SpacesScreen() {
   const { t, i18n } = useTranslation();
@@ -74,8 +96,8 @@ export function SpacesScreen() {
         data={spaces.data}
         keyExtractor={(s) => s.id}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <View style={styles.card} testID={`space-${item.id}`}>
+        renderItem={({ item, index }) => (
+          <Card style={styles.card} testID={`space-${item.id}`}>
             <Pressable
               accessibilityRole="link"
               onPress={() =>
@@ -86,12 +108,16 @@ export function SpacesScreen() {
               }
               style={styles.cardMain}
             >
-              <Text style={styles.cardTitle} numberOfLines={2}>
-                {item.name}
-              </Text>
-              <Text style={styles.muted}>
-                {t("spaces.updatedAt", { date: formatDate(item.updated_at) })}
-              </Text>
+              <SpaceIcon index={index} />
+              <View style={styles.cardText}>
+                <Text style={styles.cardTitle} numberOfLines={2}>
+                  {item.name}
+                </Text>
+                <Text style={styles.meta}>
+                  {t("spaces.updatedAt", { date: formatDate(item.updated_at) })}
+                </Text>
+              </View>
+              <Icon name="chevronRight" size={20} color={colors.textMuted} />
             </Pressable>
             <View style={styles.cardActions}>
               <Pressable
@@ -109,7 +135,7 @@ export function SpacesScreen() {
                 <Text style={styles.linkDanger}>{t("common.delete")}</Text>
               </Pressable>
             </View>
-          </View>
+          </Card>
         )}
       />
     );
@@ -118,20 +144,20 @@ export function SpacesScreen() {
   return (
     <View style={styles.container}>
       <VerifyEmailBanner />
-      <View style={styles.header}>
-        <Text style={styles.title} accessibilityRole="header">
-          {t("tabs.spaces")}
-        </Text>
-        {spaces.data && spaces.data.length > 0 && (
-          <Button
-            label={t("spaces.create")}
-            onPress={() => setCreating(true)}
-            testID="spaces-create"
-          />
-        )}
-      </View>
+      <Text style={styles.title} accessibilityRole="header">
+        {t("tabs.spaces")}
+      </Text>
 
-      {renderBody()}
+      <View style={styles.body}>{renderBody()}</View>
+
+      {spaces.data && spaces.data.length > 0 && (
+        <Button
+          label={t("spaces.create")}
+          icon="plus"
+          onPress={() => setCreating(true)}
+          testID="spaces-create"
+        />
+      )}
 
       <SpaceNameDialog
         visible={creating}
@@ -161,17 +187,20 @@ const styles = StyleSheet.create({
   container: {
     alignSelf: "center",
     flex: 1,
-    gap: spacing.lg,
+    gap: spacing.md,
     maxWidth: 720,
-    padding: spacing.xl,
+    paddingBottom: spacing.md,
+    paddingHorizontal: spacing.lg + 4,
+    paddingTop: spacing.xl,
     width: "100%",
   },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
+  title: {
+    color: colors.text,
+    fontSize: fontSize.xxl,
+    fontWeight: "700",
+    letterSpacing: -0.4,
   },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
+  body: { flex: 1 },
   center: {
     alignItems: "center",
     gap: spacing.md,
@@ -183,20 +212,20 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     textAlign: "center",
   },
-  list: { gap: spacing.md },
-  card: {
+  list: { gap: spacing.md, paddingBottom: spacing.md },
+  card: { gap: spacing.md },
+  cardMain: { alignItems: "center", flexDirection: "row", gap: 14 },
+  spaceIcon: {
     alignItems: "center",
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: spacing.md,
-    padding: spacing.lg,
+    borderRadius: radius.md + 2,
+    height: 48,
+    justifyContent: "center",
+    width: 48,
   },
-  cardMain: { flex: 1, gap: spacing.xs },
-  cardTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
-  cardActions: { flexDirection: "row", gap: spacing.lg },
+  cardText: { flex: 1, gap: 2 },
+  cardTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "700" },
+  meta: { color: colors.textMuted, fontSize: fontSize.sm },
+  cardActions: { flexDirection: "row", gap: spacing.lg, paddingLeft: 62 },
   link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
   linkDanger: {
     color: colors.danger,
