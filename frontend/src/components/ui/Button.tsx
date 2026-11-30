@@ -13,6 +13,8 @@ interface Props {
   disabled?: boolean;
   variant?: Variant;
   icon?: IconName;
+  /** Put the icon after the label (e.g. a "next" arrow). */
+  iconAfter?: boolean;
   testID?: string;
 }
 
@@ -44,6 +46,7 @@ export function Button({
   disabled = false,
   variant = "primary",
   icon,
+  iconAfter = false,
   testID,
 }: Props) {
   const inactive = disabled || loading;
@@ -66,8 +69,13 @@ export function Button({
         <ActivityIndicator color={look.text} />
       ) : (
         <>
-          {icon ? <Icon name={icon} size={18} color={look.text} /> : null}
+          {icon && !iconAfter ? (
+            <Icon name={icon} size={18} color={look.text} />
+          ) : null}
           <Text style={[styles.label, { color: look.text }]}>{label}</Text>
+          {icon && iconAfter ? (
+            <Icon name={icon} size={18} color={look.text} />
+          ) : null}
         </>
       )}
     </Pressable>

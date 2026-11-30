@@ -4,7 +4,7 @@
 - **Luồng:** U5 (tải tài liệu lên)
 
 ## 1. Mục tiêu
-Người học tải được file Word (.docx) như PDF: cùng giới hạn (20 MB, 200 trang, 10 tài liệu), cùng xử lý nền, và mọi tính năng dùng nội dung tài liệu (hỏi đáp, xem trang, tạo thẻ, trắc nghiệm, tóm tắt) chạy giống hệt.
+Người học tải được file Word (.docx) như PDF: cùng giới hạn (20 MB, 250 trang, 10 tài liệu), cùng xử lý nền, và mọi tính năng dùng nội dung tài liệu (hỏi đáp, xem trang, tạo thẻ, trắc nghiệm, tóm tắt) chạy giống hệt.
 
 ## 2. Luồng
 1. Nút tải lên cho chọn file PDF hoặc Word.

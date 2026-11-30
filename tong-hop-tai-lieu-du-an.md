@@ -266,7 +266,7 @@ Tạo, đổi tên, xóa không gian (có xác nhận), không gian mặc địn
 
 ```
 Làm lát F5: tải tài liệu PDF vào một không gian và xử lý nền đến READY (U5, docs/DATA_MODEL.md máy trạng thái, docs/AI_PIPELINE.md).
-Giới hạn: 20 MB, 200 trang, 10 tài liệu mỗi người. Idempotency-Key khi tải. Worker ARQ: trích văn bản, chia đoạn theo cấu trúc, tạo embedding 768 chiều, lưu kèm số trang.
+Giới hạn: 20 MB, 250 trang, 10 tài liệu mỗi người. Idempotency-Key khi tải. Worker ARQ: trích văn bản, chia đoạn theo cấu trúc, tạo embedding 768 chiều, lưu kèm số trang.
 Mọi lời gọi AI qua integrations/llm_gateway và providers/gemini.py (R5), đọc tên mô hình và khóa từ cấu hình.
 Hiện thông báo dữ liệu gửi cho Google ở lần tải đầu và lưu sự đồng ý (user_consents).
 Khóa Gemini API: tôi sẽ đặt vào backend/.env, hãy nhắc tôi và không bao giờ in giá trị khóa ra.
@@ -370,7 +370,7 @@ Ngoài phạm vi: thanh toán và mọi tính năng thu phí; phát hành lên A
 
 | Bản | Nội dung |
 |---|---|
-| 1 (đầy đủ chức năng) | **Tài khoản:** đăng ký, đăng nhập bằng email và mật khẩu, Google · xác minh email, quên mật khẩu · xóa tài khoản · giao diện song ngữ Việt, Anh. **Tài liệu:** tải lên PDF và Word (khoảng 20 MB, 200 trang, 10 tài liệu mỗi người) · tài liệu scan (Gemini đọc trực tiếp, Tesseract dự phòng) · xử lý nền · quản lý (xem, thử lại, xóa) · tóm tắt theo chương. **Hỏi đáp:** trên nhiều tài liệu, có trích dẫn, trả lời dần, khoảng 30 câu mỗi ngày · xem trích dẫn · lịch sử hội thoại. **Học tập:** flashcard (AI đề xuất, người học duyệt, hoặc tạo tay) · ôn tập lặp lại ngắt quãng (SM-2) · câu hỏi trắc nghiệm. **Quản trị (web):** tổng quan sử dụng và ngân sách AI, quản lý người dùng, theo dõi job, cấu hình hạn mức, nhật ký kiểm toán |
+| 1 (đầy đủ chức năng) | **Tài khoản:** đăng ký, đăng nhập bằng email và mật khẩu, Google · xác minh email, quên mật khẩu · xóa tài khoản · giao diện song ngữ Việt, Anh. **Tài liệu:** tải lên PDF và Word (khoảng 20 MB, 250 trang, 10 tài liệu mỗi người) · tài liệu scan (Gemini đọc trực tiếp, Tesseract dự phòng) · xử lý nền · quản lý (xem, thử lại, xóa) · tóm tắt theo chương. **Hỏi đáp:** trên nhiều tài liệu, có trích dẫn, trả lời dần, khoảng 30 câu mỗi ngày · xem trích dẫn · lịch sử hội thoại. **Học tập:** flashcard (AI đề xuất, người học duyệt, hoặc tạo tay) · ôn tập lặp lại ngắt quãng (SM-2) · câu hỏi trắc nghiệm. **Quản trị (web):** tổng quan sử dụng và ngân sách AI, quản lý người dùng, theo dõi job, cấu hình hạn mức, nhật ký kiểm toán |
 | 2 | Chia sẻ bộ tài liệu, học nhóm · thống kê tiến độ nâng cao · nhập bằng giọng nói · tối ưu bố cục web cho máy tính · tải sẵn bộ thẻ để dùng offline hoàn chỉnh |
 
 Luồng nghiệp vụ chi tiết của từng tính năng (người dùng và quản trị): docs/BUSINESS_FLOWS.md. Chức năng ở mức màn hình: docs/SCREENS.md.
@@ -392,7 +392,7 @@ Luồng nghiệp vụ chi tiết của từng tính năng (người dùng và qu
 | Đăng nhập | Email và mật khẩu, Google (không có Apple; dự án không phát hành lên store) |
 | Xác minh email, quên mật khẩu | Có cả hai (chỉ áp dụng cho tài khoản email và mật khẩu) |
 | Ngôn ngữ | Giao diện tiếng Việt và tiếng Anh; hỗ trợ tài liệu tiếng Việt và tiếng Anh |
-| Giới hạn tải lên | Khoảng 20 MB mỗi file, 200 trang mỗi tài liệu, 10 tài liệu mỗi người |
+| Giới hạn tải lên | Khoảng 20 MB mỗi file, 250 trang mỗi tài liệu, 10 tài liệu mỗi người |
 | Phạm vi bản 1 | Đầy đủ chức năng: gồm flashcard, ôn tập, trắc nghiệm, tóm tắt theo chương, Word và tài liệu scan |
 | Hỏi đáp | Trên nhiều tài liệu; mặc định khoảng 30 câu mỗi người mỗi ngày, tùy hạn mức AI còn lại |
 | Xóa tài liệu | Giữ lịch sử hội thoại; trích dẫn hiện "tài liệu đã xóa" |
@@ -481,7 +481,7 @@ Quy tắc:
 Trường hợp đặc biệt:
 - Sai định dạng hoặc vượt giới hạn: từ chối ngay với mã lỗi rõ ràng, nói rõ giới hạn là bao nhiêu.
 - Tài liệu scan (PDF ảnh, không có lớp văn bản): xử lý theo U14.
-- Word (.docx): số trang được quy đổi sau khi chuyển đổi để áp dụng giới hạn 200 trang `[cần chốt: cách tính]`.
+- Word (.docx): số trang được quy đổi sau khi chuyển đổi để áp dụng giới hạn 250 trang `[cần chốt: cách tính]`.
 - Mất mạng giữa chừng rồi gửi lại: `Idempotency-Key` bảo đảm không tạo tài liệu trùng.
 - Tài liệu `FAILED`: người dùng được bấm thử lại (chuyển về `QUEUED`).
 
@@ -711,7 +711,7 @@ Dùng làm điểm xuất phát khi viết `contract/openapi.yaml`; tên cụ th
 | # | Màn hình | Luồng | Nội dung và hành động chính | Trạng thái đặc biệt |
 |---|---|---|---|---|
 | 5 | Danh sách không gian và Chi tiết không gian | U6, U16 | Danh sách không gian (tên, số tài liệu, thẻ đến hạn; tạo, đổi tên, xóa); trong một không gian là các tab Tài liệu, Hỏi đáp, Thẻ, Trắc nghiệm. Tab Tài liệu: danh sách tài liệu, trạng thái xử lý, nút tải lên, mở chi tiết | Rỗng; đạt giới hạn 10 tài liệu; tài liệu `FAILED` và `PAUSED_QUOTA` có nhãn riêng |
-| 6 | Tải tài liệu | U5 | Chọn file PDF hoặc Word; ở lần đầu hiện thông báo dữ liệu gửi cho Google và xin đồng ý; hiện giới hạn (khoảng 20 MB, 200 trang) | Sai định dạng, quá lớn, quá nhiều trang, mất mạng giữa chừng, file scan |
+| 6 | Tải tài liệu | U5 | Chọn file PDF hoặc Word; ở lần đầu hiện thông báo dữ liệu gửi cho Google và xin đồng ý; hiện giới hạn (khoảng 20 MB, 250 trang) | Sai định dạng, quá lớn, quá nhiều trang, mất mạng giữa chừng, file scan |
 | 7 | Chi tiết tài liệu | U6, U15 | Tên, trạng thái, số trang, lỗi; thử lại, xóa; các lối tắt: hỏi đáp, tạo thẻ, tạo trắc nghiệm, xem tóm tắt | `DELETING` hiển thị đang xóa; tài liệu chưa `READY` khóa các lối tắt |
 | 8 | Tóm tắt theo chương | U15 | Danh sách chương, nút tạo tóm tắt, nội dung tóm tắt kèm trang nguồn | Tóm tắt tốn hạn mức; chưa tạo thì hiện nút tạo |
 
@@ -1170,7 +1170,7 @@ Cách đếm: dùng Redis với thao tác nguyên tử; ước lượng token tr
 |---|---|
 | Ngân sách AI | 0 đồng (gói miễn phí); hạn mức hệ thống bằng giới hạn miễn phí của nhà cung cấp |
 | Hạn mức hỏi đáp mỗi người | Khoảng 30 câu mỗi ngày, cấu hình được, có thể hạ khi hạn mức AI toàn hệ thống còn ít (cách hạ chưa chốt) |
-| Giới hạn tải lên | Khoảng 20 MB, 200 trang, 10 tài liệu mỗi người |
+| Giới hạn tải lên | Khoảng 20 MB, 250 trang, 10 tài liệu mỗi người |
 | Cảnh báo ngân sách | 50%, 80%, 100% |
 | Kênh nhận cảnh báo | Chưa chốt |
 
@@ -1373,7 +1373,7 @@ Dịch vụ cần dựng cho mỗi môi trường: API, worker ARQ, PostgreSQL c
 | Tài khoản chưa xác minh email bị giới hạn gì | Chưa cho tải tài liệu | Mặc định đề xuất | 2026-11-07 | Đã chốt (mặc định) |
 | Thanh toán | Không có; không có tính năng thu phí | Bản 1 không thu phí | 2026-10-29 | Đã chốt |
 | Ngôn ngữ | Giao diện tiếng Việt và tiếng Anh; hỗ trợ tài liệu tiếng Việt và tiếng Anh | Dùng i18n; thử embedding trên cả hai ngôn ngữ | 2026-10-29 | Đã chốt |
-| Giới hạn tải lên | Khoảng 20 MB mỗi file, 200 trang, 10 tài liệu mỗi người | Điều chỉnh theo thực tế và giới hạn của gói AI miễn phí | 2026-10-29 | Đã chốt |
+| Giới hạn tải lên | Khoảng 20 MB mỗi file, 250 trang, 10 tài liệu mỗi người | Điều chỉnh theo thực tế và giới hạn của gói AI miễn phí | 2026-10-29 | Đã chốt |
 | Phạm vi một lần hỏi đáp | Nhiều tài liệu | Người dùng chọn; kéo theo quy tắc cân bằng đoạn giữa các tài liệu | 2026-10-29 | Đã chốt |
 | Mặc định chọn tập tài liệu khi hỏi | Mặc định hỏi trên mọi tài liệu sẵn sàng của không gian đang mở, cho phép chọn bớt | Gắn với cấu trúc Không gian | 2026-11-07 | Đã chốt (mặc định) |
 | Hạn mức hỏi đáp mỗi người mỗi ngày | Khoảng 30 câu, cấu hình được, tùy hạn mức AI còn lại | Cách hạ hạn mức khi AI còn ít chưa chốt | 2026-10-29 | Đã chốt |
@@ -1390,7 +1390,7 @@ Dịch vụ cần dựng cho mỗi môi trường: API, worker ARQ, PostgreSQL c
 | Kênh nhận cảnh báo của quản trị viên | Email (Mailpit khi chạy local) | Mặc định đề xuất | 2026-11-07 | Đã chốt (mặc định) |
 | Thuật toán lập lịch ôn tập | SM-2 | | 2026-10-29 | Đã chốt |
 | Tóm tắt theo chương: tạo tự động hay theo yêu cầu | Tạo theo yêu cầu | Tiết kiệm hạn mức AI | 2026-11-07 | Đã chốt (mặc định) |
-| Cách tính số trang cho file Word (giới hạn 200 trang) | Quy đổi sau khi chuyển đổi sang PDF | Mặc định | 2026-11-07 | Đã chốt (mặc định) |
+| Cách tính số trang cho file Word (giới hạn 250 trang) | Quy đổi sau khi chuyển đổi sang PDF | Mặc định | 2026-11-07 | Đã chốt (mặc định) |
 | Xử lý tài liệu scan | Gemini đọc trực tiếp làm mặc định; Tesseract (tiếng Việt và tiếng Anh) làm dự phòng khi hết hạn mức | Cả hai đều miễn phí trong điều kiện nhất định; chọn theo khuyến nghị, cần thử nghiệm trên tài liệu scan tiếng Việt thật. Xem docs/AI_PIPELINE.md | 2026-10-29 | Đã chốt, chờ thử nghiệm |
 
 ### Rủi ro & câu hỏi mở

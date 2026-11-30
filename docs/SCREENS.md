@@ -29,7 +29,7 @@
 | # | Màn hình | Luồng | Nội dung và hành động chính | Trạng thái đặc biệt |
 |---|---|---|---|---|
 | 5 | Danh sách không gian và Chi tiết không gian | U6, U16 | Danh sách không gian (tên, số tài liệu, thẻ đến hạn; tạo, đổi tên, xóa); trong một không gian là các tab Tài liệu, Hỏi đáp, Thẻ, Trắc nghiệm. Tab Tài liệu: danh sách tài liệu, trạng thái xử lý, nút tải lên, mở chi tiết | Rỗng; đạt giới hạn 10 tài liệu; tài liệu `FAILED` và `PAUSED_QUOTA` có nhãn riêng |
-| 6 | Tải tài liệu | U5 | Chọn file PDF hoặc Word; ở lần đầu hiện thông báo dữ liệu gửi cho Google và xin đồng ý; hiện giới hạn (khoảng 20 MB, 200 trang) | Sai định dạng, quá lớn, quá nhiều trang, mất mạng giữa chừng, file scan |
+| 6 | Tải tài liệu | U5 | Chọn file PDF hoặc Word; ở lần đầu hiện thông báo dữ liệu gửi cho Google và xin đồng ý; hiện giới hạn (khoảng 20 MB, 250 trang) | Sai định dạng, quá lớn, quá nhiều trang, mất mạng giữa chừng, file scan |
 | 7 | Chi tiết tài liệu | U6, U15 | Tên, trạng thái, số trang, lỗi; thử lại, xóa; các lối tắt: hỏi đáp, tạo thẻ, tạo trắc nghiệm, xem tóm tắt | `DELETING` hiển thị đang xóa; tài liệu chưa `READY` khóa các lối tắt |
 | 8 | Tóm tắt theo chương | U15 | Danh sách chương, nút tạo tóm tắt, nội dung tóm tắt kèm trang nguồn | Tóm tắt tốn hạn mức; chưa tạo thì hiện nút tạo |
 

@@ -82,7 +82,7 @@ Cách đếm: dùng Redis với thao tác nguyên tử; ước lượng token tr
 |---|---|
 | Ngân sách AI | 0 đồng (gói miễn phí); hạn mức hệ thống bằng giới hạn miễn phí của nhà cung cấp |
 | Hạn mức hỏi đáp mỗi người | Khoảng 30 câu mỗi ngày, cấu hình được, có thể hạ khi hạn mức AI toàn hệ thống còn ít (cách hạ chưa chốt) |
-| Giới hạn tải lên | Khoảng 20 MB, 200 trang, 10 tài liệu mỗi người |
+| Giới hạn tải lên | Khoảng 20 MB, 250 trang, 10 tài liệu mỗi người |
 | Cảnh báo ngân sách | 50%, 80%, 100% |
 | Kênh nhận cảnh báo | Chưa chốt |
 

@@ -44,7 +44,7 @@
 | Tài khoản chưa xác minh email bị giới hạn gì | Chưa cho tải tài liệu | Mặc định đề xuất | 2026-11-07 | Đã chốt (mặc định) |
 | Thanh toán | Không có; không có tính năng thu phí | Bản 1 không thu phí | 2026-10-29 | Đã chốt |
 | Ngôn ngữ | Giao diện tiếng Việt và tiếng Anh; hỗ trợ tài liệu tiếng Việt và tiếng Anh | Dùng i18n; thử embedding trên cả hai ngôn ngữ | 2026-10-29 | Đã chốt |
-| Giới hạn tải lên | Khoảng 20 MB mỗi file, 200 trang, 10 tài liệu mỗi người | Điều chỉnh theo thực tế và giới hạn của gói AI miễn phí | 2026-10-29 | Đã chốt |
+| Giới hạn tải lên | Khoảng 20 MB mỗi file, ~~200~~ → 250 trang, 10 tài liệu mỗi người | Điều chỉnh theo thực tế và giới hạn của gói AI miễn phí | 2026-10-29 | Đã chốt |
 | Phạm vi một lần hỏi đáp | Nhiều tài liệu | Người dùng chọn; kéo theo quy tắc cân bằng đoạn giữa các tài liệu | 2026-10-29 | Đã chốt |
 | Mặc định chọn tập tài liệu khi hỏi | Mặc định hỏi trên mọi tài liệu sẵn sàng của không gian đang mở, cho phép chọn bớt | Gắn với cấu trúc Không gian | 2026-11-07 | Đã chốt (mặc định) |
 | Hạn mức hỏi đáp mỗi người mỗi ngày | Khoảng 30 câu, cấu hình được, tùy hạn mức AI còn lại | Cách hạ hạn mức khi AI còn ít chưa chốt | 2026-10-29 | Đã chốt |
@@ -84,8 +84,9 @@
 | Ngưỡng coverage bắt buộc | Bỏ ngưỡng cứng 80% trong pytest, vẫn in báo cáo coverage | Theo docs/TESTING.md: không đặt mục tiêu coverage máy móc; phần lớn code khung chưa có tính năng để test. Xem lại khi xong các lát lõi | 2026-11-08 | Đã chốt |
 | Endpoint kiểm tra hệ thống | `GET /health` (chỉ tiến trình, không chạm database) và `GET /v1/system/status` (database có pgvector, Redis; luôn trả 200 kèm `ok`/`degraded`, chỉ trả mã lỗi ổn định, không lộ chuỗi kết nối) | Màn hình trạng thái hiển thị được phần nào hỏng; dùng cho kiểm tra sức khỏe khi triển khai | 2026-11-08 | Đã chốt |
 | Tóm tắt theo chương: tạo tự động hay theo yêu cầu | Tạo theo yêu cầu | Tiết kiệm hạn mức AI | 2026-11-07 | Đã chốt (mặc định) |
-| Cách tính số trang cho file Word (giới hạn 200 trang) | ~~Quy đổi sau khi chuyển đổi sang PDF~~ → theo dấu ngắt trang Word lưu trong file, không có thì 3.000 ký tự mỗi trang | Chuyển sang PDF cần LibreOffice (lớn, chưa có trong môi trường); cách mới không thêm phụ thuộc, lệch đôi chút so với bản in. Thêm LibreOffice sau nếu cần khớp tuyệt đối | 2026-11-14 | Đã đổi (tự quyết, F13) |
+| Cách tính số trang cho file Word (giới hạn số trang) | ~~Quy đổi sau khi chuyển đổi sang PDF~~ → theo dấu ngắt trang Word lưu trong file, không có thì 3.000 ký tự mỗi trang | Chuyển sang PDF cần LibreOffice (lớn, chưa có trong môi trường); cách mới không thêm phụ thuộc, lệch đôi chút so với bản in. Thêm LibreOffice sau nếu cần khớp tuyệt đối | 2026-11-14 | Đã đổi (tự quyết, F13) |
 | Xử lý tài liệu scan | Gemini đọc trực tiếp từng trang (đã làm ở F14, tối đa 50 trang scan mỗi tài liệu); Tesseract dự phòng **hoãn** vì môi trường chưa có chương trình Tesseract, khi AI ngừng thì tài liệu chờ `PAUSED_QUOTA` rồi tự chạy lại | Cả hai đều miễn phí trong điều kiện nhất định; cần thử trên tài liệu scan tiếng Việt thật. Xem docs/AI_PIPELINE.md, docs/specs/f14-scans.md | 2026-11-15 | Đã chốt phần Gemini, chờ thử scan thật; Tesseract hoãn |
+| Nâng giới hạn số trang mỗi tài liệu | 200 → 250 trang (giữ 20 MB; tài liệu scan vẫn tối đa 50 trang); thời gian tối đa của job xử lý 900 → 1200 giây | Người dùng thấy 200 trang hơi ít. Admin vẫn chỉnh được trong trang Cấu hình | 2026-12-01 | Đã đổi (người dùng yêu cầu) |
 
 ## Rủi ro & câu hỏi mở
 

@@ -274,7 +274,7 @@ async def test_settings_apply_at_runtime(
         json={"values": {"ai_enabled": False, "user_daily_query_limit": 5, "max_pages": 1}},
     )
     assert changed.json()["values"]["ai_enabled"] is False
-    assert changed.json()["defaults"]["max_pages"] == 200
+    assert changed.json()["defaults"]["max_pages"] == 250
 
     assert (await client.get("/v1/usage/me", headers=learner.auth)).json()["daily_limit"] == 5
     conversation = await new_conversation(client, learner)
@@ -291,7 +291,7 @@ async def test_settings_apply_at_runtime(
     assert {(e["target_id"], e["before"]["value"], e["after"]["value"]) for e in entries} == {
         ("ai_enabled", True, False),
         ("user_daily_query_limit", 30, 5),
-        ("max_pages", 200, 1),
+        ("max_pages", 250, 1),
     }
     ok = await upload(client, learner.auth, PDF, space_id=learner.space_id)
     assert ok.status_code == 422  # PDF fixture has 2 pages, still above the limit

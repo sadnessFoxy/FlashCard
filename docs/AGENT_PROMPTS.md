@@ -62,7 +62,7 @@ Tạo, đổi tên, xóa không gian (có xác nhận), không gian mặc địn
 
 ```
 Làm lát F5: tải tài liệu PDF vào một không gian và xử lý nền đến READY (U5, docs/DATA_MODEL.md máy trạng thái, docs/AI_PIPELINE.md).
-Giới hạn: 20 MB, 200 trang, 10 tài liệu mỗi người. Idempotency-Key khi tải. Worker ARQ: trích văn bản, chia đoạn theo cấu trúc, tạo embedding 768 chiều, lưu kèm số trang.
+Giới hạn: 20 MB, 250 trang, 10 tài liệu mỗi người. Idempotency-Key khi tải. Worker ARQ: trích văn bản, chia đoạn theo cấu trúc, tạo embedding 768 chiều, lưu kèm số trang.
 Mọi lời gọi AI qua integrations/llm_gateway và providers/gemini.py (R5), đọc tên mô hình và khóa từ cấu hình.
 Hiện thông báo dữ liệu gửi cho Google ở lần tải đầu và lưu sự đồng ý (user_consents).
 Khóa Gemini API: tôi sẽ đặt vào backend/.env, hãy nhắc tôi và không bao giờ in giá trị khóa ra.

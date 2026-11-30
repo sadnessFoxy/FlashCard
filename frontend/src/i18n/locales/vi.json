@@ -299,6 +299,18 @@
       "deckFull": "Bộ thẻ đã đầy.",
       "notFound": "Bộ thẻ hoặc thẻ không còn tồn tại.",
       "generic": "Đã có lỗi xảy ra, hãy thử lại."
+    },
+    "study": {
+      "tab": "Học thẻ",
+      "manage": "Quản lý thẻ",
+      "question": "Câu hỏi",
+      "answer": "Đáp án",
+      "tapToFlip": "Chạm vào thẻ để xem đáp án",
+      "tapToSeeQuestion": "Chạm để xem lại câu hỏi",
+      "previous": "Thẻ trước",
+      "next": "Thẻ tiếp",
+      "position": "Thẻ {{current}}/{{total}}",
+      "shuffle": "Xáo lại"
     }
   },
   "review": {

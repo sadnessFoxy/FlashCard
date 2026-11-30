@@ -11,7 +11,7 @@
 | Đăng nhập | Email và mật khẩu, Google (không có Apple; dự án không phát hành lên store) |
 | Xác minh email, quên mật khẩu | Có cả hai (chỉ áp dụng cho tài khoản email và mật khẩu) |
 | Ngôn ngữ | Giao diện tiếng Việt và tiếng Anh; hỗ trợ tài liệu tiếng Việt và tiếng Anh |
-| Giới hạn tải lên | Khoảng 20 MB mỗi file, 200 trang mỗi tài liệu, 10 tài liệu mỗi người |
+| Giới hạn tải lên | Khoảng 20 MB mỗi file, 250 trang mỗi tài liệu, 10 tài liệu mỗi người |
 | Phạm vi bản 1 | Đầy đủ chức năng: gồm flashcard, ôn tập, trắc nghiệm, tóm tắt theo chương, Word và tài liệu scan |
 | Hỏi đáp | Trên nhiều tài liệu; mặc định khoảng 30 câu mỗi người mỗi ngày, tùy hạn mức AI còn lại |
 | Xóa tài liệu | Giữ lịch sử hội thoại; trích dẫn hiện "tài liệu đã xóa" |
@@ -100,7 +100,7 @@ Quy tắc:
 Trường hợp đặc biệt:
 - Sai định dạng hoặc vượt giới hạn: từ chối ngay với mã lỗi rõ ràng, nói rõ giới hạn là bao nhiêu.
 - Tài liệu scan (PDF ảnh, không có lớp văn bản): xử lý theo U14.
-- Word (.docx): số trang được quy đổi sau khi chuyển đổi để áp dụng giới hạn 200 trang `[cần chốt: cách tính]`.
+- Word (.docx): số trang được quy đổi sau khi chuyển đổi để áp dụng giới hạn 250 trang `[cần chốt: cách tính]`.
 - Mất mạng giữa chừng rồi gửi lại: `Idempotency-Key` bảo đảm không tạo tài liệu trùng.
 - Tài liệu `FAILED`: người dùng được bấm thử lại (chuyển về `QUEUED`).
 

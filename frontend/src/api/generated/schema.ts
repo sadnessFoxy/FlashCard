@@ -2496,7 +2496,7 @@ export interface operations {
                 "multipart/form-data": {
                     /**
                      * Format: binary
-                     * @description PDF or Word (.docx), at most `max_size_mb` (20) MB and 200 pages.
+                     * @description PDF or Word (.docx), at most `max_size_mb` (20) MB and 250 pages.
                      */
                     file: string;
                     /**

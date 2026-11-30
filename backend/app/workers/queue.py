@@ -63,4 +63,4 @@ class WorkerSettings:
     on_startup = startup
     on_shutdown = shutdown
     max_jobs = 4
-    job_timeout = 900  # seconds; a 200-page PDF with rate-limit waits stays well inside
+    job_timeout = 1200  # seconds; a 250-page PDF with rate-limit waits stays well inside

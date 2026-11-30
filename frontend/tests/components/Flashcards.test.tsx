@@ -161,6 +161,7 @@ describe("DeckDetailScreen", () => {
     deck.mockResolvedValue(detail);
     wrap(<DeckDetailScreen deckId="k1" />);
 
+    fireEvent.press(await screen.findByTestId("deck-view-manage"));
     fireEvent.press(await screen.findByText("Giải tích.pdf · trang 2"));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: "/spaces/citation",
@@ -199,6 +200,7 @@ describe("DeckDetailScreen", () => {
     removeCard.mockResolvedValue(undefined);
     wrap(<DeckDetailScreen deckId="k1" />);
 
+    fireEvent.press(await screen.findByTestId("deck-view-manage"));
     fireEvent.press(await screen.findByTestId("card-edit-c1"));
     fireEvent.changeText(screen.getByTestId("card-back"), "Mới");
     fireEvent.press(screen.getByTestId("card-save"));
@@ -212,6 +214,40 @@ describe("DeckDetailScreen", () => {
     fireEvent.press(screen.getByTestId("card-delete-c1"));
     fireEvent.press(screen.getByTestId("card-delete-dialog-confirm"));
     await waitFor(() => expect(removeCard).toHaveBeenCalledWith("c1"));
+  });
+
+  it("opens on the study view: flip to the answer, then move on", async () => {
+    deck.mockResolvedValue({
+      ...detail,
+      cards: [
+        card(),
+        card({ id: "c2", front: "Tích phân là gì?", back: "Diện tích" }),
+      ],
+    });
+    wrap(<DeckDetailScreen deckId="k1" />);
+
+    const flip = await screen.findByTestId("flip-card");
+    expect(screen.getByTestId("flip-position").props.children).toBe(
+      "Thẻ 1/2",
+    );
+    expect(flip.props.accessibilityLabel).toMatch(/^Câu hỏi: /);
+    fireEvent.press(flip);
+    expect(screen.getByTestId("flip-card").props.accessibilityLabel).toMatch(
+      /^Đáp án: /,
+    );
+
+    fireEvent.press(screen.getByTestId("flip-next"));
+    expect(screen.getByTestId("flip-position").props.children).toBe(
+      "Thẻ 2/2",
+    );
+    // A new card always starts on its question.
+    expect(screen.getByTestId("flip-card").props.accessibilityLabel).toMatch(
+      /^Câu hỏi: /,
+    );
+    fireEvent.press(screen.getByTestId("flip-prev"));
+    expect(screen.getByTestId("flip-position").props.children).toBe(
+      "Thẻ 1/2",
+    );
   });
 
   it("explains a missing deck", async () => {

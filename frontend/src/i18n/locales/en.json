@@ -299,6 +299,18 @@
       "deckFull": "This deck is full.",
       "notFound": "This deck or card no longer exists.",
       "generic": "Something went wrong, please try again."
+    },
+    "study": {
+      "tab": "Study",
+      "manage": "Manage cards",
+      "question": "Question",
+      "answer": "Answer",
+      "tapToFlip": "Tap the card to see the answer",
+      "tapToSeeQuestion": "Tap to see the question again",
+      "previous": "Previous",
+      "next": "Next",
+      "position": "Card {{current}}/{{total}}",
+      "shuffle": "Shuffle"
     }
   },
   "review": {

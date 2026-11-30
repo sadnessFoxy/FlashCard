@@ -557,7 +557,7 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: PDF or Word (.docx), at most `max_size_mb` (20) MB and 200 pages.
+                  description: PDF or Word (.docx), at most `max_size_mb` (20) MB and 250 pages.
                 space_id:
                   type: string
                   format: uuid

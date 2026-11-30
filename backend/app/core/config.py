@@ -151,7 +151,7 @@ class Settings(BaseSettings):
         description="Maximum upload file size in megabytes",
     )
     MAX_PAGES: int = Field(
-        default=200,
+        default=250,
         description="Maximum pages per document",
     )
     DOCX_CHARS_PER_PAGE: int = Field(

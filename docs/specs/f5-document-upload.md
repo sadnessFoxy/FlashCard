@@ -65,7 +65,7 @@ Danh sách và chi tiết dùng cho việc theo dõi trạng thái. Xóa, thử 
 
 ## 6. Quy tắc nghiệp vụ
 
-- **Giới hạn** (cấu hình được): 20 MB mỗi file, 200 trang, 10 tài liệu mỗi người. Tài liệu `DELETING` không tính vào giới hạn.
+- **Giới hạn** (cấu hình được): 20 MB mỗi file, 250 trang, 10 tài liệu mỗi người. Tài liệu `DELETING` không tính vào giới hạn.
 - **Định dạng:** chỉ PDF ở F5 (Word là F13). Kiểm tra bằng byte đầu file, không tin đuôi và `Content-Type`.
 - **Tên file:** chỉ giữ phần tên cuối (bỏ đường dẫn), chuẩn NFC, bỏ ký tự điều khiển, cắt còn 255 ký tự. Dùng để hiển thị, không dùng làm đường dẫn lưu trữ.
 - **Khóa lưu trữ:** `documents/{owner_id}/{document_id}.pdf`, không chứa tên file người dùng.
@@ -94,7 +94,7 @@ Danh sách và chi tiết dùng cho việc theo dõi trạng thái. Xóa, thử 
 ## 9. Tiêu chí nghiệm thu
 1. Cho PDF 3 trang có chữ, Khi tải lên, Thì nhận 202 trạng thái `QUEUED`; sau khi worker chạy thì `READY`; có ít nhất 1 đoạn, mỗi đoạn có trang hợp lệ và vector 768 chiều.
 2. Cho file đổi đuôi thành `.pdf` nhưng không phải PDF, Thì nhận 415; không có gì được lưu.
-3. Cho file trên 20 MB, Thì 413. Cho PDF trên 200 trang, Thì 422 `TOO_MANY_PAGES`. Cho PDF có mật khẩu, Thì 422 `PDF_ENCRYPTED`.
+3. Cho file trên 20 MB, Thì 413. Cho PDF trên 250 trang, Thì 422 `TOO_MANY_PAGES`. Cho PDF có mật khẩu, Thì 422 `PDF_ENCRYPTED`.
 4. Cho người dùng đã có 10 tài liệu, Khi tải thêm, Thì 409 `DOCUMENT_LIMIT_REACHED`.
 5. Cho cùng `Idempotency-Key` gửi hai lần, Thì chỉ có một tài liệu và lần hai trả đúng tài liệu đó; khác nội dung thì 409.
 6. Cho người dùng chưa đồng ý, Khi tải, Thì 403 `CONSENT_REQUIRED`; đồng ý xong thì tải được.
