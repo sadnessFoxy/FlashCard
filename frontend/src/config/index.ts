@@ -1,5 +1,7 @@
 import Constants from "expo-constants";
 
+import { resolveApiUrl } from "./apiUrl";
+
 export interface GoogleClientIds {
   webClientId: string;
   androidClientId: string;
@@ -21,7 +23,12 @@ if (!extra?.apiUrl) {
 }
 
 export const config: AppConfig = {
-  apiUrl: extra.apiUrl,
+  apiUrl: resolveApiUrl(
+    extra.apiUrl,
+    typeof window !== "undefined" && window.location
+      ? window.location.origin
+      : null,
+  ),
   appEnv: extra.appEnv ?? "development",
   google: extra.google ?? {
     webClientId: "",

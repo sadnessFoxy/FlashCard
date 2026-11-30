@@ -61,7 +61,11 @@ def create_app() -> FastAPI:
     )
 
     # Added before CORS so it runs inside it
-    app.add_middleware(CsrfOriginMiddleware, allowed_origins=settings.CORS_ORIGINS)
+    app.add_middleware(
+        CsrfOriginMiddleware,
+        allowed_origins=settings.CORS_ORIGINS,
+        allow_same_origin=settings.CSRF_ALLOW_SAME_ORIGIN,
+    )
 
     # CORS origins come from config
     app.add_middleware(

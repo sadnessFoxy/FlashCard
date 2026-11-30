@@ -1,0 +1,33 @@
+# Run the production stack on this computer and publish it through a Cloudflare quick
+# tunnel (docs/DEPLOY_TUNNEL.md). Used on top of docker-compose.yml by tunnel.ps1:
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build
+# No port is opened on this computer: cloudflared dials out to Cloudflare.
+
+x-tunnel-backend: &tunnel-backend
+  CORS_ORIGINS: ""
+  # The public address changes on every start, so accept the page's own address.
+  CSRF_ALLOW_SAME_ORIGIN: "true"
+
+services:
+  migrate:
+    environment: *tunnel-backend
+  api:
+    environment: *tunnel-backend
+  worker:
+    environment: *tunnel-backend
+
+  web:
+    build:
+      args:
+        # The web build calls the API on whatever address it is opened from.
+        API_URL: same-origin
+    ports: !reset []
+    volumes:
+      - ./Caddyfile.tunnel:/etc/caddy/Caddyfile:ro
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on:
+      - web

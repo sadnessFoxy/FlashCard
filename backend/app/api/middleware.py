@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from urllib.parse import urlsplit
 
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
@@ -57,22 +58,37 @@ class CsrfOriginMiddleware(BaseHTTPMiddleware):
 
     Unsafe requests that carry a session cookie, or claim to be the web client, must send
     an Origin listed in CORS_ORIGINS. Native clients use Bearer tokens and are unaffected.
+
+    With `allow_same_origin` (an address that changes on every start, such as a Cloudflare
+    quick tunnel), an Origin whose host equals the request's Host is accepted too: a page
+    on another site cannot make the browser send our Host with its own Origin.
     """
 
-    def __init__(self, app: object, allowed_origins: list[str]) -> None:
+    def __init__(
+        self, app: object, allowed_origins: list[str], allow_same_origin: bool = False
+    ) -> None:
         super().__init__(app)  # type: ignore[arg-type]
         self._allowed = {origin.rstrip("/") for origin in allowed_origins}
+        self._allow_same_origin = allow_same_origin
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         if request.method in UNSAFE_METHODS and self._needs_check(request):
             origin = (request.headers.get("Origin") or "").rstrip("/")
-            if origin not in self._allowed:
+            if not self._origin_ok(origin, request):
                 logger.warning("CSRF check rejected %s %s", request.method, request.url.path)
                 return JSONResponse(
                     status_code=403,
                     content={"code": "CSRF_REJECTED", "message": "Origin not allowed"},
                 )
         return await call_next(request)
+
+    def _origin_ok(self, origin: str, request: Request) -> bool:
+        if origin in self._allowed:
+            return True
+        if not (self._allow_same_origin and origin):
+            return False
+        host = request.headers.get("Host", "")
+        return bool(host) and urlsplit(origin).netloc == host
 
     @staticmethod
     def _needs_check(request: Request) -> bool:

@@ -139,6 +139,11 @@ class Settings(BaseSettings):
         default=["http://localhost:8081", "http://localhost:19006"],
         description="Allowed CORS origins as JSON array string",
     )
+    CSRF_ALLOW_SAME_ORIGIN: bool = Field(
+        default=False,
+        description="Also accept web requests whose Origin host equals the Host header "
+        "(Cloudflare quick tunnel: the public address changes on every start)",
+    )
 
     # ------- Business rules -------
     MAX_FILE_SIZE_MB: int = Field(
