@@ -5,8 +5,9 @@
 #   tunnel.cmd status           what is running and the current address
 #   tunnel.cmd admin you@x.com  make a registered account an admin
 #   tunnel.cmd resend           save a Resend key for emails and apply it
+#   tunnel.cmd gmail            send emails from a Gmail account (app password)
 param(
-    [ValidateSet("start", "stop", "status", "admin", "resend")]
+    [ValidateSet("start", "stop", "status", "admin", "resend", "gmail")]
     [string]$Action = "start",
     [string]$Email = ""
 )
@@ -60,6 +61,43 @@ function Read-ResendKey {
 function Set-EnvValue([string]$Path, [string]$Name, [string]$Value) {
     $lines = Get-Content $Path | ForEach-Object { if ($_ -match "^\s*$Name\s*=") { "$Name=$Value" } else { $_ } }
     Write-Utf8NoBom $Path (($lines -join "`n") + "`n")
+}
+
+# Only the API and worker restart, so the public address stays the same.
+function Restart-Backend {
+    if (-not (Test-Docker)) { return }
+    Say "Restarting the API and worker with the new email settings"
+    Invoke-Compose @("up", "-d", "api", "worker")
+}
+
+# Send one test email to the sender itself from the API container (same path the app uses).
+# The script goes through stdin so the password never appears on a command line.
+# Inputs are already validated (Gmail address, 16 letters), so embedding them is safe.
+function Send-GmailTest([string]$Address, [string]$Password) {
+    Say "Checking the Gmail login (sending a test email to $Address)"
+    $script = @"
+import smtplib
+from email.message import EmailMessage
+msg = EmailMessage()
+msg["From"] = msg["To"] = "$Address"
+msg["Subject"] = "FlashCard: email works"
+msg.set_content("The FlashCard app can now send emails from this address.")
+try:
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as s:
+        s.starttls()
+        s.login("$Address", "$Password")
+        s.send_message(msg)
+    print("GMAIL_OK")
+except Exception as e:
+    print("GMAIL_FAILED", type(e).__name__)
+"@
+    Push-Location $DeployDir
+    try { $result = ($script | & docker @Compose exec -T api python - 2>&1) -join " " } finally { Pop-Location }
+    if ($result -notmatch "GMAIL_OK") {
+        if ($result -notmatch "GMAIL_FAILED") { throw "The app is not running. Start it first (Online - Bat app)." }
+        throw "Gmail refused. Check the address and the app password (2-Step Verification must be on)."
+    }
+    Write-Host "Test email sent. Gmail login works."
 }
 
 function Initialize-Settings {
@@ -160,12 +198,25 @@ switch ($Action) {
         if (-not $key) { throw "No key saved." }
         Set-EnvValue $EnvFile "SMTP_PASSWORD" $key
         Write-Host "Key saved to infra\deploy\.env."
-        if (Test-Docker) {
-            # Only the API and worker restart, so the public address stays the same.
-            Say "Restarting the API and worker with the new key"
-            Invoke-Compose @("up", "-d", "api", "worker")
-        }
+        Restart-Backend
         Write-Host "`n  Done. Emails go out through Resend now (only to your own Resend email until you add a domain)." -ForegroundColor Cyan
+    }
+    "gmail" {
+        if (-not (Test-Path $EnvFile)) { throw "Start the app once first (Online - Bat app)." }
+        $address = (Read-Host "Gmail address that sends the emails").Trim()
+        if ($address -notmatch '^[^@\s]+@(gmail|googlemail)\.com$') { throw "Not a Gmail address." }
+        $secure = Read-Host "App password, 16 letters (hidden)" -AsSecureString
+        $password = ([System.Net.NetworkCredential]::new("", $secure).Password) -replace '\s', ''
+        if ($password -notmatch '^[a-zA-Z]{16}$') { throw "An app password has 16 letters (spaces are fine)." }
+        Send-GmailTest $address $password
+        $values = [ordered]@{
+            SMTP_HOST = "smtp.gmail.com"; SMTP_PORT = "587"; SMTP_USE_TLS = "true"
+            SMTP_USERNAME = $address; SMTP_PASSWORD = $password; SMTP_FROM_EMAIL = $address
+        }
+        foreach ($name in $values.Keys) { Set-EnvValue $EnvFile $name $values[$name] }
+        Write-Host "Saved to infra\deploy\.env."
+        Restart-Backend
+        Write-Host "`n  Done. The app now sends emails from $address to anyone." -ForegroundColor Cyan
     }
     "admin" {
         $Email = Read-Email $Email
