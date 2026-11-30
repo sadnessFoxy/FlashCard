@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { TextField } from "../../components/ui/TextField";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { confirmPasswordReset, requestPasswordReset } from "./api";
@@ -62,15 +63,11 @@ export function ForgotPasswordScreen() {
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled"
     >
-      <Pressable
-        accessibilityRole="link"
-        onPress={() => router.replace("/login")}
-      >
-        <Text style={styles.link}>{t("forgot.backToLogin")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("forgot.title")}
-      </Text>
+      <ScreenHeader
+        title={t("forgot.title")}
+        backLabel={t("forgot.backToLogin")}
+        onBack={() => router.replace("/login")}
+      />
 
       {step === "email" ? (
         <>
@@ -172,7 +169,6 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   text: { color: colors.text, fontSize: fontSize.md },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   notice: {

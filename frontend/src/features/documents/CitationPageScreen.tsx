@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,6 +11,7 @@ import {
 
 import { ApiError } from "../../api/errors";
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { isHighlighted } from "./highlight";
 import { useDocumentPage } from "./hooks";
@@ -63,12 +63,11 @@ export function CitationPageScreen({ documentId, page, highlight }: Props) {
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityRole="link" onPress={goBack}>
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {data.filename}
-      </Text>
+      <ScreenHeader
+        title={data.filename}
+        backLabel={t("common.back")}
+        onBack={goBack}
+      />
       <Text style={styles.muted} testID="citation-page-number">
         {t("citationPage.pageOf", { page: data.page, total: data.page_count })}
       </Text>
@@ -131,8 +130,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   page: {
     backgroundColor: colors.surface,

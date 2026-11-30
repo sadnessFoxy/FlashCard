@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -13,6 +12,7 @@ import {
 import { ApiError } from "../../api/errors";
 import { ConfirmDialog } from "../../components/feedback/ConfirmDialog";
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, spacing } from "../../theme/tokens";
 import type { Flashcard } from "./api";
 import { CardEditorDialog } from "./CardEditorDialog";
@@ -84,12 +84,12 @@ export function DeckDetailScreen({ deckId }: { deckId: string }) {
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityRole="link" onPress={goBack}>
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header" testID="deck-title">
-        {data.name}
-      </Text>
+      <ScreenHeader
+        title={data.name}
+        backLabel={t("common.back")}
+        onBack={goBack}
+        titleTestID="deck-title"
+      />
       <Text style={styles.muted}>
         {t("cards.cardCount", { count: data.card_count })}
         {" · "}
@@ -235,8 +235,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   list: { gap: spacing.sm, paddingBottom: spacing.xl },

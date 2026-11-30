@@ -184,7 +184,12 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     width: "100%",
   },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
+  title: {
+    color: colors.text,
+    fontSize: fontSize.xxl,
+    fontWeight: "700",
+    letterSpacing: -0.4,
+  },
   card: {
     backgroundColor: colors.surface,
     borderColor: colors.border,

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,6 +11,7 @@ import {
 
 import { Dialog } from "../../components/feedback/Dialog";
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, spacing } from "../../theme/tokens";
 import type { AttemptResult } from "./api";
 import { quizErrorText } from "./errors";
@@ -73,12 +73,12 @@ export function TakeQuizScreen({ quizId }: { quizId: string }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable accessibilityRole="link" onPress={back} testID="quiz-back">
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {quiz.data.title}
-      </Text>
+      <ScreenHeader
+        title={quiz.data.title}
+        backLabel={t("common.back")}
+        onBack={back}
+        backTestID="quiz-back"
+      />
 
       {result ? (
         <QuizResult
@@ -185,8 +185,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   text: { color: colors.text, fontSize: fontSize.md },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   error: { color: colors.danger, fontSize: fontSize.sm },

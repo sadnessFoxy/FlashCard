@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/errors";
 import { Dialog } from "../../components/feedback/Dialog";
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { useSpaces } from "../spaces/hooks";
 import {
@@ -84,17 +84,12 @@ export function DocumentDetailScreen({ id }: { id: string }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable accessibilityRole="link" onPress={() => back(doc.space_id)}>
-        <Text style={styles.link}>{t("documents.backToSpace")}</Text>
-      </Pressable>
-
-      <Text
-        style={styles.title}
-        accessibilityRole="header"
-        testID="document-title"
-      >
-        {doc.filename}
-      </Text>
+      <ScreenHeader
+        title={doc.filename}
+        backLabel={t("documents.backToSpace")}
+        onBack={() => back(doc.space_id)}
+        titleTestID="document-title"
+      />
       <StatusBadge status={doc.status} />
 
       <View style={styles.card}>
@@ -153,6 +148,7 @@ export function DocumentDetailScreen({ id }: { id: string }) {
         <View style={styles.shortcuts}>
           <Button
             label={t("summaries.open")}
+            icon="document"
             variant="secondary"
             onPress={() =>
               router.push({
@@ -164,6 +160,7 @@ export function DocumentDetailScreen({ id }: { id: string }) {
           />
           <Button
             label={t("cards.generate")}
+            icon="cards"
             variant="secondary"
             onPress={() =>
               router.push({
@@ -174,6 +171,7 @@ export function DocumentDetailScreen({ id }: { id: string }) {
           />
           <Button
             label={t("quizzes.create")}
+            icon="quiz"
             variant="secondary"
             onPress={() =>
               router.push({
@@ -263,8 +261,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   card: {
     backgroundColor: colors.surface,
     borderColor: colors.border,

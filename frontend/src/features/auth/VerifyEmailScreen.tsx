@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { TextField } from "../../components/ui/TextField";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { confirmEmailVerification, sendEmailVerification } from "./api";
@@ -66,12 +67,11 @@ export function VerifyEmailScreen() {
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled"
     >
-      <Pressable accessibilityRole="link" onPress={back}>
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("verify.title")}
-      </Text>
+      <ScreenHeader
+        title={t("verify.title")}
+        backLabel={t("common.back")}
+        onBack={back}
+      />
       <Text style={styles.text}>
         {t("verify.hint", { email: user?.email ?? "" })}
       </Text>

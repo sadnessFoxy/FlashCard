@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { ChipGroup } from "../../components/ui/ChipGroup";
 import { TextField } from "../../components/ui/TextField";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
@@ -56,17 +57,13 @@ export function CreateQuizScreen({ spaceId }: { spaceId: string }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable
-        accessibilityRole="link"
-        onPress={() =>
+      <ScreenHeader
+        title={t("quizzes.createTitle")}
+        backLabel={t("common.back")}
+        onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/spaces")
         }
-      >
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("quizzes.createTitle")}
-      </Text>
+      />
 
       {ready.length === 0 ? (
         <Text style={styles.muted} testID="quiz-no-documents">
@@ -140,8 +137,6 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     width: "100%",
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   label: { color: colors.text, fontSize: fontSize.sm, fontWeight: "600" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   pages: { flexDirection: "row", gap: spacing.md },

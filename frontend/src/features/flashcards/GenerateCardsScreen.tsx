@@ -2,9 +2,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { ChipGroup } from "../../components/ui/ChipGroup";
 import { TextField } from "../../components/ui/TextField";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
@@ -114,17 +115,13 @@ export function GenerateCardsScreen({ spaceId, deckId, messageId }: Props) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable
-        accessibilityRole="link"
-        onPress={() =>
+      <ScreenHeader
+        title={t("cards.generateTitle")}
+        backLabel={t("common.back")}
+        onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/spaces")
         }
-      >
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("cards.generateTitle")}
-      </Text>
+      />
 
       <Section title={t("cards.sourceTitle")}>
         {messageId ? (
@@ -264,8 +261,6 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     width: "100%",
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   section: { gap: spacing.md },
   sectionTitle: {
     color: colors.text,

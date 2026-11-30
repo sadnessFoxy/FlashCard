@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+
+import { IconButton } from "../../components/ui/IconButton";
 import type { ReactNode } from "react";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -108,15 +109,21 @@ export function ReviewScreen({
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable accessibilityRole="link" onPress={leave}>
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
+      <View style={styles.topBar}>
+        <IconButton
+          icon="chevronLeft"
+          label={t("common.back")}
+          onPress={leave}
+          testID="screen-back"
+        />
+      </View>
       {body}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  topBar: { alignSelf: "stretch", flexDirection: "row" },
   container: {
     alignSelf: "center",
     gap: spacing.lg,
@@ -124,7 +131,6 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     width: "100%",
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   empty: { alignItems: "center", gap: spacing.sm, padding: spacing.xxl },
   emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },

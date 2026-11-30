@@ -59,9 +59,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   recheck: async () => {
     try {
       const me = await getMe();
-      if (me.id !== get().user?.id) set({ status: "signedIn", user: applyAccountLanguage(me) });
+      if (me.id !== get().user?.id)
+        set({ status: "signedIn", user: applyAccountLanguage(me) });
     } catch (error) {
-      if (error instanceof ApiError && error.isUnauthorized) set({ status: "signedOut", user: null });
+      if (error instanceof ApiError && error.isUnauthorized)
+        set({ status: "signedOut", user: null });
     }
   },
 }));

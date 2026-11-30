@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -10,6 +9,7 @@ import {
 } from "react-native";
 
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { useUsage } from "../chat/hooks";
 import { summaryErrorText } from "./errors";
@@ -44,12 +44,11 @@ export function SummaryScreen({ documentId }: { documentId: string }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable accessibilityRole="link" onPress={back}>
-        <Text style={styles.link}>{t("common.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("summaries.title")}
-      </Text>
+      <ScreenHeader
+        title={t("summaries.title")}
+        backLabel={t("common.back")}
+        onBack={back}
+      />
       <Text style={styles.muted}>{sections.data.filename}</Text>
       {usage.data ? (
         <Text style={styles.muted} testID="summary-quota">
@@ -97,8 +96,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: spacing.xl,
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   error: {
     backgroundColor: colors.dangerBg,

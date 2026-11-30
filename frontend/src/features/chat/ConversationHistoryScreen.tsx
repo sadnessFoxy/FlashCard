@@ -12,6 +12,7 @@ import {
 
 import { Dialog } from "../../components/feedback/Dialog";
 import { Button } from "../../components/ui/Button";
+import { ScreenHeader } from "../../components/ui/ScreenHeader";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import type { Conversation } from "./api";
 import { useConversations, useDeleteConversation } from "./hooks";
@@ -43,12 +44,11 @@ export function ConversationHistoryScreen({ spaceId }: { spaceId: string }) {
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityRole="link" onPress={() => backToChat()}>
-        <Text style={styles.link}>{t("history.back")}</Text>
-      </Pressable>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("history.title")}
-      </Text>
+      <ScreenHeader
+        title={t("history.title")}
+        backLabel={t("history.back")}
+        onBack={() => backToChat()}
+      />
 
       {conversations.isPending ? (
         <ActivityIndicator color={colors.primary} />
@@ -125,8 +125,6 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     width: "100%",
   },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   body: { color: colors.text, fontSize: fontSize.md },
   danger: { color: colors.danger, fontSize: fontSize.sm, fontWeight: "600" },
