@@ -56,7 +56,12 @@ function Initialize-Settings {
         $gemini = [System.Net.NetworkCredential]::new("", $secure).Password
     }
     $resendSecure = Read-Host "Resend API key for emails (hidden, Enter to skip)" -AsSecureString
-    $resend = [System.Net.NetworkCredential]::new("", $resendSecure).Password
+    $resend = ([System.Net.NetworkCredential]::new("", $resendSecure).Password).Trim().Trim('"', "'")
+    # Resend keys look like re_xxx; anything else (a stray character) is ignored.
+    if ($resend -and $resend -notmatch '^re_[A-Za-z0-9_]+$') {
+        Write-Host "That does not look like a Resend key (re_...); skipping email. Edit infra\deploy\.env later." -ForegroundColor Yellow
+        $resend = ""
+    }
 
     $text = @"
 # Written by tunnel.ps1. NEVER commit this file.
