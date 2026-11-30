@@ -158,13 +158,30 @@ function Get-TunnelUrl {
     return $found[$found.Count - 1].Value
 }
 
+# True once public DNS knows the address. Opening it earlier makes the home router
+# remember "does not exist" for several minutes.
+function Test-PublicDns([string]$Url) {
+    try {
+        $records = Resolve-DnsName ([uri]$Url).Host -Server 1.1.1.1 -Type A -DnsOnly -ErrorAction Stop
+        return [bool]($records | Where-Object IPAddress)
+    } catch { return $false }
+}
+
 function Wait-TunnelUrl {
     for ($i = 0; $i -lt 40; $i++) {
         $url = Get-TunnelUrl
-        if ($url) { return $url }
+        if ($url) { break }
         Start-Sleep -Seconds 3
     }
-    return $null
+    if (-not $url) { return $null }
+    for ($i = 0; $i -lt 30; $i++) {
+        if (Test-PublicDns $url) {
+            Start-Sleep -Seconds 5
+            return $url
+        }
+        Start-Sleep -Seconds 3
+    }
+    return $url
 }
 
 switch ($Action) {
