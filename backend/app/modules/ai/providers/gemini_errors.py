@@ -42,6 +42,22 @@ def _quota_ids(details: list[dict[str, Any]]) -> list[str]:
     return ids
 
 
+def _classify_quota_error(message: str, details: list[dict[str, Any]]) -> AppError:
+    """
+    The quota ids decide when Gemini sends them. Its 429 text always says "check your
+    plan and billing details", even for a per-minute limit, so the billing wording only
+    counts when no quota ids came with the error.
+    """
+    quota_ids = " ".join(_quota_ids(details)).lower()
+    if quota_ids.strip():
+        daily = any(h in quota_ids for h in _DAILY_HINTS)
+    else:
+        daily = any(h in message for h in _BILLING_HINTS)
+    if daily:
+        return AiQuotaExhaustedError()
+    return AiRateLimitedError(retry_after_seconds=_retry_delay_seconds(details))
+
+
 def classify_gemini_error(status_code: int, body: Any) -> AppError:
     error = body.get("error", {}) if isinstance(body, dict) else {}
     status = str(error.get("status", ""))
@@ -49,10 +65,7 @@ def classify_gemini_error(status_code: int, body: Any) -> AppError:
     details = error.get("details", []) if isinstance(error.get("details"), list) else []
 
     if status_code == 429 or status == "RESOURCE_EXHAUSTED":
-        quota_ids = " ".join(_quota_ids(details)).lower()
-        if any(h in quota_ids for h in _DAILY_HINTS) or any(h in message for h in _BILLING_HINTS):
-            return AiQuotaExhaustedError()
-        return AiRateLimitedError(retry_after_seconds=_retry_delay_seconds(details))
+        return _classify_quota_error(message, details)
 
     if status_code in (401, 403) or status in ("PERMISSION_DENIED", "UNAUTHENTICATED"):
         return AiQuotaExhaustedError()

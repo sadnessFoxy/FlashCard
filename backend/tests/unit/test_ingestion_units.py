@@ -197,6 +197,43 @@ def test_per_minute_429_is_rate_limited_with_retry_delay() -> None:
     assert exc.retry_after_seconds == 17
 
 
+def test_per_minute_429_with_gemini_billing_wording_is_still_rate_limited() -> None:
+    # Gemini's real per-minute 429 says "check your plan and billing details" too.
+    body = _err(
+        "RESOURCE_EXHAUSTED",
+        "You exceeded your current quota, please check your plan and billing details.",
+        [
+            {
+                "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                "violations": [
+                    {"quotaId": "EmbedContentInputTokensPerModelPerMinute-FreeTier"}
+                ],
+            },
+            {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "41s"},
+        ],
+    )
+    exc = classify_gemini_error(429, body)
+    assert isinstance(exc, AiRateLimitedError)
+    assert exc.retry_after_seconds == 41
+
+
+def test_daily_429_with_billing_wording_is_quota_exhausted() -> None:
+    body = _err(
+        "RESOURCE_EXHAUSTED",
+        "You exceeded your current quota, please check your plan and billing details.",
+        [
+            {
+                "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                "violations": [
+                    {"quotaId": "EmbedContentRequestsPerDayPerProjectPerModel-FreeTier"},
+                    {"quotaId": "EmbedContentInputTokensPerModelPerMinute-FreeTier"},
+                ],
+            },
+        ],
+    )
+    assert isinstance(classify_gemini_error(429, body), AiQuotaExhaustedError)
+
+
 def test_daily_429_is_quota_exhausted() -> None:
     body = _err(
         "RESOURCE_EXHAUSTED",

@@ -87,6 +87,7 @@
 | Cách tính số trang cho file Word (giới hạn số trang) | ~~Quy đổi sau khi chuyển đổi sang PDF~~ → theo dấu ngắt trang Word lưu trong file, không có thì 3.000 ký tự mỗi trang | Chuyển sang PDF cần LibreOffice (lớn, chưa có trong môi trường); cách mới không thêm phụ thuộc, lệch đôi chút so với bản in. Thêm LibreOffice sau nếu cần khớp tuyệt đối | 2026-11-14 | Đã đổi (tự quyết, F13) |
 | Xử lý tài liệu scan | Gemini đọc trực tiếp từng trang (đã làm ở F14, tối đa 50 trang scan mỗi tài liệu); Tesseract dự phòng **hoãn** vì môi trường chưa có chương trình Tesseract, khi AI ngừng thì tài liệu chờ `PAUSED_QUOTA` rồi tự chạy lại | Cả hai đều miễn phí trong điều kiện nhất định; cần thử trên tài liệu scan tiếng Việt thật. Xem docs/AI_PIPELINE.md, docs/specs/f14-scans.md | 2026-11-15 | Đã chốt phần Gemini, chờ thử scan thật; Tesseract hoãn |
 | Nâng giới hạn số trang mỗi tài liệu | 200 → 250 trang (giữ 20 MB; tài liệu scan vẫn tối đa 50 trang); thời gian tối đa của job xử lý 900 → 1200 giây | Người dùng thấy 200 trang hơi ít. Admin vẫn chỉnh được trong trang Cấu hình | 2026-12-01 | Đã đổi (người dùng yêu cầu) |
+| Phân loại lỗi 429 của Gemini | Theo mã hạn mức Gemini gửi kèm (quotaId): có "PerDay" mới là hết hạn mức ngày (tạm dừng tài liệu); còn lại là giới hạn mỗi phút (đợi rồi chạy tiếp). Chữ "billing" chỉ dùng khi không có mã | Câu báo lỗi 429 của Gemini luôn có chữ "billing", nên trước đây giới hạn mỗi phút bị hiểu là hết hạn mức ngày: tài liệu 238 trang bị tạm dừng mãi | 2026-12-01 | Đã sửa (lỗi người dùng báo) |
 
 ## Rủi ro & câu hỏi mở
 
