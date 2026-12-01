@@ -25,19 +25,36 @@ export function TextField({
   secureToggle,
   icon,
   testID,
+  onFocus,
+  onBlur,
   ...input
 }: Props) {
   const [revealed, setRevealed] = useState(false);
+  const [focused, setFocused] = useState(false);
   const secure = Boolean(secureToggle) && !revealed;
   return (
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
-      <View style={[styles.inputRow, error ? styles.inputRowError : null]}>
+      <View
+        style={[
+          styles.inputRow,
+          focused && styles.inputRowFocused,
+          error ? styles.inputRowError : null,
+        ]}
+      >
         {icon ? <Icon name={icon} size={20} color={colors.textMuted} /> : null}
         <TextInput
           {...input}
           accessibilityLabel={label}
           secureTextEntry={secure}
+          onFocus={(e) => {
+            setFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            onBlur?.(e);
+          }}
           placeholderTextColor={colors.textMuted}
           style={styles.input}
           testID={testID}
@@ -77,6 +94,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingHorizontal: 14,
   },
+  inputRowFocused: { borderColor: colors.primary },
   inputRowError: { borderColor: colors.danger },
   input: { color: colors.text, flex: 1, fontSize: 16, minHeight: 45 },
   toggle: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },

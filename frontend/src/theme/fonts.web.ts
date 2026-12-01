@@ -25,6 +25,9 @@ export function installAppFont(): void {
   ).join("");
   const style = document.createElement("style");
   style.id = "app-font";
-  style.textContent = `${faces}body,body *{font-family:'${FAMILY}',system-ui,sans-serif!important}`;
+  // Inputs show focus through their own border, so drop the browser outline.
+  style.textContent =
+    `${faces}body,body *{font-family:'${FAMILY}',system-ui,sans-serif!important}` +
+    "input:focus,textarea:focus{outline:none!important}";
   document.head.appendChild(style);
 }
