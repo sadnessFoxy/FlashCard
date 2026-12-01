@@ -91,6 +91,9 @@
   },
   "profile": {
     "title": "Hồ sơ",
+    "kicker": "Tài khoản",
+    "verified": "Đã xác minh",
+    "notVerified": "Chưa xác minh · bấm để nhập mã",
     "signedInAs": "Đang đăng nhập bằng",
     "verifyEmail": "Chưa xác minh email. Bấm để nhập mã.",
     "emailVerified": "Email đã được xác minh",
@@ -439,7 +442,19 @@
       },
       "queue": "Job đang chờ",
       "documents": "Tài liệu theo trạng thái",
-      "note": "Trạng thái cầu dao là của tiến trình API đang trả lời. Chưa có số liệu thời gian phản hồi (p95)."
+      "note": "Trạng thái cầu dao là của tiến trình API đang trả lời. Chưa có số liệu thời gian phản hồi (p95).",
+      "subtitle": "Tình hình hệ thống hôm nay",
+      "warnAiOff": "AI đang tắt: hỏi đáp chỉ tìm đoạn, tạo thẻ và trắc nghiệm tạm nghỉ.",
+      "warnBreaker": "Cầu dao AI đang ngắt vì Gemini lỗi liên tục.",
+      "warnBudget": "Ngân sách token hôm nay đã dùng {{percent}}%, vượt ngưỡng cảnh báo 80%.",
+      "openSettings": "Xem cấu hình",
+      "activeHint_one": "{{count}} người hoạt động hôm nay",
+      "activeHint_other": "{{count}} người hoạt động hôm nay",
+      "limitHint": "Giới hạn {{limit}} mỗi người",
+      "resetHint": "Đặt lại lúc 00:00",
+      "aiWorking": "AI đang hoạt động",
+      "aiToday": "AI hôm nay",
+      "aiStopped": "AI đang bị tắt"
     },
     "users": {
       "title": "Người dùng",
@@ -467,7 +482,7 @@
       "noExpiry": "khi gỡ bỏ",
       "quotaDefault": "Đang dùng hạn mức mặc định.",
       "quotaLimit": "Số câu mỗi ngày",
-      "quotaDays": "Trong bao nhiêu ngày (bỏ trống: không thời hạn)",
+      "quotaDays": "Số ngày áp dụng",
       "quotaClear": "Gỡ hạn mức riêng",
       "confirm": {
         "block": {
@@ -482,14 +497,43 @@
           "title": "Xóa tài khoản theo yêu cầu?",
           "message": "Toàn bộ dữ liệu của người dùng bị xóa vĩnh viễn. Chỉ làm khi người dùng yêu cầu; ghi lý do hoặc mã yêu cầu."
         }
-      }
+      },
+      "summary_one": "{{count}} người dùng, {{blocked}} bị khóa",
+      "summary_other": "{{count}} người dùng, {{blocked}} bị khóa",
+      "unverifiedShort": "Chưa xác minh",
+      "verifiedShort": "Đã xác minh",
+      "colUser": "Người dùng",
+      "colMethods": "Đăng nhập",
+      "colStatus": "Trạng thái",
+      "colDocuments": "Tài liệu",
+      "colQuestions": "Hỏi hôm nay",
+      "method": {
+        "email": "Email",
+        "google": "Google"
+      },
+      "empty": "Không có người dùng nào khớp.",
+      "detailTitle": "Chi tiết người dùng",
+      "backToList": "Danh sách người dùng",
+      "createdAt": "Ngày tạo",
+      "emailLabel": "Email",
+      "usageTitle": "Mức sử dụng",
+      "actionsTitle": "Thao tác quản trị",
+      "quotaSave": "Lưu hạn mức",
+      "audited": "Mọi thao tác đều được ghi vào nhật ký kiểm toán.",
+      "quotaDaysHint": "Bỏ trống: không thời hạn"
     },
     "documents": {
       "title": "Tài liệu và job",
       "all": "Tất cả",
       "empty": "Không có tài liệu nào.",
       "attempts_one": "{{count}} lần thử",
-      "attempts_other": "{{count}} lần thử"
+      "attempts_other": "{{count}} lần thử",
+      "subtitle": "Hàng đợi xử lý tài liệu và tạo vector",
+      "colDocument": "Tài liệu",
+      "colStatus": "Trạng thái",
+      "colReason": "Nguyên nhân",
+      "colUpdated": "Cập nhật",
+      "privacy": "Chỉ hiện tên file, mã lỗi và trạng thái, không hiện nội dung tài liệu."
     },
     "settings": {
       "title": "Cấu hình",
@@ -504,15 +548,50 @@
       "review": "Xem lại thay đổi",
       "save": "Lưu thay đổi",
       "invalid": "Có giá trị không hợp lệ.",
-      "applies": "Thay đổi áp dụng cho mọi tiến trình trong khoảng 15 giây và được ghi vào nhật ký."
+      "applies": "Thay đổi áp dụng cho mọi tiến trình trong khoảng 15 giây và được ghi vào nhật ký.",
+      "subtitle": "Hạn mức, giới hạn tải lên và công tắc khẩn cấp",
+      "group": {
+        "quota": {
+          "title": "Hạn mức mặc định",
+          "hint": "Áp dụng cho mọi người dùng chưa có hạn mức riêng."
+        },
+        "uploads": {
+          "title": "Giới hạn tải lên",
+          "hint": "Kiểm tra trước khi tài liệu vào hàng đợi."
+        },
+        "budget": {
+          "title": "Ngân sách AI",
+          "hint": "Tổng token cả hệ thống được dùng mỗi ngày."
+        }
+      },
+      "emergency": "Vùng khẩn cấp"
     },
     "audit": {
       "title": "Nhật ký kiểm toán",
-      "empty": "Chưa có thao tác nào."
+      "empty": "Chưa có thao tác nào.",
+      "subtitle": "Chỉ để xem, không sửa hoặc xóa được",
+      "colTime": "Thời gian",
+      "colActor": "Quản trị viên",
+      "colAction": "Hành động",
+      "colTarget": "Đối tượng",
+      "colDetail": "Chi tiết",
+      "wholeSystem": "Toàn hệ thống",
+      "readOnly": "Bản ghi chỉ được thêm vào, không chỉnh sửa được.",
+      "action": {
+        "settings_update": "Đổi cấu hình",
+        "user_block": "Khóa người dùng",
+        "user_unblock": "Mở khóa người dùng",
+        "user_sign_out": "Buộc đăng xuất",
+        "user_quota": "Đặt hạn mức riêng",
+        "user_delete": "Xóa tài khoản",
+        "document_retry": "Thử lại tài liệu"
+      }
     },
     "errors": {
       "self": "Không thể thực hiện thao tác này với chính tài khoản của bạn."
-    }
+    },
+    "brand": "Quản trị",
+    "privacyNote": "Quản trị viên chỉ xem số liệu và trạng thái, không xem nội dung tài liệu hay hội thoại."
   },
   "usage": {
     "kinds": {

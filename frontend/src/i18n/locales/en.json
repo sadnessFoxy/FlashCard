@@ -91,6 +91,9 @@
   },
   "profile": {
     "title": "Profile",
+    "kicker": "Account",
+    "verified": "Verified",
+    "notVerified": "Not verified · tap to enter the code",
     "signedInAs": "Signed in as",
     "verifyEmail": "Email not verified. Tap to enter the code.",
     "emailVerified": "Email verified",
@@ -439,7 +442,19 @@
       },
       "queue": "Queued jobs",
       "documents": "Documents by status",
-      "note": "The breaker state is the one of the API process answering. Response time metrics (p95) are not collected yet."
+      "note": "The breaker state is the one of the API process answering. Response time metrics (p95) are not collected yet.",
+      "subtitle": "How the system is doing today",
+      "warnAiOff": "AI is off: Q&A only finds passages; cards and quizzes are paused.",
+      "warnBreaker": "The AI breaker is open because Gemini keeps failing.",
+      "warnBudget": "{{percent}}% of today's token budget is used, past the 80% warning.",
+      "openSettings": "Open settings",
+      "activeHint_one": "{{count}} active today",
+      "activeHint_other": "{{count}} active today",
+      "limitHint": "Limit {{limit}} per user",
+      "resetHint": "Resets at 00:00",
+      "aiWorking": "AI is working",
+      "aiToday": "AI today",
+      "aiStopped": "AI is switched off"
     },
     "users": {
       "title": "Users",
@@ -467,7 +482,7 @@
       "noExpiry": "removed",
       "quotaDefault": "Using the default limit.",
       "quotaLimit": "Questions per day",
-      "quotaDays": "For how many days (empty: no end)",
+      "quotaDays": "Days it applies",
       "quotaClear": "Remove custom limit",
       "confirm": {
         "block": {
@@ -482,14 +497,43 @@
           "title": "Delete on the user's request?",
           "message": "All of this user's data is permanently deleted. Only do this on request; record the reason or ticket."
         }
-      }
+      },
+      "summary_one": "{{count}} user, {{blocked}} blocked",
+      "summary_other": "{{count}} users, {{blocked}} blocked",
+      "unverifiedShort": "Not verified",
+      "verifiedShort": "Verified",
+      "colUser": "User",
+      "colMethods": "Sign-in",
+      "colStatus": "Status",
+      "colDocuments": "Documents",
+      "colQuestions": "Questions today",
+      "method": {
+        "email": "Email",
+        "google": "Google"
+      },
+      "empty": "No matching users.",
+      "detailTitle": "User details",
+      "backToList": "All users",
+      "createdAt": "Created",
+      "emailLabel": "Email",
+      "usageTitle": "Usage",
+      "actionsTitle": "Admin actions",
+      "quotaSave": "Save limit",
+      "audited": "Every action is written to the audit log.",
+      "quotaDaysHint": "Empty: no end date"
     },
     "documents": {
       "title": "Documents and jobs",
       "all": "All",
       "empty": "No documents.",
       "attempts_one": "{{count}} attempt",
-      "attempts_other": "{{count}} attempts"
+      "attempts_other": "{{count}} attempts",
+      "subtitle": "Document processing and embedding queue",
+      "colDocument": "Document",
+      "colStatus": "Status",
+      "colReason": "Reason",
+      "colUpdated": "Updated",
+      "privacy": "Only file names, error codes and statuses are shown, never document content."
     },
     "settings": {
       "title": "Settings",
@@ -504,15 +548,50 @@
       "review": "Review changes",
       "save": "Save changes",
       "invalid": "Some values are invalid.",
-      "applies": "Changes reach every process within about 15 seconds and are written to the audit log."
+      "applies": "Changes reach every process within about 15 seconds and are written to the audit log.",
+      "subtitle": "Limits, upload rules and the emergency switch",
+      "group": {
+        "quota": {
+          "title": "Default limits",
+          "hint": "For every user without a personal limit."
+        },
+        "uploads": {
+          "title": "Upload limits",
+          "hint": "Checked before a document enters the queue."
+        },
+        "budget": {
+          "title": "AI budget",
+          "hint": "Tokens the whole system may use per day."
+        }
+      },
+      "emergency": "Emergency zone"
     },
     "audit": {
       "title": "Audit log",
-      "empty": "No actions yet."
+      "empty": "No actions yet.",
+      "subtitle": "Read only: entries cannot be edited or deleted",
+      "colTime": "Time",
+      "colActor": "Admin",
+      "colAction": "Action",
+      "colTarget": "Target",
+      "colDetail": "Details",
+      "wholeSystem": "Whole system",
+      "readOnly": "Entries are append-only and cannot be edited.",
+      "action": {
+        "settings_update": "Changed settings",
+        "user_block": "Blocked user",
+        "user_unblock": "Unblocked user",
+        "user_sign_out": "Signed user out",
+        "user_quota": "Set personal limit",
+        "user_delete": "Deleted account",
+        "document_retry": "Retried document"
+      }
     },
     "errors": {
       "self": "You can't do this to your own account."
-    }
+    },
+    "brand": "Admin",
+    "privacyNote": "Admins only see numbers and statuses, never document or chat content."
   },
   "usage": {
     "kinds": {

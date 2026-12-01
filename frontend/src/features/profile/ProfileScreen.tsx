@@ -1,17 +1,15 @@
 import { useRouter } from "expo-router";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { Avatar } from "../../components/ui/Avatar";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
-import { ChipGroup } from "../../components/ui/ChipGroup";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { Card } from "../../components/ui/Card";
+import { Icon, type IconName } from "../../components/ui/Icon";
+import { SegmentedTabs } from "../../components/ui/SegmentedTabs";
+import { colors, fontSize, spacing } from "../../theme/tokens";
 import type { Locale } from "../auth/api";
 import { useAuthStore } from "../auth/useAuthStore";
 import { UsageCard } from "../usage/UsageCard";
@@ -24,7 +22,7 @@ const LANGUAGES: { value: Locale; label: string }[] = [
   { value: "en", label: "English" },
 ];
 
-/** Screen 4: account, language, today's AI allowance, password, sign out, delete (U4, U9, U10). */
+/** Screen 4: account, today's AI allowance, language, password, sign out, delete (U4, U9, U10). */
 export function ProfileScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -36,10 +34,11 @@ export function ProfileScreen() {
   const [signingOut, setSigningOut] = useState(false);
   const [languageError, setLanguageError] = useState(false);
 
-  async function chooseLanguage(locale: string) {
+  async function chooseLanguage(locale: Locale) {
+    if (locale === user?.locale) return;
     setLanguageError(false);
     try {
-      userUpdated(await updateLanguage(locale as Locale));
+      userUpdated(await updateLanguage(locale));
     } catch {
       setLanguageError(true);
     }
@@ -56,61 +55,89 @@ export function ProfileScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title} accessibilityRole="header">
-        {t("profile.title")}
-      </Text>
-
-      <Section title={t("profile.signedInAs")}>
-        <Text style={styles.value} testID="profile-email">
-          {user?.email}
+      <View>
+        <Text style={styles.kicker}>{t("profile.kicker")}</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          {t("profile.title")}
         </Text>
-        {user && !user.email_verified ? (
-          <Pressable
-            accessibilityRole="link"
-            onPress={() => router.push("/spaces/verify-email")}
-            testID="profile-verify"
-          >
-            <Text style={styles.link}>{t("profile.verifyEmail")}</Text>
-          </Pressable>
-        ) : (
-          <Text style={styles.muted}>{t("profile.emailVerified")}</Text>
-        )}
-      </Section>
+      </View>
 
-      <Section title={t("profile.language")}>
-        <ChipGroup
+      <Card>
+        <View style={styles.account}>
+          <Avatar email={user?.email} />
+          <View style={styles.accountText}>
+            <Text style={styles.email} numberOfLines={1} testID="profile-email">
+              {user?.email}
+            </Text>
+            {user && !user.email_verified ? (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={t("profile.verifyEmail")}
+                onPress={() => router.push("/spaces/verify-email")}
+                testID="profile-verify"
+              >
+                <Badge
+                  label={t("profile.notVerified")}
+                  tone="warning"
+                  icon="alert"
+                />
+              </Pressable>
+            ) : (
+              <Badge
+                label={t("profile.verified")}
+                tone="success"
+                icon="check"
+              />
+            )}
+          </View>
+        </View>
+      </Card>
+
+      <UsageCard />
+
+      <Card style={styles.gap}>
+        <View style={styles.cardHead}>
+          <Text style={styles.cardTitle}>{t("profile.language")}</Text>
+          <Icon name="globe" size={20} color={colors.textMuted} />
+        </View>
+        <SegmentedTabs
           options={LANGUAGES}
-          value={user?.locale ?? null}
+          value={user?.locale ?? "vi"}
           onChange={(value) => void chooseLanguage(value)}
           testID="profile-language"
         />
         {languageError ? (
           <Text style={styles.error}>{t("common.error")}</Text>
         ) : null}
-      </Section>
+      </Card>
 
-      <UsageCard />
-
-      <View style={styles.actions}>
-        <Button
+      <Card style={styles.list}>
+        <ListRow
+          icon="key"
           label={t("profile.changePassword")}
-          variant="secondary"
           onPress={() => setChangingPassword(true)}
           testID="profile-change-password"
         />
-        <Button
-          label={t("auth.logout")}
-          variant="secondary"
-          onPress={() => void signOut()}
-          loading={signingOut}
-          testID="profile-logout"
-        />
-        <Button
-          label={t("profile.deleteAccount")}
-          variant="danger"
-          onPress={() => setDeleting(true)}
-          testID="profile-delete"
-        />
+      </Card>
+
+      <View style={styles.actions}>
+        <View style={styles.action}>
+          <Button
+            label={t("auth.logout")}
+            variant="outline"
+            onPress={() => void signOut()}
+            loading={signingOut}
+            testID="profile-logout"
+          />
+        </View>
+        <View style={styles.action}>
+          <Button
+            label={t("profile.deleteAccount")}
+            variant="dangerOutline"
+            onPress={() => setDeleting(true)}
+            testID="profile-delete"
+          />
+        </View>
       </View>
 
       <ChangePasswordDialog
@@ -125,41 +152,68 @@ export function ProfileScreen() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function ListRow({
+  icon,
+  label,
+  onPress,
+  testID,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  testID?: string;
+}) {
   return (
-    <View style={styles.card}>
-      <Text style={styles.label}>{title}</Text>
-      {children}
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={styles.row}
+      testID={testID}
+    >
+      <Icon name={icon} size={20} color={colors.textMuted} />
+      <Text style={styles.rowLabel}>{label}</Text>
+      <Icon name="chevronRight" size={18} color={colors.textMuted} />
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     alignSelf: "center",
-    gap: spacing.lg,
+    gap: spacing.md,
     maxWidth: 640,
-    padding: spacing.xl,
+    paddingBottom: spacing.xl,
+    paddingHorizontal: 20,
+    paddingTop: 22,
     width: "100%",
   },
+  kicker: { color: colors.textMuted, fontSize: fontSize.sm, fontWeight: "500" },
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
     fontWeight: "700",
     letterSpacing: -0.4,
+    marginTop: 2,
   },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    gap: spacing.sm,
-    padding: spacing.lg,
+  account: { alignItems: "center", flexDirection: "row", gap: 14 },
+  accountText: { flex: 1, gap: 6, minWidth: 0 },
+  email: { color: colors.text, fontSize: 16, fontWeight: "700" },
+  gap: { gap: 10 },
+  cardHead: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
-  label: { color: colors.textMuted, fontSize: fontSize.sm },
-  value: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
-  muted: { color: colors.textMuted, fontSize: fontSize.sm },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
+  cardTitle: { color: colors.text, fontSize: 14, fontWeight: "600" },
+  list: { paddingVertical: spacing.xs },
+  row: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: spacing.md,
+    minHeight: 54,
+  },
+  rowLabel: { color: colors.text, flex: 1, fontSize: fontSize.md },
   error: { color: colors.danger, fontSize: fontSize.sm },
-  actions: { gap: spacing.sm },
+  actions: { flexDirection: "row", gap: spacing.md, marginTop: spacing.sm },
+  action: { flex: 1 },
 });

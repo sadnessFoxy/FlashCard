@@ -16,6 +16,7 @@ export const colors = {
   background: "#F6F4EF",
   danger: "#A12B2B",
   dangerBg: "#FBE4E4",
+  dangerBorder: "#D9A3A3",
   success: "#1F6B45",
   successBg: "#E0F1E7",
   warning: "#7A5200",
@@ -24,6 +25,12 @@ export const colors = {
   dueBg: "#FBE6DD",
   neutralText: "#3F4A55",
   highlight: "#FBEBC4",
+  // Admin console sidebar
+  navBg: "#0B3F4D",
+  navText: "#B9D3DA",
+  navMuted: "#9CC1CB",
+  rowDivider: "#EFEBE3",
+  tableHead: "#FAF8F4",
 } as const;
 
 export const spacing = {

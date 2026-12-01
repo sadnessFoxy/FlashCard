@@ -3,8 +3,12 @@ import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { Icon, type IconName } from "./Icon";
 
-/** primary: filled teal; outline: teal border; secondary: neutral border; danger: filled red. */
-type Variant = "primary" | "outline" | "secondary" | "danger";
+/**
+ * primary: filled teal; outline: teal border; secondary: neutral border; soft: pale teal;
+ * danger: filled red; dangerOutline: red text on white.
+ */
+type Variant =
+  "primary" | "outline" | "secondary" | "soft" | "danger" | "dangerOutline";
 
 interface Props {
   label: string;
@@ -36,7 +40,16 @@ const LOOK: Record<Variant, { box: object; text: string }> = {
     },
     text: colors.text,
   },
+  soft: { box: { backgroundColor: colors.primarySoft }, text: colors.primary },
   danger: { box: { backgroundColor: colors.danger }, text: colors.onPrimary },
+  dangerOutline: {
+    box: {
+      backgroundColor: colors.surface,
+      borderColor: colors.dangerBorder,
+      borderWidth: 1.5,
+    },
+    text: colors.danger,
+  },
 };
 
 export function Button({

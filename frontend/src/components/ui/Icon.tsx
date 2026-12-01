@@ -85,6 +85,51 @@ const ICONS = {
   logout: (
     <Path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />
   ),
+  // Admin console
+  home: <Path d="M4 11l8-7 8 7v9H4z" />,
+  users: (
+    <>
+      <Circle cx={9} cy={8} r={3} />
+      <Path d="M3 19c0-3 3-5 6-5s6 2 6 5" />
+      <Circle cx={17} cy={9} r={2.5} />
+      <Path d="M16 14c3 0 5 2 5 5" />
+    </>
+  ),
+  jobs: (
+    <>
+      <Rect x={4} y={4} width={16} height={6} rx={2} />
+      <Rect x={4} y={14} width={16} height={6} rx={2} />
+    </>
+  ),
+  sliders: (
+    <>
+      <Path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <Circle cx={15} cy={7} r={2} />
+      <Circle cx={9} cy={17} r={2} />
+    </>
+  ),
+  clipboard: (
+    <>
+      <Rect x={5} y={4} width={14} height={17} rx={2} />
+      <Path d="M9 3h6v3H9zM9 12h6M9 16h6" />
+    </>
+  ),
+  shield: <Path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" />,
+  bolt: <Path d="M13 3L5 14h6l-1 7 8-11h-6z" />,
+  message: <Path d="M4 5h16v11H9l-5 4z" />,
+  refresh: <Path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" />,
+  search: (
+    <>
+      <Circle cx={11} cy={11} r={6} />
+      <Path d="M20 20l-4.5-4.5" />
+    </>
+  ),
+  key: (
+    <>
+      <Circle cx={8} cy={14} r={4} />
+      <Path d="M11 11l8-8M16 6l3 3M14 8l2 2" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof ICONS;
