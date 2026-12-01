@@ -514,5 +514,24 @@
     "errors": {
       "self": "You can't do this to your own account."
     }
+  },
+  "usage": {
+    "kinds": {
+      "questions": "Questions",
+      "cards": "AI card suggestions",
+      "quizzes": "Quiz generation",
+      "summaries": "Chapter summaries"
+    },
+    "short": {
+      "questions": "Questions",
+      "cards": "AI cards",
+      "quizzes": "Quizzes"
+    },
+    "left": "{{remaining}}/{{limit}} left",
+    "usedUp": "Used up",
+    "leftToday": "left today",
+    "resetsIn": "Resets in {{hours}} h {{minutes}} min (midnight, Vietnam time).",
+    "loadError": "Could not load your allowance.",
+    "openDetails": "Open your profile for the full AI allowance"
   }
 }

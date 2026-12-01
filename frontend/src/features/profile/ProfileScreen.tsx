@@ -15,7 +15,7 @@ import { ChipGroup } from "../../components/ui/ChipGroup";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import type { Locale } from "../auth/api";
 import { useAuthStore } from "../auth/useAuthStore";
-import { useUsage } from "../chat/hooks";
+import { UsageCard } from "../usage/UsageCard";
 import { updateLanguage } from "./api";
 import { ChangePasswordDialog } from "./ChangePasswordDialog";
 import { DeleteAccountDialog } from "./DeleteAccountDialog";
@@ -32,7 +32,6 @@ export function ProfileScreen() {
   const user = useAuthStore((s) => s.user);
   const userUpdated = useAuthStore((s) => s.userUpdated);
   const logout = useAuthStore((s) => s.logout);
-  const usage = useUsage();
   const [changingPassword, setChangingPassword] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -91,39 +90,7 @@ export function ProfileScreen() {
         ) : null}
       </Section>
 
-      <Section title={t("profile.usageTitle")}>
-        {usage.data ? (
-          <>
-            <Text style={styles.text} testID="profile-questions">
-              {t("chat.quota", {
-                remaining: usage.data.remaining,
-                limit: usage.data.daily_limit,
-              })}
-            </Text>
-            <Text style={styles.text} testID="profile-card-suggestions">
-              {t("profile.cardSuggestionsLeft", {
-                remaining: usage.data.card_suggestions.remaining,
-                limit: usage.data.card_suggestions.daily_limit,
-              })}
-            </Text>
-            <Text style={styles.text} testID="profile-quizzes">
-              {t("profile.quizzesLeft", {
-                remaining: usage.data.quizzes.remaining,
-                limit: usage.data.quizzes.daily_limit,
-              })}
-            </Text>
-            <Text style={styles.text} testID="profile-summaries">
-              {t("profile.summariesLeft", {
-                remaining: usage.data.summaries.remaining,
-                limit: usage.data.summaries.daily_limit,
-              })}
-            </Text>
-            <Text style={styles.muted}>{t("profile.usageResets")}</Text>
-          </>
-        ) : (
-          <Text style={styles.muted}> </Text>
-        )}
-      </Section>
+      <UsageCard />
 
       <View style={styles.actions}>
         {user?.role === "admin" && Platform.OS === "web" ? (
@@ -200,7 +167,6 @@ const styles = StyleSheet.create({
   },
   label: { color: colors.textMuted, fontSize: fontSize.sm },
   value: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
-  text: { color: colors.text, fontSize: fontSize.md },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
   error: { color: colors.danger, fontSize: fontSize.sm },

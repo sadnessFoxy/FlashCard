@@ -514,5 +514,24 @@
     "errors": {
       "self": "Không thể thực hiện thao tác này với chính tài khoản của bạn."
     }
+  },
+  "usage": {
+    "kinds": {
+      "questions": "Hỏi đáp",
+      "cards": "Tạo thẻ bằng AI",
+      "quizzes": "Tạo trắc nghiệm",
+      "summaries": "Tóm tắt chương"
+    },
+    "short": {
+      "questions": "Lượt hỏi",
+      "cards": "Tạo thẻ AI",
+      "quizzes": "Trắc nghiệm"
+    },
+    "left": "còn {{remaining}}/{{limit}}",
+    "usedUp": "Đã hết lượt",
+    "leftToday": "còn hôm nay",
+    "resetsIn": "Đặt lại sau {{hours}} giờ {{minutes}} phút (lúc 0 giờ, giờ Việt Nam).",
+    "loadError": "Không tải được hạn mức.",
+    "openDetails": "Mở hồ sơ để xem chi tiết hạn mức AI"
   }
 }

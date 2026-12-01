@@ -29,6 +29,7 @@ import {
   useSpaces,
 } from "./hooks";
 import { VerifyEmailBanner } from "../auth/VerifyEmailBanner";
+import { UsageStrip } from "../usage/UsageStrip";
 import { DeleteSpaceDialog, SpaceNameDialog } from "./SpaceDialogs";
 
 const SPACE_TONES: Tone[] = ["primary", "amber", "indigo"];
@@ -147,6 +148,7 @@ export function SpacesScreen() {
       <Text style={styles.title} accessibilityRole="header">
         {t("tabs.spaces")}
       </Text>
+      <UsageStrip />
 
       <View style={styles.body}>{renderBody()}</View>
 

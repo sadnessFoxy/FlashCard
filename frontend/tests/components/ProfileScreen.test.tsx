@@ -75,9 +75,12 @@ it("shows the account and today's AI allowance", async () => {
   expect(screen.getByTestId("profile-email").props.children).toBe(
     "learner@example.com",
   );
-  expect(await screen.findByText("Còn 26/30 câu hỏi hôm nay")).toBeTruthy();
   expect(
-    screen.getByText("Còn 9/10 lượt tạo thẻ bằng AI hôm nay"),
+    await screen.findByLabelText("Còn 26/30 câu hỏi hôm nay"),
+  ).toBeTruthy();
+  expect(screen.getByText("còn 26/30")).toBeTruthy();
+  expect(
+    screen.getByLabelText("Còn 9/10 lượt tạo thẻ bằng AI hôm nay"),
   ).toBeTruthy();
 });
 
