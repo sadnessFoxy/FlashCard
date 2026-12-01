@@ -113,8 +113,7 @@
       "confirmationMismatch": "The email doesn't match."
     },
     "quizzesLeft": "{{remaining}}/{{limit}} quiz generations left today",
-    "summariesLeft": "{{remaining}}/{{limit}} summaries left today",
-    "adminConsole": "Admin console"
+    "summariesLeft": "{{remaining}}/{{limit}} summaries left today"
   },
   "spaces": {
     "title": "Spaces",
@@ -408,7 +407,7 @@
     }
   },
   "admin": {
-    "webOnly": "The admin console works in a web browser only.",
+    "webOnly": "Admin accounts work in a web browser only. Open the app on a computer, or sign in with a study account.",
     "notAdmin": "This account is not an admin.",
     "loadError": "Couldn't load admin data.",
     "reason": "Reason",
@@ -418,7 +417,7 @@
       "documents": "Documents and jobs",
       "settings": "Settings",
       "audit": "Audit log",
-      "exit": "Back to the app"
+      "changePassword": "Change password"
     },
     "overview": {
       "title": "Overview",

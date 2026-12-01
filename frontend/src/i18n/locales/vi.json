@@ -113,8 +113,7 @@
       "confirmationMismatch": "Email nhập lại không khớp."
     },
     "quizzesLeft": "Còn {{remaining}}/{{limit}} lượt tạo trắc nghiệm hôm nay",
-    "summariesLeft": "Còn {{remaining}}/{{limit}} lượt tóm tắt hôm nay",
-    "adminConsole": "Trang quản trị"
+    "summariesLeft": "Còn {{remaining}}/{{limit}} lượt tóm tắt hôm nay"
   },
   "spaces": {
     "title": "Không gian",
@@ -408,7 +407,7 @@
     }
   },
   "admin": {
-    "webOnly": "Trang quản trị chỉ dùng trên trình duyệt web.",
+    "webOnly": "Tài khoản quản trị chỉ dùng được trên trình duyệt web. Hãy mở app trên máy tính, hoặc đăng nhập bằng tài khoản học tập.",
     "notAdmin": "Tài khoản này không có quyền quản trị.",
     "loadError": "Không tải được dữ liệu quản trị.",
     "reason": "Lý do",
@@ -418,7 +417,7 @@
       "documents": "Tài liệu và job",
       "settings": "Cấu hình",
       "audit": "Nhật ký",
-      "exit": "Về ứng dụng"
+      "changePassword": "Đổi mật khẩu"
     },
     "overview": {
       "title": "Tổng quan",

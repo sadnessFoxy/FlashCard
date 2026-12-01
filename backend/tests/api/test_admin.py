@@ -85,6 +85,28 @@ async def test_admin_endpoints_require_the_admin_role(client: AsyncClient) -> No
     assert (await client.get("/v1/admin/overview")).status_code == 401
 
 
+# Admin accounts run the console only: study endpoints refuse them, their own account works.
+async def test_admin_accounts_cannot_use_study_features(client: AsyncClient) -> None:
+    admin = await make_admin(client)
+    for method, url in [
+        ("GET", "/v1/spaces"),
+        ("POST", "/v1/spaces"),
+        ("GET", "/v1/documents"),
+        ("GET", "/v1/conversations"),
+        ("GET", "/v1/decks"),
+        ("GET", "/v1/reviews/due"),
+        ("GET", "/v1/quizzes"),
+        ("GET", "/v1/usage/me"),
+    ]:
+        response = await client.request(
+            method, url, headers={**NATIVE, **admin.auth}, json={"name": "x"}
+        )
+        assert response.status_code == 403, url
+        assert response.json()["code"] == "ADMIN_ACCOUNT", url
+    assert (await call(client, "GET", "/v1/me", admin)).status_code == 200
+    assert (await call(client, "GET", "/v1/admin/overview", admin)).status_code == 200
+
+
 # 2. Overview counts users, documents, questions and tokens of today.
 async def test_overview(client: AsyncClient) -> None:
     admin = await make_admin(client)

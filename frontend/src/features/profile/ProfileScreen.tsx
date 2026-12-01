@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -93,14 +92,6 @@ export function ProfileScreen() {
       <UsageCard />
 
       <View style={styles.actions}>
-        {user?.role === "admin" && Platform.OS === "web" ? (
-          <Button
-            label={t("profile.adminConsole")}
-            variant="secondary"
-            onPress={() => router.push("/admin")}
-            testID="profile-admin"
-          />
-        ) : null}
         <Button
           label={t("profile.changePassword")}
           variant="secondary"

@@ -101,8 +101,30 @@ it("keeps non-admins and phones out", () => {
   );
   // Tests run as a native platform, so the web-only notice comes first.
   expect(
-    screen.getByText("Trang quản trị chỉ dùng trên trình duyệt web."),
+    screen.getByText(/Tài khoản quản trị chỉ dùng được trên trình duyệt web/),
   ).toBeTruthy();
+  // A user account is not offered a sign-out here.
+  expect(screen.queryByTestId("admin-gate-logout")).toBeNull();
+});
+
+it("lets an admin on a phone sign out", () => {
+  useAuthStore.setState({
+    status: "signedIn",
+    user: {
+      id: "u1",
+      email: "a@b.c",
+      email_verified: true,
+      locale: "vi",
+      role: "admin",
+      created_at: NOW,
+    },
+  });
+  render(
+    <AdminGate>
+      <></>
+    </AdminGate>,
+  );
+  expect(screen.getByTestId("admin-gate-logout")).toBeTruthy();
 });
 
 it("shows the overview and highlights problems", async () => {

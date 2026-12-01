@@ -31,7 +31,10 @@ async def promote(email: str) -> str:
         if user.email_verified_at is None:
             user.email_verified_at = datetime.now(UTC)
         await session.commit()
-        return "Done: this account is now an admin."
+        return (
+            "Done: this account is now an admin. It opens the admin console only;"
+            " use another account to study."
+        )
 
 
 def main() -> None:

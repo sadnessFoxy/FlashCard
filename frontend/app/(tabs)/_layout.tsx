@@ -24,9 +24,12 @@ function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
 export default function TabsLayout() {
   const { t } = useTranslation();
   const status = useAuthStore((s) => s.status);
+  const role = useAuthStore((s) => s.user?.role);
 
   if (status === "unknown") return <SplashScreen />;
   if (status !== "signedIn") return <Redirect href="/" />;
+  // Admin accounts only get the console; the API refuses study calls for them too.
+  if (role === "admin") return <Redirect href="/admin" />;
 
   return (
     <Tabs

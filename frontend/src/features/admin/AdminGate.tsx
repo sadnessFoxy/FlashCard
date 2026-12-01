@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
+import { Button } from "../../components/ui/Button";
 import { colors, fontSize, spacing } from "../../theme/tokens";
 import { useAuthStore } from "../auth/useAuthStore";
 
@@ -23,9 +24,21 @@ export function AdminGate({ children }: { children: ReactNode }) {
 }
 
 function Notice({ text }: { text: string }) {
+  const { t } = useTranslation();
+  // Only an admin stuck on a phone needs a way out; users just go back.
+  const isAdmin = useAuthStore((s) => s.user?.role === "admin");
+  const logout = useAuthStore((s) => s.logout);
   return (
     <View style={styles.center} testID="admin-gate-notice">
       <Text style={styles.text}>{text}</Text>
+      {isAdmin ? (
+        <Button
+          label={t("auth.logout")}
+          variant="outline"
+          onPress={() => void logout()}
+          testID="admin-gate-logout"
+        />
+      ) : null}
     </View>
   );
 }
@@ -34,6 +47,7 @@ const styles = StyleSheet.create({
   center: {
     alignItems: "center",
     flex: 1,
+    gap: spacing.lg,
     justifyContent: "center",
     padding: spacing.xl,
   },

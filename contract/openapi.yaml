@@ -52,6 +52,8 @@ tags:
       Admin console (spec: docs/specs/f16-admin.md). The admin role is checked on the server for
       every call (`FORBIDDEN` otherwise). Metadata only: never document or chat content (R13).
       Every change is written to the audit log.
+      Admin accounts run the console only: spaces, documents, conversations, study and usage
+      endpoints answer 403 `ADMIN_ACCOUNT` for them.
 security:
   - BearerAuth: []
   - CookieAuth: []

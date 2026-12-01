@@ -1,5 +1,5 @@
 import { useRouter, type Href } from "expo-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -11,6 +11,8 @@ import {
 } from "react-native";
 
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { useAuthStore } from "../auth/useAuthStore";
+import { ChangePasswordDialog } from "../profile/ChangePasswordDialog";
 
 const NAV: { href: Href; key: string }[] = [
   { href: "/admin", key: "overview" },
@@ -47,12 +49,7 @@ export function AdminPage({
             <Text style={styles.navText}>{t(`admin.nav.${item.key}`)}</Text>
           </Pressable>
         ))}
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => router.replace("/spaces")}
-        >
-          <Text style={styles.navMuted}>{t("admin.nav.exit")}</Text>
-        </Pressable>
+        <AccountLinks />
       </View>
       <Text style={styles.title} accessibilityRole="header">
         {title}
@@ -65,6 +62,37 @@ export function AdminPage({
         children
       )}
     </ScrollView>
+  );
+}
+
+/** The admin's own account: who is signed in, change password, sign out. */
+function AccountLinks() {
+  const { t } = useTranslation();
+  const email = useAuthStore((s) => s.user?.email);
+  const logout = useAuthStore((s) => s.logout);
+  const [changingPassword, setChangingPassword] = useState(false);
+  return (
+    <View style={styles.account}>
+      {email ? <Text style={styles.navMuted}>{email}</Text> : null}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => setChangingPassword(true)}
+        testID="admin-change-password"
+      >
+        <Text style={styles.navMuted}>{t("admin.nav.changePassword")}</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => void logout()}
+        testID="admin-logout"
+      >
+        <Text style={styles.navMuted}>{t("auth.logout")}</Text>
+      </Pressable>
+      <ChangePasswordDialog
+        visible={changingPassword}
+        onClose={() => setChangingPassword(false)}
+      />
+    </View>
   );
 }
 
@@ -118,6 +146,12 @@ const styles = StyleSheet.create({
   nav: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg },
   navText: { color: colors.primary, fontSize: fontSize.md, fontWeight: "600" },
   navMuted: { color: colors.textMuted, fontSize: fontSize.md },
+  account: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.lg,
+    marginLeft: "auto",
+  },
   title: { color: colors.text, fontSize: fontSize.xl, fontWeight: "700" },
   error: { color: colors.danger, fontSize: fontSize.md },
   stat: {
