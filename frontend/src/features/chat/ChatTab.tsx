@@ -237,8 +237,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     gap: spacing.md,
-    minHeight: 420,
-    paddingBottom: spacing.md,
+    paddingBottom: spacing.lg,
   },
   center: { alignItems: "center", padding: spacing.xl },
   empty: {
@@ -265,7 +264,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   toolbarLinks: { flexDirection: "row", gap: spacing.lg },
-  messages: { flex: 1 },
+  messages: { flex: 1, minHeight: 120 },
   messagesContent: { gap: spacing.md, paddingBottom: spacing.md },
   banner: {
     backgroundColor: colors.dangerBg,

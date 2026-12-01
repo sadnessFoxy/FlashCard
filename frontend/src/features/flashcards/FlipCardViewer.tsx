@@ -107,6 +107,17 @@ export function FlipCardViewer({ cards }: { cards: Flashcard[] }) {
     inputRange: [0, 1],
     outputRange: ["180deg", "360deg"],
   });
+  // Only one face is ever drawn: they swap at the half turn, when the card is
+  // edge-on. Some mobile browsers ignore backface-visibility for the scrolling
+  // text inside a face, which showed the mirrored answer over the question.
+  const frontShown = turn.interpolate({
+    inputRange: [0, 0.5, 0.501, 1],
+    outputRange: [1, 1, 0, 0],
+  });
+  const backShown = turn.interpolate({
+    inputRange: [0, 0.5, 0.501, 1],
+    outputRange: [0, 0, 1, 1],
+  });
 
   return (
     <View style={styles.wrap} testID="flip-viewer">
@@ -146,7 +157,10 @@ export function FlipCardViewer({ cards }: { cards: Flashcard[] }) {
         <Animated.View
           style={[
             styles.side,
-            { transform: [{ perspective: 1200 }, { rotateY: frontTurn }] },
+            {
+              opacity: frontShown,
+              transform: [{ perspective: 1200 }, { rotateY: frontTurn }],
+            },
           ]}
           pointerEvents="none"
           importantForAccessibility={flipped ? "no-hide-descendants" : "auto"}
@@ -161,7 +175,10 @@ export function FlipCardViewer({ cards }: { cards: Flashcard[] }) {
         <Animated.View
           style={[
             styles.side,
-            { transform: [{ perspective: 1200 }, { rotateY: backTurn }] },
+            {
+              opacity: backShown,
+              transform: [{ perspective: 1200 }, { rotateY: backTurn }],
+            },
           ]}
           pointerEvents="none"
           importantForAccessibility={flipped ? "auto" : "no-hide-descendants"}
@@ -203,7 +220,7 @@ export function FlipCardViewer({ cards }: { cards: Flashcard[] }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, gap: spacing.md, paddingBottom: spacing.md },
+  wrap: { flex: 1, gap: spacing.md, paddingBottom: spacing.lg },
   topRow: {
     alignItems: "center",
     flexDirection: "row",
@@ -225,11 +242,14 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     fontWeight: "600",
   },
+  // Fills the space left between the counter and the buttons, so the buttons
+  // stay on screen on short phones; capped so it stays card-shaped on desktop.
   cardArea: {
     alignSelf: "center",
-    aspectRatio: 3 / 4,
+    flex: 1,
     maxHeight: 520,
     maxWidth: 400,
+    minHeight: 220,
     width: "100%",
   },
   side: { ...StyleSheet.absoluteFillObject, backfaceVisibility: "hidden" },
@@ -240,7 +260,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     flex: 1,
     gap: spacing.md,
-    padding: spacing.xl,
+    padding: spacing.lg + 4,
     ...shadow,
   },
   faceBack: { backgroundColor: colors.primary, borderColor: colors.primary },
