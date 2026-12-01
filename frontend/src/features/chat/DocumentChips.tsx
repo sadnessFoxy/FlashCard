@@ -17,6 +17,7 @@ export function DocumentChips({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      style={styles.strip}
       contentContainerStyle={styles.row}
     >
       {documents.map((d) => {
@@ -41,8 +42,11 @@ export function DocumentChips({
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm },
+  // Web ScrollView grows by default; keep the strip one chip tall.
+  strip: { flexGrow: 0, flexShrink: 0 },
+  row: { alignItems: "center", gap: spacing.sm },
   chip: {
+    backgroundColor: colors.surface,
     borderColor: colors.border,
     borderRadius: 999,
     borderWidth: 1,
