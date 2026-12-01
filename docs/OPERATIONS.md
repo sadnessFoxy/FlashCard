@@ -24,7 +24,7 @@ Chỉ số nên theo dõi:
 
 Công cụ: Sentry cho lỗi ứng dụng, Prometheus + Grafana cho metrics, log tập trung khi quy mô cần. Không cần dựng đủ ngay từ đầu.
 
-Runbook (đặt ở `docs/runbooks/`): `database-recovery.md`, `failed-document-jobs.md`, `production-rollback.md`, `ai-quota-exhausted.md`. Script hỗ trợ ở `backend/scripts/`: `healthcheck.py`, `cleanup_jobs.py`.
+Runbook (đặt ở `docs/runbooks/`): `database-recovery.md`, `failed-document-jobs.md`, `production-rollback.md`, `ai-quota-exhausted.md`. Script hỗ trợ ở `backend/scripts/`: `healthcheck.py`.
 
 ## Triển khai trên Railway
 

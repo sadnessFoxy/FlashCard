@@ -7,20 +7,14 @@ App chạy ngay trên máy bạn (bằng Docker). Một "đường hầm" của 
 
 ## Cách dùng
 
-Cách dễ nhất: bấm đúp các file trong thư mục `run` (xem docs/RUN_APP.md). Hoặc dùng lệnh trong thư mục `infra\deploy`:
+Bấm đúp các file trong thư mục `run` (xem docs/RUN_APP.md):
 
-| Việc | Cách làm |
+| Việc | File |
 |---|---|
-| **Bật** | Bấm đúp `tunnel.cmd`, hoặc gõ `tunnel.cmd start` |
-| **Tắt** | `tunnel.cmd stop` (dữ liệu vẫn giữ, lần sau bật lại còn nguyên) |
-| **Xem trạng thái và địa chỉ hiện tại** | `tunnel.cmd status` |
-| **Cấp quyền quản trị** cho tài khoản đã đăng ký | `tunnel.cmd admin email-cua-ban@gmail.com` |
-
-Gõ lệnh trong PowerShell hoặc Command Prompt, đứng ở thư mục `infra\deploy`:
-```powershell
-cd "C:\Learning Documents\app project\flashcard\infra\deploy"
-.\tunnel.cmd start
-```
+| **Bật** | `1. Bat app.cmd` |
+| **Xem trạng thái và địa chỉ hiện tại** | `2. Xem link.cmd` |
+| **Cấp quyền quản trị** cho tài khoản đã đăng ký | `3. Cap quyen admin.cmd` |
+| **Tắt** (dữ liệu vẫn giữ) | `5. Tat app.cmd` |
 
 **Lần bật đầu tiên:**
 - Lệnh tự lấy khóa Gemini trong `backend\.env` và tự tạo mật khẩu nội bộ ngẫu nhiên (lưu ở `infra\deploy\.env`, không đưa lên GitHub).
@@ -42,10 +36,10 @@ Khi xong, màn hình hiện địa chỉ, ví dụ `https://river-cat-blue.trycl
 | Hiện tượng | Cách xử lý |
 |---|---|
 | "Docker Desktop not found" hoặc chờ mãi | Mở Docker Desktop bằng tay, đợi biểu tượng cá voi đứng yên, rồi chạy lại |
-| "No address yet" | Đợi 1 phút rồi `tunnel.cmd status`; vẫn không có thì `tunnel.cmd stop` rồi `start` lại |
+| "No address yet" | Đợi 1 phút rồi bấm `2. Xem link`; vẫn không có thì `5. Tat app` rồi `1. Bat app` lại |
 | Mở địa chỉ báo lỗi 502 hoặc 1033 | App chưa khởi động xong, đợi 30 giây rồi tải lại trang |
 | Muốn app gửi được email | Bấm đúp `run\4. Dung Gmail gui email.cmd` (link không đổi, xem docs/RUN_APP.md) |
-| Muốn đổi khóa Gemini | Sửa `infra\deploy\.env`, rồi `tunnel.cmd start` lại |
+| Muốn đổi khóa Gemini | Sửa `infra\deploy\.env`, rồi bấm `1. Bat app` lại |
 | Muốn xóa sạch dữ liệu bản mạng | Hỏi lại trước khi làm: lệnh này xóa vĩnh viễn mọi tài khoản và tài liệu của bản mạng |
 
 ## Sau này muốn chạy 24/7

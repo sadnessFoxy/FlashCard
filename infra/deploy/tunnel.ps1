@@ -1,11 +1,11 @@
 # Publish the app from this Windows computer through a Cloudflare quick tunnel.
-# Guide: docs/DEPLOY_TUNNEL.md. Usage (or double-click tunnel.cmd):
-#   tunnel.cmd start            build if needed, start, print the public address
-#   tunnel.cmd stop             stop everything (data is kept)
-#   tunnel.cmd status           what is running and the current address
-#   tunnel.cmd admin you@x.com  make a registered account an admin
-#   tunnel.cmd resend           save a Resend key for emails and apply it
-#   tunnel.cmd gmail            send emails from a Gmail account (app password)
+# Guide: docs/DEPLOY_TUNNEL.md. Usage (the run\ folder has double-click files):
+#   tunnel.ps1 start            build if needed, start, print the public address
+#   tunnel.ps1 stop             stop everything (data is kept)
+#   tunnel.ps1 status           what is running and the current address
+#   tunnel.ps1 admin you@x.com  make a registered account an admin
+#   tunnel.ps1 resend           save a Resend key for emails and apply it
+#   tunnel.ps1 gmail            send emails from a Gmail account (app password)
 param(
     [ValidateSet("start", "stop", "status", "admin", "resend", "gmail")]
     [string]$Action = "start",
@@ -193,12 +193,12 @@ switch ($Action) {
         Invoke-Compose @("up", "-d", "--build", "--remove-orphans")
         Say "Waiting for the public address"
         $url = Wait-TunnelUrl
-        if (-not $url) { throw "No address yet. Run: tunnel.cmd status" }
+        if (-not $url) { throw "No address yet. Double-click run\2. Xem link.cmd" }
         try { Set-Clipboard -Value $url } catch { }
         Write-Host ""
         Write-Host "  The app is online at: $url" -ForegroundColor Cyan
         Write-Host "  (copied to the clipboard; it changes every time the tunnel restarts)"
-        Write-Host "  Keep this computer on and awake. Stop with: tunnel.cmd stop"
+        Write-Host "  Keep this computer on and awake. Stop with: run\5. Tat app.cmd"
     }
     "stop" {
         Say "Stopping (your data is kept)"

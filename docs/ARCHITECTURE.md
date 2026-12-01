@@ -83,7 +83,7 @@ study-assistant/
 │   │   └── workers/                   # queue, tasks, document_tasks
 │   ├── tests/                         # unit, integration, api, security, fixtures
 │   ├── evals/                         # datasets/, test_retrieval.py, test_answers.py
-│   ├── scripts/                       # healthcheck, cleanup_jobs
+│   ├── scripts/                       # healthcheck
 │   ├── pyproject.toml  alembic.ini  Dockerfile
 ├── infra/
 │   ├── docker/                        # docker-compose (và bản test), postgres, redis
