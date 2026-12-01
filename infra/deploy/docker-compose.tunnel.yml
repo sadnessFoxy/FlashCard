@@ -28,6 +28,7 @@ services:
   tunnel:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
-    command: tunnel --no-autoupdate --url http://web:80
+    # http2 (TCP): QUIC over Docker Desktop on Windows crawled at ~12 KB/s.
+    command: tunnel --no-autoupdate --protocol http2 --url http://web:80
     depends_on:
       - web
