@@ -145,7 +145,11 @@
       "nameTooLong": "At most {{max}} characters",
       "nameTaken": "You already have a space with this name"
     },
-    "options": "Space options"
+    "options": "Space options",
+    "documentCount_one": "{{count}} document",
+    "documentCount_other": "{{count}} documents",
+    "dueCount_one": "{{count}} card due",
+    "dueCount_other": "{{count}} cards due"
   },
   "splash": {
     "unreachable": "Can't reach the server. Check your connection and try again."

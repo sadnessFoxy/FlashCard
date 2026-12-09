@@ -33,6 +33,14 @@ class DocumentRepository:
         )
         return int(result.scalar_one())
 
+    async def count_by_space(self, owner_id: uuid.UUID) -> dict[uuid.UUID, int]:
+        result = await self._session.execute(
+            select(Document.space_id, func.count())
+            .where(Document.owner_id == owner_id, Document.status.in_(COUNTED))
+            .group_by(Document.space_id)
+        )
+        return {space_id: int(n) for space_id, n in result.all()}
+
     async def get_for_owner(self, owner_id: uuid.UUID, document_id: uuid.UUID) -> Document | None:
         result = await self._session.execute(
             select(Document).where(Document.id == document_id, Document.owner_id == owner_id)

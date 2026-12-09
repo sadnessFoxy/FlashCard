@@ -60,6 +60,8 @@ const SPACE = (id: string, name: string) => ({
   name,
   created_at: "2026-11-12T00:00:00Z",
   updated_at: "2026-11-12T00:00:00Z",
+  document_count: 0,
+  due_card_count: 0,
 });
 
 function renderScreen() {

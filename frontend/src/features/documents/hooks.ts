@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { spaceKeys } from "../spaces/hooks";
+
 import {
   deleteDocument,
   getDocumentPage,
@@ -78,6 +80,7 @@ export function useUploadDocument(spaceId: string) {
           : prev,
       );
       void qc.invalidateQueries({ queryKey: documentKeys.inSpace(spaceId) });
+      void qc.invalidateQueries({ queryKey: spaceKeys.all });
     },
   });
 }
@@ -101,6 +104,7 @@ function useRefreshAfter() {
   return (doc: DocumentItem | null, id: string) => {
     if (doc) qc.setQueryData(documentDetailKey(id), doc);
     void qc.invalidateQueries({ queryKey: ["documents"] });
+    void qc.invalidateQueries({ queryKey: spaceKeys.all });
   };
 }
 
@@ -127,6 +131,7 @@ export function useDeleteDocument(id: string) {
     onSuccess: () => {
       qc.removeQueries({ queryKey: documentDetailKey(id) });
       void qc.invalidateQueries({ queryKey: ["documents"] });
+      void qc.invalidateQueries({ queryKey: spaceKeys.all });
     },
   });
 }

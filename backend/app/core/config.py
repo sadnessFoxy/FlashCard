@@ -189,6 +189,8 @@ class Settings(BaseSettings):
     INGEST_MAX_ATTEMPTS: int = Field(default=3)
     AI_RATE_LIMIT_MAX_WAIT_SECONDS: int = Field(default=60)
     PAUSED_QUOTA_RESUME_MINUTES: int = Field(default=10)
+    # Sign-ups that never entered the emailed code are deleted after this many days.
+    UNVERIFIED_ACCOUNT_TTL_DAYS: int = Field(default=7, ge=1)
 
     # ------- Q&A (docs/specs/f7-qa.md) -------
     QUOTA_UTC_OFFSET_HOURS: int = Field(

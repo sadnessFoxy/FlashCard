@@ -29,6 +29,9 @@ class SpaceOut(BaseModel):
     name: str
     created_at: datetime
     updated_at: datetime
+    # What is inside, for the list screen: documents (not being deleted) and cards due now.
+    document_count: int = 0
+    due_card_count: int = 0
 
 
 class SpaceListOut(BaseModel):

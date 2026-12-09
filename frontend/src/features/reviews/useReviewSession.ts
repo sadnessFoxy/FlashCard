@@ -3,6 +3,7 @@ import { useEffect, useReducer, useState } from "react";
 
 import { uuidv4 } from "../../utils/uuid";
 import { deckKeys } from "../flashcards/hooks";
+import { spaceKeys } from "../spaces/hooks";
 import { listDueCards, type ReviewGrade } from "./api";
 import { enqueueReview, flushReviews } from "./reviewQueue";
 import {
@@ -55,6 +56,7 @@ export function useReviewSession(spaceId: string, deckId?: string) {
         .reduce<Date | null>((min, d) => (!min || d < min ? d : min), null),
     }));
     void qc.invalidateQueries({ queryKey: deckKeys.all });
+    void qc.invalidateQueries({ queryKey: spaceKeys.all });
   }
 
   function grade(value: ReviewGrade) {

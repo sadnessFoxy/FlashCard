@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { spaceKeys } from "../spaces/hooks";
+
 import {
   createDeck,
   createFlashcards,
@@ -36,7 +38,12 @@ export function useDeck(id: string) {
 /** Every deck change refreshes lists and details (counts depend on cards). */
 function useInvalidateDecks() {
   const qc = useQueryClient();
-  return () => qc.invalidateQueries({ queryKey: deckKeys.all });
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: deckKeys.all }),
+      // Space cards show how many cards are due.
+      qc.invalidateQueries({ queryKey: spaceKeys.all }),
+    ]);
 }
 
 export function useCreateDeck(spaceId: string) {
@@ -62,6 +69,7 @@ export function useDeleteDeck() {
     onSuccess: (_r, id) => {
       qc.removeQueries({ queryKey: deckKeys.detail(id) });
       void qc.invalidateQueries({ queryKey: deckKeys.all });
+      void qc.invalidateQueries({ queryKey: spaceKeys.all });
     },
   });
 }

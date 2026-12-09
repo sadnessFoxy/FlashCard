@@ -1,4 +1,4 @@
-"""ARQ task functions for document ingestion (logic lives in documents.ingestion)."""
+"""ARQ task functions: document ingestion and purges, plus account cleanup."""
 
 from __future__ import annotations
 
@@ -7,7 +7,9 @@ from typing import Any
 
 from arq import Retry
 
+from app.db.session import AsyncSessionLocal
 from app.modules.documents.ingestion import IngestionPipeline
+from app.modules.users.cleanup import purge_unverified_accounts
 
 
 def _pipeline(ctx: dict[str, Any]) -> IngestionPipeline:
@@ -21,6 +23,11 @@ async def process_document(ctx: dict[str, Any], document_id: str) -> str | None:
 
 async def resume_stalled_documents(ctx: dict[str, Any]) -> int:
     return len(await _pipeline(ctx).resume_stalled())
+
+
+async def purge_unverified_users(ctx: dict[str, Any]) -> int:
+    async with AsyncSessionLocal() as session:
+        return await purge_unverified_accounts(session)
 
 
 async def purge_document(ctx: dict[str, Any], document_id: str, storage_key: str) -> None:

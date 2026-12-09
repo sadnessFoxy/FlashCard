@@ -76,6 +76,24 @@ async def card_suggestions_used(client: AsyncClient, reader: Reader) -> int:
     return int(body["card_suggestions"]["used_today"])
 
 
+# 1b. The space list shows how many documents and due cards each space holds.
+async def test_space_shows_document_and_due_card_counts(client: AsyncClient) -> None:
+    reader = await new_reader(client)
+    other_space = await new_space(client, reader.auth, "Trống")
+    await seed_document(reader, "Giáo trình", [(1, "Nội dung")])
+    await seed_document(reader, "Bài tập", [(1, "Nội dung")])
+    deck = await new_deck(client, reader)
+    await add_cards(
+        client, reader, deck, [{"front": "f1", "back": "b1"}, {"front": "f2", "back": "b2"}]
+    )
+
+    spaces = (await call(client, "GET", "/v1/spaces", reader)).json()["items"]
+    counts = {s["id"]: (s["document_count"], s["due_card_count"]) for s in spaces}
+    assert counts == {reader.space_id: (2, 2), other_space: (0, 0)}
+    one = (await call(client, "GET", f"/v1/spaces/{reader.space_id}", reader)).json()
+    assert (one["document_count"], one["due_card_count"]) == (2, 2)
+
+
 # 1. Deck lifecycle with counts; deleting a deck deletes its cards.
 async def test_deck_crud_and_counts(client: AsyncClient) -> None:
     reader = await new_reader(client)

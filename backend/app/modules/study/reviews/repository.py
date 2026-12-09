@@ -16,6 +16,19 @@ class ReviewRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
+    async def due_count_by_space(self, owner_id: uuid.UUID, now: datetime) -> dict[uuid.UUID, int]:
+        result = await self._session.execute(
+            select(FlashcardDeck.space_id, func.count())
+            .join(Flashcard, Flashcard.deck_id == FlashcardDeck.id)
+            .where(
+                FlashcardDeck.owner_id == owner_id,
+                Flashcard.owner_id == owner_id,
+                Flashcard.due_at <= now,
+            )
+            .group_by(FlashcardDeck.space_id)
+        )
+        return {space_id: int(n) for space_id, n in result.all()}
+
     async def due_cards(
         self,
         owner_id: uuid.UUID,

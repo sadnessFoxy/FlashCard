@@ -1669,6 +1669,10 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+            /** @description Documents in the space (not being deleted) */
+            document_count: number;
+            /** @description Flashcards in the space's decks that are due for review now */
+            due_card_count: number;
         };
         SpaceList: {
             items: components["schemas"]["Space"][];

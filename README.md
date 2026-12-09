@@ -100,6 +100,8 @@ flowchart LR
 
 ## Luồng hoạt động chính
 
+> Bản đầy đủ, có bảng đối chiếu **chức năng → thư mục frontend → module backend → API** và sơ đồ từng luồng: [docs/LUONG_HOAT_DONG.md](docs/LUONG_HOAT_DONG.md).
+
 ### Tải và xử lý tài liệu
 
 ```mermaid
@@ -325,6 +327,8 @@ Hạn mức ngày đặt lại lúc nửa đêm giờ Việt Nam. Admin đổi �
 | Tài liệu | Nội dung |
 |---|---|
 | [TONG_QUAN_DU_AN.md](docs/TONG_QUAN_DU_AN.md) | Tổng quan |
+| [LUONG_HOAT_DONG.md](docs/LUONG_HOAT_DONG.md) | Luồng hoạt động, bản đồ thư mục |
+| [HUONG_PHAT_TRIEN.md](docs/HUONG_PHAT_TRIEN.md) | Hướng phát triển tiếp |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc |
 | [DATA_MODEL.md](docs/DATA_MODEL.md) | Mô hình dữ liệu |
 | [AI_PIPELINE.md](docs/AI_PIPELINE.md) | Xử lý AI |

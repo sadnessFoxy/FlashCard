@@ -3293,7 +3293,7 @@ components:
     Space:
       type: object
       additionalProperties: false
-      required: [id, name, created_at, updated_at]
+      required: [id, name, created_at, updated_at, document_count, due_card_count]
       properties:
         id:
           type: string
@@ -3308,6 +3308,14 @@ components:
         updated_at:
           type: string
           format: date-time
+        document_count:
+          type: integer
+          minimum: 0
+          description: Documents in the space (not being deleted)
+        due_card_count:
+          type: integer
+          minimum: 0
+          description: Flashcards in the space's decks that are due for review now
     SpaceList:
       type: object
       additionalProperties: false

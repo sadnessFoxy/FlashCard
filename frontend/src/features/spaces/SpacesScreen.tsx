@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Icon } from "../../components/ui/Icon";
@@ -114,8 +115,21 @@ export function SpacesScreen() {
                   {item.name}
                 </Text>
                 <Text style={styles.meta}>
+                  {t("spaces.documentCount", { count: item.document_count })}
+                  {" · "}
                   {t("spaces.updatedAt", { date: formatDate(item.updated_at) })}
                 </Text>
+                {item.due_card_count > 0 ? (
+                  <View style={styles.badges}>
+                    <Badge
+                      label={t("spaces.dueCount", {
+                        count: item.due_card_count,
+                      })}
+                      tone="due"
+                      icon="cards"
+                    />
+                  </View>
+                ) : null}
               </View>
               <Icon name="chevronRight" size={20} color={colors.textMuted} />
             </Pressable>
@@ -225,6 +239,7 @@ const styles = StyleSheet.create({
   cardText: { flex: 1, gap: 2 },
   cardTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "700" },
   meta: { color: colors.textMuted, fontSize: fontSize.sm },
+  badges: { flexDirection: "row", marginTop: spacing.xs },
   cardActions: { flexDirection: "row", gap: spacing.lg, paddingLeft: 62 },
   link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
   linkDanger: {

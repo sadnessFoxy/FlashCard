@@ -19,7 +19,12 @@ from app.modules.admin.runtime_config import runtime_config
 from app.modules.ai.providers.gemini import GeminiProvider
 from app.modules.documents.ingestion import IngestionPipeline
 from app.modules.documents.queue import ArqJobQueue
-from app.workers.document_tasks import process_document, purge_document, resume_stalled_documents
+from app.workers.document_tasks import (
+    process_document,
+    purge_document,
+    purge_unverified_users,
+    resume_stalled_documents,
+)
 from app.workers.settings import INGEST_FUNCTION, PURGE_FUNCTION, redis_settings
 
 logger = get_logger(__name__)
@@ -58,7 +63,8 @@ class WorkerSettings:
             resume_stalled_documents,
             minute=set(range(0, 60, settings.PAUSED_QUOTA_RESUME_MINUTES)),
             run_at_startup=True,
-        )
+        ),
+        cron(purge_unverified_users, hour={3}, minute={30}),
     ]
     on_startup = startup
     on_shutdown = shutdown

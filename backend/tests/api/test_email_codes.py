@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -15,6 +16,8 @@ from app.integrations.object_storage import get_storage
 from app.main import app
 from app.modules.auth.models import AuthCode
 from app.modules.documents.queue import get_job_queue
+from app.modules.users.cleanup import purge_unverified_accounts
+from app.modules.users.models import User
 from app.modules.users.service import UserService
 from tests.api.test_documents import PDF, consent, new_space, sign_up, upload
 from tests.contract_schema import assert_response_matches_contract
@@ -230,3 +233,19 @@ async def test_google_only_and_request_limit(client: AsyncClient, mailer: Record
     for _ in range(settings.PASSWORD_RESET_MAX_PER_EMAIL_PER_HOUR + 2):
         assert (await forgot(client)).status_code == 202
     assert len(mailer.sent) - sent == settings.PASSWORD_RESET_MAX_PER_EMAIL_PER_HOUR
+
+
+# 11. Sign-ups that never verify are removed after the grace period; others stay.
+async def test_old_unverified_accounts_are_purged(
+    client: AsyncClient, mailer: RecordingMailer
+) -> None:
+    auth, _ = await register(client)
+    await confirm(client, auth, mailer.last_code(EMAIL))
+    await sign_up(client, "fake@example.com", verified=False)
+    later = datetime.now(UTC) + timedelta(days=settings.UNVERIFIED_ACCOUNT_TTL_DAYS + 1)
+
+    async with AsyncSessionLocal() as s:
+        assert await purge_unverified_accounts(s) == 0  # still inside the grace period
+        assert await purge_unverified_accounts(s, now=later) == 1
+        emails = (await s.execute(select(User.email))).scalars().all()
+    assert emails == [EMAIL]
