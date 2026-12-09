@@ -1,6 +1,29 @@
-# FlashCard
+<div align="center">
 
-Trợ lý học tập từ chính tài liệu của bạn. Tải giáo trình lên (PDF, Word, kể cả PDF scan), FlashCard giúp bạn hỏi đáp có trích dẫn trang, tạo thẻ ghi nhớ, ôn tập theo lịch, làm trắc nghiệm và đọc tóm tắt theo chương.
+<img src="docs/assets/banner.svg" alt="FlashCard: học từ chính tài liệu của bạn" width="100%" />
+
+<p>
+  <img src="https://img.shields.io/badge/Expo-SDK%2052-000020?logo=expo&logoColor=white" alt="Expo SDK 52" />
+  <img src="https://img.shields.io/badge/React%20Native-0.76-61DAFB?logo=react&logoColor=black" alt="React Native" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/FastAPI-Python%203.11-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL + pgvector" />
+  <img src="https://img.shields.io/badge/Gemini-RAG-8E75B2?logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%7C%20English-0F5F73" alt="Tiếng Việt và English" />
+  <img src="https://img.shields.io/badge/N%E1%BB%81n%20t%E1%BA%A3ng-Web%20%7C%20Android%20(s%E1%BA%AFp%20c%C3%B3)-0F5F73" alt="Web, Android sắp có" />
+</p>
+
+</div>
+
+**FlashCard** là trợ lý học tập từ chính tài liệu của bạn. Tải giáo trình lên (PDF, Word, kể cả PDF scan), FlashCard giúp bạn:
+
+- 💬 **hỏi đáp** có trích dẫn đúng trang;
+- 🃏 **tạo thẻ ghi nhớ** và 🔁 **ôn tập theo lịch**;
+- 📝 **làm trắc nghiệm** và 📖 **đọc tóm tắt** theo chương.
 
 Một bộ mã giao diện (Expo / React Native) dùng cho web và điện thoại; hiện app chạy bản web. Giao diện có tiếng Việt và tiếng Anh.
 
@@ -23,17 +46,36 @@ Một bộ mã giao diện (Expo / React Native) dùng cho web và điện tho�
 
 | Nhóm | Mô tả |
 |---|---|
-| Tài khoản | Đăng ký bằng email, đăng nhập Google (khi đã cấu hình), xác minh email, quên mật khẩu, đổi mật khẩu, xóa tài khoản kèm dữ liệu |
-| Không gian | Gom tài liệu, hội thoại, thẻ và trắc nghiệm theo môn học |
-| Tài liệu | Tải PDF và Word, xử lý ở nền, theo dõi trạng thái, đọc PDF scan bằng AI |
-| Hỏi đáp | Câu trả lời hiện dần, dựa trên tài liệu đã chọn, kèm trích dẫn mở được đúng trang |
-| Thẻ ghi nhớ | Tự soạn hoặc để AI đề xuất; người dùng duyệt rồi mới lưu |
-| Ôn tập | Lặp lại ngắt quãng theo thuật toán SM-2; lượt chấm khi mất mạng được giữ lại và gửi sau |
-| Trắc nghiệm | AI soạn đề từ tài liệu hoặc khoảng trang; điểm do mã nguồn chấm, không do AI |
-| Tóm tắt | Tóm tắt theo chương khi được yêu cầu, lưu lại để dùng lần sau |
-| Quản trị (web) | Tổng quan, người dùng, tài liệu và job, cấu hình, nhật ký. Tài khoản admin chỉ dùng trang quản trị |
+| 🔐 Tài khoản | Đăng ký bằng email, đăng nhập Google (khi đã cấu hình), xác minh email, quên mật khẩu, đổi mật khẩu, xóa tài khoản kèm dữ liệu |
+| 🗂️ Không gian | Gom tài liệu, hội thoại, thẻ và trắc nghiệm theo môn học |
+| 📄 Tài liệu | Tải PDF và Word, xử lý ở nền, theo dõi trạng thái, đọc PDF scan bằng AI |
+| 💬 Hỏi đáp | Câu trả lời hiện dần, dựa trên tài liệu đã chọn, kèm trích dẫn mở được đúng trang |
+| 🃏 Thẻ ghi nhớ | Tự soạn hoặc để AI đề xuất; người dùng duyệt rồi mới lưu |
+| 🔁 Ôn tập | Lặp lại ngắt quãng theo thuật toán SM-2; lượt chấm khi mất mạng được giữ lại và gửi sau |
+| 📝 Trắc nghiệm | AI soạn đề từ tài liệu hoặc khoảng trang; điểm do mã nguồn chấm, không do AI |
+| 📖 Tóm tắt | Tóm tắt theo chương khi được yêu cầu, lưu lại để dùng lần sau |
+| 🛡️ Quản trị (web) | Tổng quan, người dùng, tài liệu và job, cấu hình, nhật ký. Tài khoản admin chỉ dùng trang quản trị |
 
 ## Công nghệ
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,jest&perline=12" alt="React, TypeScript, Jest" />
+  &nbsp;&nbsp;
+  <img src="https://skillicons.dev/icons?i=python,fastapi,postgres,redis&perline=12" alt="Python, FastAPI, PostgreSQL, Redis" />
+  &nbsp;&nbsp;
+  <img src="https://skillicons.dev/icons?i=docker,cloudflare,githubactions,gcp&perline=12" alt="Docker, Cloudflare, GitHub Actions, Google Cloud" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Expo%20Router-000020?logo=expo&logoColor=white" alt="Expo Router" />
+  <img src="https://img.shields.io/badge/TanStack%20Query-FF4154?logo=reactquery&logoColor=white" alt="TanStack Query" />
+  <img src="https://img.shields.io/badge/Zustand-443E38" alt="Zustand" />
+  <img src="https://img.shields.io/badge/i18next-26A69A?logo=i18next&logoColor=white" alt="i18next" />
+  <img src="https://img.shields.io/badge/ARQ%20worker-DC382D?logo=redis&logoColor=white" alt="ARQ" />
+  <img src="https://img.shields.io/badge/SeaweedFS-S3-569A31" alt="SeaweedFS" />
+  <img src="https://img.shields.io/badge/Caddy-HTTPS-1F88C0?logo=caddy&logoColor=white" alt="Caddy" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white" alt="Google Gemini" />
+</p>
 
 ### Frontend
 

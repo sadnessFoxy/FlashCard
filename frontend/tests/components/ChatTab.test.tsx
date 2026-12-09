@@ -259,6 +259,35 @@ it("shows passages when AI is resting (retrieval only)", async () => {
   expect(screen.getByText("Đạo hàm là hệ số góc của tiếp tuyến.")).toBeTruthy();
 });
 
+it("says the daily quota, not AI, is why only passages are shown", async () => {
+  const answer = message({
+    id: "a1",
+    mode: "retrieval_only",
+    citations: [citation],
+    error_code: "USER_QUOTA_EXCEEDED",
+  });
+  scripted([
+    {
+      type: "start",
+      data: {
+        user_message: question,
+        assistant_message_id: "a1",
+        mode: "retrieval_only",
+      },
+    },
+    { type: "citations", data: { citations: [citation] } },
+    { type: "done", data: { message: answer } },
+  ]);
+  detail.mockResolvedValue({ ...conversation, messages: [question, answer] });
+  renderTab();
+
+  await ask("Đạo hàm là gì?");
+
+  expect(await screen.findByText(/hết lượt hỏi AI hôm nay/)).toBeTruthy();
+  expect(screen.queryByText(/AI đang tạm nghỉ/)).toBeNull();
+  expect(screen.getByText("Đạo hàm là hệ số góc của tiếp tuyến.")).toBeTruthy();
+});
+
 it("keeps the question and explains when the daily quota is used up", async () => {
   send.mockRejectedValue(
     new ApiError("USER_QUOTA_EXCEEDED", "x", 429, {

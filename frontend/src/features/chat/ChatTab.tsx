@@ -156,6 +156,7 @@ export function ChatTab({ spaceId, initialConversationId }: Props) {
               status={m.status}
               text={m.content}
               citations={m.citations}
+              errorCode={m.error_code}
               onOpenCitation={setOpened}
               onMakeCards={() =>
                 router.push({

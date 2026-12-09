@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.exceptions import NotFoundError
+from app.core.exceptions import NotFoundError, UserQuotaExceededError
 from app.integrations.llm_gateway.circuit_breaker import CircuitState
 from app.integrations.llm_gateway.gateway import LLMGateway
 from app.modules.chat.citations import cited_document_ids, snapshots
@@ -82,13 +82,16 @@ class ChatService:
         document_ids: list[uuid.UUID] | None,
     ) -> PreparedTurn:
         conversation = await self._require(owner_id, conversation_id)
-        await self._quota.require(owner_id)
+        used_up = await self._quota_used_up(owner_id)
         found = await SourceFinder(self._session, self._gateway).find(
             owner_id=owner_id,
             space_id=conversation.space_id,
             question=question,
             document_ids=document_ids,
+            use_ai=used_up is None,
         )
+        if used_up is not None and not found.sources:
+            raise used_up  # no passages to offer: plain "quota used up" error
         mode = self._mode(found)
         history = await self._history(conversation.id)
 
@@ -112,6 +115,8 @@ class ChatService:
             mode=mode,
             status="pending" if mode == "answer" else "complete",
             citations=[] if mode == "not_found" else snapshots(found.sources),
+            # Tells the app why AI did not answer: the learner's own daily quota.
+            error_code=None if used_up is None else used_up.code,
         )
         await self._repo.add(user_message)
         await self._repo.add(assistant)
@@ -131,6 +136,14 @@ class ChatService:
 
     def stream(self, turn: PreparedTurn) -> AsyncGenerator[str, None]:
         return AnswerStream(turn, self._gateway, self._quota).events()
+
+    async def _quota_used_up(self, owner_id: uuid.UUID) -> UserQuotaExceededError | None:
+        """Out of questions today: still offer matching passages, found without AI (U8)."""
+        try:
+            await self._quota.require(owner_id)
+        except UserQuotaExceededError as exc:
+            return exc
+        return None
 
     def _mode(self, found: FoundSources) -> str:
         if not found.sources:

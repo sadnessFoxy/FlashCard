@@ -562,6 +562,9 @@ export interface paths {
          *
          *     Errors before the stream starts (quota, not found, AI unavailable while searching) are JSON `ErrorResponse`s.
          *     `not_found` and `retrieval_only` answers do not use the daily quota.
+         *     With no questions left today the matching passages are still found by keywords (no AI)
+         *     and returned as `retrieval_only` with `error_code` `USER_QUOTA_EXCEEDED`; only when
+         *     nothing matches does the request fail with 429.
          */
         post: operations["sendMessage"];
         delete?: never;
@@ -1134,6 +1137,10 @@ export interface components {
              * @enum {string}
              */
             status: "pending" | "complete" | "partial" | "error";
+            /**
+             * @description Why the stream failed; on a `retrieval_only` answer, `USER_QUOTA_EXCEEDED` means the
+             *     learner's own daily quota (not an AI outage) is why AI did not answer.
+             */
             error_code: string | null;
             citations: components["schemas"]["Citation"][];
             /** @description The document selection used for the question; null means all. */
@@ -1766,7 +1773,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description `USER_QUOTA_EXCEEDED`: no questions left today; includes `quota_remaining` (0) and `quota_reset_at`. */
+        /** @description `USER_QUOTA_EXCEEDED`: no questions left today and no passage matches the question's keywords; includes `quota_remaining` (0) and `quota_reset_at`. */
         UserQuotaExceeded: {
             headers: {
                 [name: string]: unknown;

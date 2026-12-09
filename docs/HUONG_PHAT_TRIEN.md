@@ -6,9 +6,9 @@
 
 | Việc | Lợi ích | Công sức |
 |---|---|---|
-| Hỏi đáp khi AI tạm nghỉ (U8): tìm đoạn liên quan bằng từ khóa, hiện kèm trang, không tốn lượt | Đúng đặc tả: hiện tại AI ngừng thì hỏi đáp chỉ báo lỗi | M |
-| Số tài liệu và số thẻ đến hạn trên từng không gian | Nhìn danh sách là biết nên học gì | S |
-| Tự xóa tài khoản chưa xác minh sau 7 ngày | Dọn tài khoản ảo, trả lại email cho chủ thật | S |
+| ✅ Hỏi đáp khi AI tạm nghỉ hoặc hết lượt (U8): tìm đoạn liên quan bằng từ khóa, hiện kèm trang, không tốn lượt | AI ngừng hoặc người dùng hết lượt hôm nay vẫn tra được tài liệu | Xong |
+| ✅ Số tài liệu và số thẻ đến hạn trên từng không gian | Nhìn danh sách là biết nên học gì | Xong |
+| ✅ Tự xóa tài khoản chưa xác minh sau 7 ngày | Dọn tài khoản ảo, trả lại email cho chủ thật | Xong |
 | Quản trị: lần đăng nhập gần nhất, số phiên đang mở, lọc nhật ký theo người và ngày, biểu đồ câu hỏi theo giờ | Đủ các phần trong bản thiết kế | M |
 | Hồ sơ: cách đăng nhập (Email, Google), trang "Dữ liệu và quyền riêng tư", trang "Điều khoản" | Minh bạch việc gửi nội dung cho Google | S |
 

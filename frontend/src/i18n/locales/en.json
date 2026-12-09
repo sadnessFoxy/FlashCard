@@ -234,7 +234,8 @@
       "generic": "Something went wrong. Please send your question again."
     },
     "history": "History",
-    "viewPage": "View page"
+    "viewPage": "View page",
+    "retrievalOnlyQuota": "You have used all your AI questions for today. Here are the most relevant passages in your documents (keyword search, free)."
   },
   "history": {
     "title": "Q&A history",

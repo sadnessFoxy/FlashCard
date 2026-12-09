@@ -150,8 +150,9 @@ async def test_document_selection_limits_sources(client: AsyncClient, ai: TopicP
     assert {c["document_id"] for c in final(events)["citations"]} == {str(first)}
 
 
-# 4. Daily quota used up: 429 with remaining 0 and reset time, no AI call.
-async def test_quota_exceeded_returns_429_without_ai(
+# 4. Daily quota used up: matching passages are still shown, found without AI and free;
+#    with no keyword match it is a 429 with remaining 0 and the reset time.
+async def test_quota_used_up_offers_passages_without_ai(
     client: AsyncClient, ai: TopicProvider
 ) -> None:
     reader = await new_reader(client)
@@ -160,13 +161,21 @@ async def test_quota_exceeded_returns_429_without_ai(
     key, _ = QuestionQuota()._key(reader.user_id)
     await get_redis().set(key, settings.USER_DAILY_QUERY_LIMIT)
 
-    response, _ = await ask(client, reader, conversation, "What is a derivative?")
+    response, events = await ask(client, reader, conversation, "What is a derivative?")
+
+    assert response.status_code == 200
+    message = final(events)
+    assert (message["mode"], message["error_code"]) == ("retrieval_only", "USER_QUOTA_EXCEEDED")
+    assert message["citations"][0]["document_name"] == "Giải tích.pdf"
+
+    response, _ = await ask(client, reader, conversation, "Photosynthesis?")
 
     assert response.status_code == 429
     body = response.json()
     assert body["code"] == "USER_QUOTA_EXCEEDED"
     assert body["quota_remaining"] == 0 and body["quota_reset_at"]
     assert ai.embed_calls == [] and ai.chat_calls == []
+    assert int(await get_redis().get(key)) == settings.USER_DAILY_QUERY_LIMIT
 
 
 # 5. AI down: retrieval_only with citations, question refunded.

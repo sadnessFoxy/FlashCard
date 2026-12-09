@@ -234,7 +234,8 @@
       "generic": "Đã có lỗi xảy ra. Hãy gửi lại câu hỏi."
     },
     "history": "Lịch sử",
-    "viewPage": "Xem trang"
+    "viewPage": "Xem trang",
+    "retrievalOnlyQuota": "Bạn đã dùng hết lượt hỏi AI hôm nay. Đây là các đoạn liên quan nhất trong tài liệu của bạn (tìm theo từ khóa, không tính lượt)."
   },
   "history": {
     "title": "Lịch sử hỏi đáp",

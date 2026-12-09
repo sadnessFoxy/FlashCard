@@ -20,6 +20,8 @@ interface AnswerProps {
   status: Message["status"];
   text: string;
   citations: Citation[];
+  /** `USER_QUOTA_EXCEEDED` on a passages-only answer: the learner is out of questions. */
+  errorCode?: string | null | undefined;
   onOpenCitation: (c: Citation) => void;
   /** Offered on finished answers: make flashcards from this answer. */
   onMakeCards?: (() => void) | undefined;
@@ -64,6 +66,7 @@ function AnswerBody({
   status,
   text,
   citations,
+  errorCode,
   onOpenCitation,
 }: AnswerProps): ReactNode {
   const { t } = useTranslation();
@@ -73,7 +76,11 @@ function AnswerBody({
   if (mode === "retrieval_only") {
     return (
       <>
-        <Text style={styles.notice}>{t("chat.retrievalOnly")}</Text>
+        <Text style={styles.notice} testID="retrieval-only-notice">
+          {errorCode === "USER_QUOTA_EXCEEDED"
+            ? t("chat.retrievalOnlyQuota")
+            : t("chat.retrievalOnly")}
+        </Text>
         {citations.map((c) => (
           <Pressable
             key={c.index}

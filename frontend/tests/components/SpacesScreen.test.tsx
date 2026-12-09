@@ -168,7 +168,11 @@ describe("SpacesScreen", () => {
 
   it("asks before deleting and warns that contents go too", async () => {
     list.mockResolvedValue([space("Tạm", "a")]);
-    remove.mockResolvedValue(undefined);
+    // After deleting, the server's list no longer has the space.
+    remove.mockImplementation(() => {
+      list.mockResolvedValue([]);
+      return Promise.resolve();
+    });
     renderWithQuery(<SpacesScreen />);
 
     fireEvent.press(

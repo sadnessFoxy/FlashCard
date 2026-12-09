@@ -18,7 +18,7 @@ Trong một Không gian, người dùng đặt câu hỏi. Hệ thống tìm cá
 4. Hiện trích dẫn dạng [1], [2]; bấm vào thì xem đoạn trích, tên tài liệu và trang.
 5. Không có đoạn nào đủ gần (độ gần dưới ngưỡng): trả lời "không tìm thấy trong tài liệu đã chọn" mà **không gọi Gemini và không trừ lượt**.
 6. **AI tạm ngừng** (hết hạn mức hệ thống, circuit breaker mở, lỗi kéo dài): chuyển sang **chế độ chỉ tìm đoạn**. Hiện các đoạn liên quan kèm tên tài liệu và trang, kèm thông báo "AI tạm nghỉ"; không trừ lượt (U8).
-7. **Hết lượt cá nhân:** báo `USER_QUOTA_EXCEEDED` kèm số lượt còn lại (0) và thời điểm đặt lại; không gọi AI.
+7. **Hết lượt cá nhân:** không gọi AI. Vẫn tìm đoạn liên quan bằng từ khóa và trả về chế độ chỉ tìm đoạn (`retrieval_only`, `error_code` = `USER_QUOTA_EXCEEDED`, không tính lượt). Không có đoạn nào khớp thì báo `USER_QUOTA_EXCEEDED` kèm số lượt còn lại (0) và thời điểm đặt lại.
 8. **Luồng trả lời bị ngắt giữa chừng:** gửi sự kiện lỗi kèm mã; phần đã nhận được lưu lại với trạng thái "chưa hoàn tất"; app giữ lại câu hỏi để gửi lại.
 
 ## 3. Màn hình
@@ -63,7 +63,7 @@ Hội thoại, tin nhắn và truy xuất đều lọc theo chủ sở hữu. T�
 1. Câu hỏi có căn cứ: nhận các sự kiện theo thứ tự start, citations, delta, done; câu trả lời có trích dẫn [n] trỏ đúng tài liệu và trang; trừ 1 lượt.
 2. Câu hỏi không có căn cứ: `mode = not_found`, không gọi Gemini, không trừ lượt.
 3. Tài liệu của người khác hoặc chưa `READY`: không bao giờ xuất hiện trong nguồn, kể cả khi ID của chúng được gửi trong `document_ids`.
-4. Hết lượt: 429 `USER_QUOTA_EXCEEDED`, có `quota_remaining = 0` và `quota_reset_at`; không gọi AI.
+4. Hết lượt: không gọi AI; có đoạn khớp từ khóa thì trả `retrieval_only` kèm `error_code` `USER_QUOTA_EXCEEDED`, không có thì 429 `USER_QUOTA_EXCEEDED`, có `quota_remaining = 0` và `quota_reset_at`.
 5. AI hết hạn mức hoặc circuit breaker mở: `mode = retrieval_only`, vẫn có trích dẫn, không trừ lượt.
 6. Lỗi giữa luồng: có sự kiện `error`; tin nhắn được lưu với `status = partial`.
 7. Tài liệu bị xóa sau khi đã được trích dẫn: lấy lại hội thoại thì trích dẫn có `document_id = null` nhưng vẫn còn tên tài liệu và trang.

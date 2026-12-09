@@ -50,23 +50,19 @@ class SourceFinder:
         space_id: uuid.UUID,
         question: str,
         document_ids: list[uuid.UUID] | None,
+        use_ai: bool = True,
     ) -> FoundSources:
+        """`use_ai=False` searches by keywords only (no AI call, e.g. daily quota used up)."""
         selected = await self._allowed_documents(owner_id, space_id, document_ids)
         if not selected:
             return FoundSources([], selected, ai_down=False)
+        if not use_ai:
+            return await self._by_keywords(owner_id, space_id, question, selected)
 
         try:
             [vector] = await self._gateway.embed([question], "query", user_id=str(owner_id))
         except AI_DOWN_ERRORS:
-            candidates = await keyword_search(
-                self._session,
-                owner_id=owner_id,
-                space_id=space_id,
-                question=question,
-                document_ids=selected,
-                limit=settings.CHAT_CANDIDATES,
-            )
-            return FoundSources(self._select(candidates, max_distance=1.0), selected, True)
+            return await self._by_keywords(owner_id, space_id, question, selected)
 
         candidates = await search_chunks(
             self._session,
@@ -79,6 +75,19 @@ class SourceFinder:
         return FoundSources(
             self._select(candidates, max_distance=settings.CHAT_MAX_DISTANCE), selected, False
         )
+
+    async def _by_keywords(
+        self, owner_id: uuid.UUID, space_id: uuid.UUID, question: str, selected: list[uuid.UUID]
+    ) -> FoundSources:
+        candidates = await keyword_search(
+            self._session,
+            owner_id=owner_id,
+            space_id=space_id,
+            question=question,
+            document_ids=selected,
+            limit=settings.CHAT_CANDIDATES,
+        )
+        return FoundSources(self._select(candidates, max_distance=1.0), selected, ai_down=True)
 
     async def _allowed_documents(
         self, owner_id: uuid.UUID, space_id: uuid.UUID, requested: list[uuid.UUID] | None
