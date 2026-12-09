@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
 
 import { Button } from "../../components/ui/Button";
-import { Icon } from "../../components/ui/Icon";
+import { Card } from "../../components/ui/Card";
+import { Icon, type IconName } from "../../components/ui/Icon";
 import { colors, radius, spacing, type Tone } from "../../theme/tokens";
 import { AdminPage } from "./AdminPage";
 import { useAdminSettings, useOverview } from "./hooks";
@@ -72,6 +73,9 @@ export function OverviewScreen() {
             </View>
           ) : null}
 
+          <Text style={styles.section} accessibilityRole="header">
+            {t("admin.overview.today")}
+          </Text>
           <Grid>
             <StatCard
               label={t("admin.overview.users")}
@@ -123,6 +127,53 @@ export function OverviewScreen() {
             />
           </Grid>
 
+          <Text style={styles.section} accessibilityRole="header">
+            {t("admin.overview.areas")}
+          </Text>
+          <Grid>
+            <AreaCard
+              icon="users"
+              title={t("admin.nav.users")}
+              hint={t("admin.overview.areaHint.users", {
+                count: data.users_total,
+              })}
+              onPress={() => router.push("/admin/users")}
+              testID="admin-area-users"
+            />
+            <AreaCard
+              icon="jobs"
+              title={t("admin.nav.documents")}
+              hint={t("admin.overview.areaHint.documents", {
+                count:
+                  (data.documents_by_status.FAILED ?? 0) +
+                  (data.documents_by_status.PAUSED_QUOTA ?? 0),
+              })}
+              onPress={() => router.push("/admin/documents")}
+              testID="admin-area-documents"
+            />
+            <AreaCard
+              icon="sliders"
+              title={t("admin.nav.settings")}
+              hint={t(
+                data.ai_enabled
+                  ? "admin.overview.areaHint.settingsOn"
+                  : "admin.overview.areaHint.settingsOff",
+              )}
+              onPress={() => router.push("/admin/settings")}
+              testID="admin-area-settings"
+            />
+            <AreaCard
+              icon="clipboard"
+              title={t("admin.nav.audit")}
+              hint={t("admin.overview.areaHint.audit")}
+              onPress={() => router.push("/admin/audit")}
+              testID="admin-area-audit"
+            />
+          </Grid>
+
+          <Text style={styles.section} accessibilityRole="header">
+            {t("admin.overview.details")}
+          </Text>
           <Grid>
             <Panel title={t("admin.overview.documents")} grow={1} basis={280}>
               {documentTotal > 0 ? (
@@ -206,7 +257,61 @@ export function OverviewScreen() {
   );
 }
 
+/** Link to one management area with a one-line status. */
+function AreaCard({
+  icon,
+  title,
+  hint,
+  onPress,
+  testID,
+}: {
+  icon: IconName;
+  title: string;
+  hint: string;
+  onPress: () => void;
+  testID: string;
+}) {
+  return (
+    <Card style={styles.area} onPress={onPress} testID={testID}>
+      <View style={styles.areaIcon}>
+        <Icon name={icon} size={20} color={colors.primary} />
+      </View>
+      <View style={styles.areaText}>
+        <Text style={styles.areaTitle}>{title}</Text>
+        <Text style={adminText.muted} numberOfLines={2}>
+          {hint}
+        </Text>
+      </View>
+      <Icon name="chevronRight" size={18} color={colors.textMuted} />
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
+  section: {
+    color: colors.text,
+    fontSize: 17,
+    fontWeight: "700",
+    marginBottom: -8,
+    marginTop: 4,
+  },
+  area: {
+    alignItems: "center",
+    flexBasis: 240,
+    flexDirection: "row",
+    flexGrow: 1,
+    gap: spacing.md,
+  },
+  areaIcon: {
+    alignItems: "center",
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.md,
+    height: 40,
+    justifyContent: "center",
+    width: 40,
+  },
+  areaText: { flex: 1, gap: 2 },
+  areaTitle: { color: colors.text, fontSize: 15, fontWeight: "600" },
   alert: {
     alignItems: "center",
     backgroundColor: colors.warningBg,

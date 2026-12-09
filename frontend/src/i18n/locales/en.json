@@ -425,7 +425,12 @@
       "documents": "Documents and jobs",
       "settings": "Settings",
       "audit": "Audit log",
-      "changePassword": "Change password"
+      "changePassword": "Change password",
+      "groups": {
+        "monitor": "Monitor",
+        "manage": "Manage",
+        "system": "System"
+      }
     },
     "overview": {
       "title": "Overview",
@@ -459,7 +464,19 @@
       "resetHint": "Resets at 00:00",
       "aiWorking": "AI is working",
       "aiToday": "AI today",
-      "aiStopped": "AI is switched off"
+      "aiStopped": "AI is switched off",
+      "areas": "Management areas",
+      "areaHint": {
+        "users_one": "{{count}} account: view, block, set own limits",
+        "users_other": "{{count}} accounts: view, block, set own limits",
+        "documents_one": "{{count}} failed or paused document to check",
+        "documents_other": "{{count}} failed or paused documents to check",
+        "settingsOn": "Limits and upload rules; AI is on",
+        "settingsOff": "Limits and upload rules; AI is off",
+        "audit": "Every admin action"
+      },
+      "today": "Today",
+      "details": "Details"
     },
     "users": {
       "title": "Users",
@@ -596,7 +613,8 @@
       "self": "You can't do this to your own account."
     },
     "brand": "Admin",
-    "privacyNote": "Admins only see numbers and statuses, never document or chat content."
+    "privacyNote": "Admins only see numbers and statuses, never document or chat content.",
+    "role": "Administrator"
   },
   "usage": {
     "kinds": {

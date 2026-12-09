@@ -425,7 +425,12 @@
       "documents": "Tài liệu và job",
       "settings": "Cấu hình",
       "audit": "Nhật ký",
-      "changePassword": "Đổi mật khẩu"
+      "changePassword": "Đổi mật khẩu",
+      "groups": {
+        "monitor": "Theo dõi",
+        "manage": "Quản lý",
+        "system": "Hệ thống"
+      }
     },
     "overview": {
       "title": "Tổng quan",
@@ -459,7 +464,19 @@
       "resetHint": "Đặt lại lúc 00:00",
       "aiWorking": "AI đang hoạt động",
       "aiToday": "AI hôm nay",
-      "aiStopped": "AI đang bị tắt"
+      "aiStopped": "AI đang bị tắt",
+      "areas": "Khu vực quản lý",
+      "areaHint": {
+        "users_one": "{{count}} tài khoản: xem, khóa, đặt hạn mức riêng",
+        "users_other": "{{count}} tài khoản: xem, khóa, đặt hạn mức riêng",
+        "documents_one": "{{count}} tài liệu lỗi hoặc tạm dừng cần xem",
+        "documents_other": "{{count}} tài liệu lỗi hoặc tạm dừng cần xem",
+        "settingsOn": "Hạn mức, giới hạn tải lên; AI đang bật",
+        "settingsOff": "Hạn mức, giới hạn tải lên; AI đang tắt",
+        "audit": "Mọi thao tác của quản trị viên"
+      },
+      "today": "Hôm nay",
+      "details": "Chi tiết"
     },
     "users": {
       "title": "Người dùng",
@@ -596,7 +613,8 @@
       "self": "Không thể thực hiện thao tác này với chính tài khoản của bạn."
     },
     "brand": "Quản trị",
-    "privacyNote": "Quản trị viên chỉ xem số liệu và trạng thái, không xem nội dung tài liệu hay hội thoại."
+    "privacyNote": "Quản trị viên chỉ xem số liệu và trạng thái, không xem nội dung tài liệu hay hội thoại.",
+    "role": "Quản trị viên"
   },
   "usage": {
     "kinds": {

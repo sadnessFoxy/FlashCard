@@ -1,4 +1,4 @@
-import { usePathname, useRouter, type Href } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,45 +11,25 @@ import {
   View,
 } from "react-native";
 
+import { FadeIn } from "../../components/motion/FadeIn";
 import { Avatar } from "../../components/ui/Avatar";
 import { Icon, LogoMark, type IconName } from "../../components/ui/Icon";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { useAuthStore } from "../auth/useAuthStore";
 import { ChangePasswordDialog } from "../profile/ChangePasswordDialog";
-
-const NAV: { href: Href; match: string; key: string; icon: IconName }[] = [
-  { href: "/admin", match: "/admin", key: "overview", icon: "home" },
-  { href: "/admin/users", match: "/admin/users", key: "users", icon: "users" },
-  {
-    href: "/admin/documents",
-    match: "/admin/documents",
-    key: "documents",
-    icon: "jobs",
-  },
-  {
-    href: "/admin/settings",
-    match: "/admin/settings",
-    key: "settings",
-    icon: "sliders",
-  },
-  {
-    href: "/admin/audit",
-    match: "/admin/audit",
-    key: "audit",
-    icon: "clipboard",
-  },
-];
+import { ADMIN_NAV, currentNav, isActive } from "./adminNav";
 
 /** Below this width the sidebar becomes a top bar. */
 const SIDEBAR_MIN_WIDTH = 900;
 
-/** Frame of every admin screen: sidebar, title row, loading and error states. */
+/** Frame of every admin screen: grouped sidebar, breadcrumb and title, loading and error states. */
 export function AdminPage({
   title,
   subtitle,
   back,
   loading,
   error,
+  actions,
   children,
 }: {
   title: string;
@@ -57,114 +37,182 @@ export function AdminPage({
   back?: { label: string; onPress: () => void };
   loading?: boolean;
   error?: boolean;
+  /** Buttons on the right of the title row. */
+  actions?: ReactNode;
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
   const wide = useWindowDimensions().width >= SIDEBAR_MIN_WIDTH;
-  const email = useAuthStore((s) => s.user?.email);
+  const where = currentNav(usePathname());
 
   return (
     <View style={[styles.shell, wide && styles.shellWide]}>
-      <Sidebar wide={wide} />
+      {wide ? <Sidebar /> : <TopBar />}
       <ScrollView
         style={styles.main}
         contentContainerStyle={[styles.content, !wide && styles.contentNarrow]}
       >
-        <View style={styles.header}>
-          <View style={styles.headerText}>
-            <Text style={styles.title} accessibilityRole="header">
-              {title}
+        <View style={styles.inner}>
+          {where ? (
+            <Text style={styles.crumb}>
+              {t(`admin.nav.groups.${where.group}`)}
+              {where.item.key !== "overview" ? (
+                <Text style={styles.crumbHere}>
+                  {"  /  "}
+                  {t(`admin.nav.${where.item.key}`)}
+                </Text>
+              ) : null}
             </Text>
-            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          ) : null}
+          <View style={styles.header}>
+            <View style={styles.headerText}>
+              <Text style={styles.title} accessibilityRole="header">
+                {title}
+              </Text>
+              {subtitle ? (
+                <Text style={styles.subtitle}>{subtitle}</Text>
+              ) : null}
+            </View>
+            {actions}
           </View>
-          <View style={styles.who}>
-            <Avatar email={email} size={32} />
-            <Text style={styles.whoText} numberOfLines={1}>
-              {email}
-            </Text>
-          </View>
+          {back ? (
+            <Pressable
+              accessibilityRole="link"
+              onPress={back.onPress}
+              style={styles.back}
+              testID="admin-back"
+            >
+              <Icon name="chevronLeft" size={16} color={colors.primary} />
+              <Text style={styles.backText}>{back.label}</Text>
+            </Pressable>
+          ) : null}
+          {loading ? (
+            <ActivityIndicator color={colors.primary} style={styles.loading} />
+          ) : error ? (
+            <Text style={styles.error}>{t("admin.loadError")}</Text>
+          ) : (
+            <FadeIn style={styles.body}>{children}</FadeIn>
+          )}
         </View>
-        {back ? (
-          <Pressable
-            accessibilityRole="link"
-            onPress={back.onPress}
-            style={styles.back}
-            testID="admin-back"
-          >
-            <Icon name="chevronLeft" size={16} color={colors.primary} />
-            <Text style={styles.backText}>{back.label}</Text>
-          </Pressable>
-        ) : null}
-        {loading ? (
-          <ActivityIndicator color={colors.primary} />
-        ) : error ? (
-          <Text style={styles.error}>{t("admin.loadError")}</Text>
-        ) : (
-          children
-        )}
       </ScrollView>
     </View>
   );
 }
 
-function Sidebar({ wide }: { wide: boolean }) {
+/** Wide screens: light sidebar with the areas in groups and the account at the bottom. */
+function Sidebar() {
   const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
-  const logout = useAuthStore((s) => s.logout);
-  const [changingPassword, setChangingPassword] = useState(false);
-
-  const active = (match: string) =>
-    match === "/admin" ? pathname === "/admin" : pathname.startsWith(match);
 
   return (
-    <View
-      style={[styles.nav, wide ? styles.navWide : styles.navNarrow]}
-      role="navigation"
-    >
-      <View style={[styles.brand, !wide && styles.brandNarrow]}>
-        <LogoMark size={34} />
-        <View>
-          <Text style={styles.brandName}>FlashCard</Text>
-          <Text style={styles.brandSub}>{t("admin.brand")}</Text>
-        </View>
+    <View style={styles.side} role="navigation">
+      <Brand />
+      <View style={styles.groups}>
+        {ADMIN_NAV.map(({ group, items }) => (
+          <View key={group} style={styles.group}>
+            <Text style={styles.groupLabel}>
+              {t(`admin.nav.groups.${group}`)}
+            </Text>
+            {items.map((item) => (
+              <NavItem
+                key={item.key}
+                icon={item.icon}
+                label={t(`admin.nav.${item.key}`)}
+                active={isActive(pathname, item.match)}
+                onPress={() => router.push(item.href)}
+                testID={`admin-nav-${item.key}`}
+              />
+            ))}
+          </View>
+        ))}
       </View>
-      <View style={wide ? styles.links : styles.linksNarrow}>
-        {NAV.map((item) => {
-          const on = active(item.match);
-          return (
-            <NavButton
+      <View style={styles.spacer} />
+      <View style={styles.privacy}>
+        <Icon name="lock" size={16} color={colors.textMuted} />
+        <Text style={styles.privacyText}>{t("admin.privacyNote")}</Text>
+      </View>
+      <Account />
+    </View>
+  );
+}
+
+/** Narrow screens: brand, the areas as a scrolling row, then the account actions. */
+function TopBar() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const pathname = usePathname();
+  return (
+    <View style={styles.top} role="navigation">
+      <Brand />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <View style={styles.topLinks}>
+          {ADMIN_NAV.flatMap(({ items }) => items).map((item) => (
+            <NavItem
               key={item.key}
               icon={item.icon}
               label={t(`admin.nav.${item.key}`)}
-              active={on}
+              active={isActive(pathname, item.match)}
               onPress={() => router.push(item.href)}
               testID={`admin-nav-${item.key}`}
+              compact
             />
-          );
-        })}
+          ))}
+        </View>
+      </ScrollView>
+      <Account compact />
+    </View>
+  );
+}
+
+function Brand() {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.brand}>
+      <LogoMark size={32} />
+      <View>
+        <Text style={styles.brandName}>FlashCard</Text>
+        <Text style={styles.brandSub}>{t("admin.brand")}</Text>
       </View>
-      {wide ? <View style={styles.spacer} /> : null}
-      <View style={wide ? styles.links : styles.linksNarrow}>
-        <NavButton
+    </View>
+  );
+}
+
+/** Who is signed in, with password change and sign-out. */
+function Account({ compact = false }: { compact?: boolean }) {
+  const { t } = useTranslation();
+  const email = useAuthStore((s) => s.user?.email);
+  const logout = useAuthStore((s) => s.logout);
+  const [changingPassword, setChangingPassword] = useState(false);
+  return (
+    <View style={[styles.account, compact && styles.accountCompact]}>
+      {compact ? null : (
+        <View style={styles.who}>
+          <Avatar email={email} size={34} />
+          <View style={styles.whoText}>
+            <Text style={styles.whoEmail} numberOfLines={1}>
+              {email}
+            </Text>
+            <Text style={styles.whoRole}>{t("admin.role")}</Text>
+          </View>
+        </View>
+      )}
+      <View style={styles.accountActions}>
+        <NavItem
           icon="key"
           label={t("admin.nav.changePassword")}
           onPress={() => setChangingPassword(true)}
           testID="admin-change-password"
+          compact={compact}
         />
-        <NavButton
+        <NavItem
           icon="logout"
           label={t("auth.logout")}
           onPress={() => void logout()}
           testID="admin-logout"
+          compact={compact}
         />
       </View>
-      {wide ? (
-        <View style={styles.privacy}>
-          <Icon name="lock" size={16} color={colors.navText} />
-          <Text style={styles.privacyText}>{t("admin.privacyNote")}</Text>
-        </View>
-      ) : null}
       <ChangePasswordDialog
         visible={changingPassword}
         onClose={() => setChangingPassword(false)}
@@ -173,33 +221,47 @@ function Sidebar({ wide }: { wide: boolean }) {
   );
 }
 
-function NavButton({
+function NavItem({
   icon,
   label,
   active = false,
+  compact = false,
   onPress,
   testID,
 }: {
   icon: IconName;
   label: string;
   active?: boolean;
+  compact?: boolean;
   onPress: () => void;
   testID?: string;
 }) {
+  const color = active ? colors.primary : colors.textMuted;
   return (
     <Pressable
       accessibilityRole="link"
       accessibilityState={{ selected: active }}
       onPress={onPress}
-      style={[styles.navItem, active && styles.navItemOn]}
+      style={({ hovered, pressed }) => [
+        styles.item,
+        compact && styles.itemCompact,
+        (hovered || pressed) && styles.itemHover,
+        active && styles.itemOn,
+      ]}
       testID={testID}
     >
       <Icon
         name={icon}
         size={20}
-        color={active ? colors.onPrimary : colors.navText}
+        color={color}
+        weight={active ? "fill" : "regular"}
       />
-      <Text style={[styles.navText, active && styles.navTextOn]}>{label}</Text>
+      <Text
+        style={[styles.itemText, active && styles.itemTextOn]}
+        numberOfLines={1}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -208,8 +270,20 @@ const styles = StyleSheet.create({
   shell: { backgroundColor: colors.background, flex: 1 },
   shellWide: { flexDirection: "row" },
   main: { flex: 1 },
-  content: { gap: 20, paddingHorizontal: 32, paddingVertical: 28 },
+  content: { paddingHorizontal: 40, paddingVertical: 32 },
   contentNarrow: { paddingHorizontal: spacing.lg, paddingVertical: 20 },
+  inner: { alignSelf: "center", gap: 20, maxWidth: 1160, width: "100%" },
+  body: { gap: 20 },
+  loading: { marginTop: spacing.xl },
+  crumb: {
+    color: colors.textMuted,
+    fontSize: fontSize.xs,
+    fontWeight: "600",
+    letterSpacing: 0.6,
+    marginBottom: -12,
+    textTransform: "uppercase",
+  },
+  crumbHere: { color: colors.primary },
   header: {
     alignItems: "center",
     flexDirection: "row",
@@ -217,28 +291,14 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     justifyContent: "space-between",
   },
-  headerText: { flexShrink: 1, gap: 2 },
+  headerText: { flexShrink: 1, gap: 4 },
   title: {
     color: colors.text,
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: "700",
-    letterSpacing: -0.4,
+    letterSpacing: -0.5,
   },
-  subtitle: { color: colors.textMuted, fontSize: 14 },
-  who: {
-    alignItems: "center",
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: 22,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: spacing.sm,
-    maxWidth: 320,
-    paddingLeft: 4,
-    paddingRight: 14,
-    paddingVertical: 4,
-  },
-  whoText: { color: colors.text, flexShrink: 1, fontSize: fontSize.sm },
+  subtitle: { color: colors.textMuted, fontSize: fontSize.md },
   back: {
     alignItems: "center",
     alignSelf: "flex-start",
@@ -249,49 +309,92 @@ const styles = StyleSheet.create({
   },
   backText: { color: colors.primary, fontSize: 14, fontWeight: "600" },
   error: { color: colors.danger, fontSize: fontSize.md },
-  nav: { backgroundColor: colors.navBg, gap: spacing.xs },
-  navWide: { paddingHorizontal: 14, paddingVertical: 22, width: 232 },
-  navNarrow: { padding: spacing.md },
+  side: {
+    backgroundColor: colors.surface,
+    borderRightColor: colors.border,
+    borderRightWidth: 1,
+    gap: spacing.md,
+    paddingHorizontal: 14,
+    paddingVertical: 22,
+    width: 248,
+  },
+  top: {
+    backgroundColor: colors.surface,
+    borderBottomColor: colors.border,
+    borderBottomWidth: 1,
+    gap: spacing.sm,
+    padding: spacing.md,
+  },
+  topLinks: { flexDirection: "row", gap: spacing.xs },
   brand: {
     alignItems: "center",
     flexDirection: "row",
     gap: 10,
-    paddingBottom: 20,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
   },
-  brandNarrow: { paddingBottom: spacing.sm, paddingHorizontal: 0 },
   brandName: {
-    color: colors.onPrimary,
-    fontSize: fontSize.lg,
+    color: colors.text,
+    fontSize: fontSize.md + 1,
     fontWeight: "700",
   },
-  brandSub: { color: colors.navMuted, fontSize: fontSize.xs },
-  links: { gap: spacing.xs },
-  linksNarrow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
-  spacer: { flex: 1, minHeight: 40 },
-  navItem: {
+  brandSub: { color: colors.textMuted, fontSize: fontSize.xs },
+  groups: { gap: spacing.lg, marginTop: spacing.md },
+  group: { gap: 2 },
+  groupLabel: {
+    color: colors.textMuted,
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    marginBottom: spacing.xs,
+    paddingHorizontal: 12,
+    textTransform: "uppercase",
+  },
+  spacer: { flex: 1, minHeight: spacing.xl },
+  item: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: radius.sm + 2,
     flexDirection: "row",
     gap: spacing.md,
-    minHeight: 44,
-    paddingHorizontal: 14,
+    minHeight: 42,
+    paddingHorizontal: 12,
   },
-  navItemOn: { backgroundColor: "rgba(255,255,255,0.14)" },
-  navText: { color: colors.navText, fontSize: fontSize.md, fontWeight: "500" },
-  navTextOn: { color: colors.onPrimary, fontWeight: "600" },
+  itemCompact: { gap: spacing.sm, minHeight: 38, paddingHorizontal: 10 },
+  itemHover: { backgroundColor: colors.surfaceSubtle },
+  itemOn: { backgroundColor: colors.primarySoft },
+  itemText: {
+    color: colors.textLabel,
+    fontSize: fontSize.md - 1,
+    fontWeight: "500",
+  },
+  itemTextOn: { color: colors.primary, fontWeight: "600" },
   privacy: {
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: colors.surfaceSubtle,
     borderRadius: radius.md,
     flexDirection: "row",
     gap: 10,
-    marginTop: spacing.md,
     padding: spacing.md,
   },
   privacyText: {
-    color: "#C9DDE2",
+    color: colors.textMuted,
     flex: 1,
     fontSize: fontSize.xs,
     lineHeight: 18,
   },
+  account: {
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    gap: spacing.sm,
+    paddingTop: spacing.md,
+  },
+  accountCompact: { borderTopWidth: 0, paddingTop: 0 },
+  accountActions: { flexDirection: "row", flexWrap: "wrap", gap: 2 },
+  who: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10,
+    paddingHorizontal: 8,
+  },
+  whoText: { flex: 1, minWidth: 0 },
+  whoEmail: { color: colors.text, fontSize: fontSize.sm, fontWeight: "600" },
+  whoRole: { color: colors.textMuted, fontSize: fontSize.xs },
 });
