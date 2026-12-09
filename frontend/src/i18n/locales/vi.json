@@ -93,9 +93,7 @@
     "title": "Hồ sơ",
     "kicker": "Tài khoản",
     "verified": "Đã xác minh",
-    "notVerified": "Chưa xác minh · bấm để nhập mã",
     "signedInAs": "Đang đăng nhập bằng",
-    "verifyEmail": "Chưa xác minh email. Bấm để nhập mã.",
     "emailVerified": "Email đã được xác minh",
     "language": "Ngôn ngữ giao diện",
     "usageTitle": "Lượt dùng AI hôm nay",
@@ -354,12 +352,12 @@
   },
   "verify": {
     "title": "Xác minh email",
-    "hint": "Nhập mã 6 chữ số đã gửi tới {{email}}. Cần xác minh email trước khi tải tài liệu.",
+    "hint": "Nhập mã 6 chữ số đã gửi tới {{email}} để bắt đầu dùng FlashCard. Không thấy thư thì xem cả mục Thư rác.",
     "confirm": "Xác minh",
     "resend": "Gửi lại mã",
     "resent": "Đã gửi mã mới. Hãy kiểm tra hộp thư.",
-    "done": "Email của bạn đã được xác minh.",
-    "banner": "Xác minh email để tải tài liệu lên. Bấm vào đây để nhập mã."
+    "wrongEmail": "Nhập nhầm email hoặc không nhận được thư?",
+    "useOther": "Đăng ký bằng email khác"
   },
   "quizzes": {
     "create": "Tạo trắc nghiệm",

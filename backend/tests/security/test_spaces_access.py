@@ -5,6 +5,8 @@ from __future__ import annotations
 import pytest
 from httpx import AsyncClient
 
+from tests.api.test_documents import mark_verified
+
 pytestmark = pytest.mark.usefixtures("clean_db")
 
 
@@ -16,6 +18,7 @@ async def _auth(client: AsyncClient, email: str) -> dict[str, str]:
             headers={"X-Client-Platform": "native"},
         )
     ).json()
+    await mark_verified(email)
     return {"Authorization": f"Bearer {body['access_token']}"}
 
 

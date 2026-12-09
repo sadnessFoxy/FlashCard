@@ -112,7 +112,7 @@ sudo docker compose exec -T postgres pg_restore -U flashcard -d flashcard --clea
 ## Khi có tên miền (tùy chọn, khoảng 1 đến 3 USD/năm)
 1. Trỏ tên miền (ví dụ `app.ten-mien.xyz`) về IP máy ảo (bản ghi **A**).
 2. Trong `infra/deploy/.env`: đổi `SITE_ADDRESS=app.ten-mien.xyz`.
-3. Trong Resend: **Domains** → thêm tên miền, làm theo hướng dẫn DNS; rồi đổi `SMTP_FROM_EMAIL=noreply@ten-mien.xyz` và `REQUIRE_VERIFIED_EMAIL_FOR_UPLOAD=true`.
+3. Trong Resend: **Domains** → thêm tên miền, làm theo hướng dẫn DNS; rồi đổi `SMTP_FROM_EMAIL=noreply@ten-mien.xyz`. Tài khoản đăng ký bằng email phải nhập mã xác minh mới dùng được app, nên cần gửi được email tới mọi người (tên miền riêng hoặc Gmail như docs/RUN_APP.md).
 4. `sudo bash infra/deploy/update.sh`.
 
 ## Bật đăng nhập Google trên bản mạng

@@ -70,8 +70,6 @@ SMTP_USE_TLS=true
 SMTP_USERNAME=resend
 SMTP_PASSWORD=${resend}
 SMTP_FROM_EMAIL=onboarding@resend.dev
-# Others cannot receive the code until you have a domain, so uploads do not wait for it.
-REQUIRE_VERIFIED_EMAIL_FOR_UPLOAD=false
 
 # Google sign-in (optional, docs/SETUP_GOOGLE.md)
 GOOGLE_CLIENT_IDS=

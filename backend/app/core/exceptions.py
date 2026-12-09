@@ -244,7 +244,7 @@ class IdempotencyKeyReusedError(AppError):
 
 class EmailNotVerifiedError(AppError):
     def __init__(self) -> None:
-        super().__init__("EMAIL_NOT_VERIFIED", "Verify your email before uploading", 403)
+        super().__init__("EMAIL_NOT_VERIFIED", "Verify your email first", 403)
 
 
 class DocumentNotRetryableError(AppError):

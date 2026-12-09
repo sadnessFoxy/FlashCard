@@ -9,6 +9,7 @@ from httpx import AsyncClient, Response
 
 from app.db.session import AsyncSessionLocal
 from app.modules.spaces.service import SpaceService
+from tests.api.test_documents import mark_verified
 from tests.contract_schema import assert_response_matches_contract
 
 pytestmark = pytest.mark.usefixtures("clean_db")
@@ -28,6 +29,7 @@ async def sign_up(client: AsyncClient, email: str) -> tuple[dict[str, str], str]
             headers={"X-Client-Platform": "native"},
         )
     ).json()
+    await mark_verified(email)
     return {"Authorization": f"Bearer {body['access_token']}"}, body["user"]["id"]
 
 

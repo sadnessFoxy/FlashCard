@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 
 import { SplashScreen } from "../../src/components/feedback/SplashScreen";
 import { Icon, type IconName } from "../../src/components/ui/Icon";
+import { homeFor } from "../../src/features/auth/home";
 import { useAuthStore } from "../../src/features/auth/useAuthStore";
 import { colors } from "../../src/theme/tokens";
 
@@ -24,12 +25,14 @@ function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
 export default function TabsLayout() {
   const { t } = useTranslation();
   const status = useAuthStore((s) => s.status);
-  const role = useAuthStore((s) => s.user?.role);
+  const user = useAuthStore((s) => s.user);
 
   if (status === "unknown") return <SplashScreen />;
   if (status !== "signedIn") return <Redirect href="/" />;
-  // Admin accounts only get the console; the API refuses study calls for them too.
-  if (role === "admin") return <Redirect href="/admin" />;
+  // Admins only get the console and unverified accounts the code screen; the API refuses
+  // study calls for both too.
+  const home = homeFor(user);
+  if (home !== "/spaces") return <Redirect href={home} />;
 
   return (
     <Tabs

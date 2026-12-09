@@ -47,12 +47,17 @@ async def sign_up(
         )
     ).json()
     if verified:
-        async with AsyncSessionLocal() as s:
-            await s.execute(
-                update(User).where(User.email == email).values(email_verified_at=datetime.now(UTC))
-            )
-            await s.commit()
+        await mark_verified(email)
     return {"Authorization": f"Bearer {body['access_token']}"}
+
+
+async def mark_verified(email: str) -> None:
+    """As if the emailed code was entered: study features need a verified email."""
+    async with AsyncSessionLocal() as s:
+        await s.execute(
+            update(User).where(User.email == email).values(email_verified_at=datetime.now(UTC))
+        )
+        await s.commit()
 
 
 async def consent(client: AsyncClient, auth: dict[str, str]) -> Response:

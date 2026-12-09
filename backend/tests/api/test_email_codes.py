@@ -114,19 +114,33 @@ async def test_resend_replaces_code_and_is_limited(
     assert (await confirm(client, auth, second)).status_code == 200
 
 
-# 4. Unverified accounts cannot upload; verified ones can.
-async def test_upload_requires_verified_email(client: AsyncClient, mailer: RecordingMailer) -> None:
+# 4. An unverified account (maybe a made-up address) only reaches its account until the code
+# is entered: every study endpoint answers 403 EMAIL_NOT_VERIFIED, then works once verified.
+async def test_study_features_require_verified_email(
+    client: AsyncClient, mailer: RecordingMailer
+) -> None:
     storage, queue = InMemoryStorage(), RecordingQueue()
     app.dependency_overrides[get_storage] = lambda: storage
     app.dependency_overrides[get_job_queue] = lambda: queue
     auth = await sign_up(client, EMAIL, verified=False)
-    await consent(client, auth)
-    space = await new_space(client, auth)
+    assert (await consent(client, auth)).status_code == 201
+    assert (await me(client, auth))["email_verified"] is False
 
-    response = await upload(client, auth, PDF, space_id=space)
-    assert response.status_code == 403 and response.json()["code"] == "EMAIL_NOT_VERIFIED"
+    for method, url in (
+        ("GET", "/v1/spaces"),
+        ("POST", "/v1/spaces"),
+        ("GET", "/v1/documents"),
+        ("GET", "/v1/decks"),
+        ("GET", "/v1/reviews/due"),
+        ("GET", "/v1/quizzes"),
+        ("GET", "/v1/usage/me"),
+    ):
+        response = await client.request(method, url, headers=auth, json={"name": "x"})
+        assert response.status_code == 403, url
+        assert response.json()["code"] == "EMAIL_NOT_VERIFIED", url
 
     await confirm(client, auth, mailer.last_code(EMAIL))
+    space = await new_space(client, auth)
     assert (await upload(client, auth, PDF, space_id=space)).status_code == 202
 
 

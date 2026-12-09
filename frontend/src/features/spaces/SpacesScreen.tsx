@@ -28,7 +28,6 @@ import {
   useRenameSpace,
   useSpaces,
 } from "./hooks";
-import { VerifyEmailBanner } from "../auth/VerifyEmailBanner";
 import { UsageStrip } from "../usage/UsageStrip";
 import { DeleteSpaceDialog, SpaceNameDialog } from "./SpaceDialogs";
 
@@ -144,7 +143,6 @@ export function SpacesScreen() {
 
   return (
     <View style={styles.container}>
-      <VerifyEmailBanner />
       <Text style={styles.title} accessibilityRole="header">
         {t("tabs.spaces")}
       </Text>

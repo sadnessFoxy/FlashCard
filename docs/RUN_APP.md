@@ -23,7 +23,7 @@ Cần nhớ:
 
 Người nhận thấy thư đến từ địa chỉ Gmail này, nên dùng một Gmail riêng cho app. Gmail cho gửi khoảng 500 thư mỗi ngày. Muốn dừng: xóa mật khẩu ứng dụng ở trang của bước 2.
 
-Chưa làm bước này thì app vẫn dùng được (không bắt xác minh email), chỉ chưa gửi được mã quên mật khẩu.
+**Bắt buộc làm bước này** nếu muốn người khác đăng ký bằng email: tài khoản mới phải nhập mã xác minh gửi qua email rồi mới dùng được app (chặn email ảo). Đăng nhập bằng Google thì không cần mã.
 
 ## Dành cho lập trình
 Bản chạy để sửa code (có hộp thư giả http://localhost:8025): `infra\windows\dev.ps1 start | stop | admin | test`.

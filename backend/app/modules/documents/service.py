@@ -13,7 +13,6 @@ from app.core.exceptions import (
     ConsentRequiredError,
     DocumentLimitReachedError,
     DocumentNotRetryableError,
-    EmailNotVerifiedError,
     FileTooLargeError,
     FileTypeNotSupportedError,
     IdempotencyKeyReusedError,
@@ -194,8 +193,6 @@ class DocumentService:
     async def _check_allowed(self, user: User) -> None:
         if not await self._users.has_consent(user.id, AI_CONSENT_KIND, settings.AI_CONSENT_VERSION):
             raise ConsentRequiredError(settings.AI_CONSENT_VERSION)
-        if settings.REQUIRE_VERIFIED_EMAIL_FOR_UPLOAD and user.email_verified_at is None:
-            raise EmailNotVerifiedError()
 
     async def _resolve_space(
         self, owner_id: uuid.UUID, space_id: uuid.UUID | None, filename: str

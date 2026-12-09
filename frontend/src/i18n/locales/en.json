@@ -93,9 +93,7 @@
     "title": "Profile",
     "kicker": "Account",
     "verified": "Verified",
-    "notVerified": "Not verified · tap to enter the code",
     "signedInAs": "Signed in as",
-    "verifyEmail": "Email not verified. Tap to enter the code.",
     "emailVerified": "Email verified",
     "language": "Interface language",
     "usageTitle": "Today's AI allowance",
@@ -354,12 +352,12 @@
   },
   "verify": {
     "title": "Verify your email",
-    "hint": "Enter the 6-digit code sent to {{email}}. You need a verified email to upload documents.",
+    "hint": "Enter the 6-digit code sent to {{email}} to start using FlashCard. Can't find it? Check your spam folder.",
     "confirm": "Verify",
     "resend": "Send a new code",
     "resent": "A new code is on its way. Check your inbox.",
-    "done": "Your email is verified.",
-    "banner": "Verify your email to upload documents. Tap here to enter the code."
+    "wrongEmail": "Typed the wrong email or got no message?",
+    "useOther": "Use another email"
   },
   "quizzes": {
     "create": "New quiz",

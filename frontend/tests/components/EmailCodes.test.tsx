@@ -15,7 +15,6 @@ import {
 } from "../../src/features/auth/api";
 import { ForgotPasswordScreen } from "../../src/features/auth/ForgotPasswordScreen";
 import { useAuthStore } from "../../src/features/auth/useAuthStore";
-import { VerifyEmailBanner } from "../../src/features/auth/VerifyEmailBanner";
 import { VerifyEmailScreen } from "../../src/features/auth/VerifyEmailScreen";
 import i18n from "../../src/i18n";
 
@@ -140,9 +139,10 @@ describe("VerifyEmailScreen", () => {
     fireEvent.changeText(screen.getByTestId("verify-code"), "654321");
     fireEvent.press(screen.getByTestId("verify-submit"));
 
-    expect(await screen.findByTestId("verify-done")).toBeTruthy();
+    await waitFor(() =>
+      expect(useAuthStore.getState().user?.email_verified).toBe(true),
+    );
     expect(verify).toHaveBeenCalledWith("654321");
-    expect(useAuthStore.getState().user?.email_verified).toBe(true);
   });
 
   it("resends and explains the rate limit", async () => {
@@ -161,18 +161,12 @@ describe("VerifyEmailScreen", () => {
   });
 });
 
-describe("VerifyEmailBanner", () => {
-  it("shows only for unverified users and opens the verify screen", async () => {
-    useAuthStore.setState({ status: "signedIn", user: user(true) });
-    const { unmount } = render(<VerifyEmailBanner />);
-    expect(screen.queryByTestId("verify-banner")).toBeNull();
-    unmount();
+it("lets someone who typed a wrong email sign out and start again", async () => {
+  const logout = jest.fn().mockResolvedValue(undefined);
+  useAuthStore.setState({ status: "signedIn", user: user(false), logout });
+  render(<VerifyEmailScreen />);
 
-    useAuthStore.setState({ status: "signedIn", user: user(false) });
-    render(<VerifyEmailBanner />);
-    fireEvent.press(screen.getByTestId("verify-banner"));
-    await waitFor(() =>
-      expect(mockPush).toHaveBeenCalledWith("/spaces/verify-email"),
-    );
-  });
+  expect(screen.getByText(/learner@example.com/)).toBeTruthy();
+  fireEvent.press(screen.getByTestId("verify-logout"));
+  await waitFor(() => expect(logout).toHaveBeenCalled());
 });

@@ -177,9 +177,6 @@ class Settings(BaseSettings):
         default="ai-processing-2026-11",
         description="Current version of the AI data-processing notice; bump to re-ask consent",
     )
-    REQUIRE_VERIFIED_EMAIL_FOR_UPLOAD: bool = Field(
-        default=True, description="Unverified accounts cannot upload (DECISIONS)"
-    )
     CHUNK_TARGET_CHARS: int = Field(default=1200)
     CHUNK_OVERLAP_CHARS: int = Field(default=150)
     CHUNK_MAX_CHARS: int = Field(default=6000)

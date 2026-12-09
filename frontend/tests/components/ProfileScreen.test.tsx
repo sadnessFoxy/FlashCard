@@ -95,16 +95,6 @@ it("switches the interface language and saves it on the account", async () => {
   expect(await screen.findByText("Interface language")).toBeTruthy();
 });
 
-it("links unverified users to verification", () => {
-  useAuthStore.setState({
-    status: "signedIn",
-    user: user({ email_verified: false }),
-  });
-  renderScreen();
-  fireEvent.press(screen.getByTestId("profile-verify"));
-  expect(mockPush).toHaveBeenCalledWith("/spaces/verify-email");
-});
-
 it("changes the password and explains a wrong current password", async () => {
   change
     .mockRejectedValueOnce(new ApiError("INVALID_PASSWORD", "x", 403))

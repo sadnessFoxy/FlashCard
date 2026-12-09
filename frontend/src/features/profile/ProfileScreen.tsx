@@ -1,4 +1,3 @@
-import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -25,7 +24,6 @@ const LANGUAGES: { value: Locale; label: string }[] = [
 /** Screen 4: account, today's AI allowance, language, password, sign out, delete (U4, U9, U10). */
 export function ProfileScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const userUpdated = useAuthStore((s) => s.userUpdated);
   const logout = useAuthStore((s) => s.logout);
@@ -69,26 +67,11 @@ export function ProfileScreen() {
             <Text style={styles.email} numberOfLines={1} testID="profile-email">
               {user?.email}
             </Text>
-            {user && !user.email_verified ? (
-              <Pressable
-                accessibilityRole="link"
-                accessibilityLabel={t("profile.verifyEmail")}
-                onPress={() => router.push("/spaces/verify-email")}
-                testID="profile-verify"
-              >
-                <Badge
-                  label={t("profile.notVerified")}
-                  tone="warning"
-                  icon="alert"
-                />
-              </Pressable>
-            ) : (
-              <Badge
-                label={t("profile.verified")}
-                tone="success"
-                icon="check"
-              />
-            )}
+            <Badge
+              label={t("profile.verified")}
+              tone="success"
+              icon="check"
+            />
           </View>
         </View>
       </Card>
