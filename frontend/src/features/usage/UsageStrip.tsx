@@ -30,10 +30,14 @@ export function UsageStrip() {
       style={styles.strip}
       testID="usage-strip"
     >
-      {SHOWN.map((kind) => {
+      {SHOWN.map((kind, i) => {
         const counter = counters[kind];
         return (
-          <View key={kind} style={styles.tile} testID={`usage-tile-${kind}`}>
+          <View
+            key={kind}
+            style={[styles.tile, i > 0 && styles.divided]}
+            testID={`usage-tile-${kind}`}
+          >
             <Text style={styles.tileLabel} numberOfLines={1}>
               {t(`usage.short.${kind}`)}
             </Text>
@@ -55,17 +59,17 @@ export function UsageStrip() {
 }
 
 const styles = StyleSheet.create({
-  strip: { flexDirection: "row", gap: 10 },
-  tile: {
+  strip: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: radius.md + 2,
+    borderRadius: radius.lg,
     borderWidth: 1,
-    flex: 1,
-    minWidth: 0,
-    padding: spacing.md,
+    flexDirection: "row",
+    paddingVertical: spacing.md,
     ...shadow,
   },
+  tile: { flex: 1, minWidth: 0, paddingHorizontal: spacing.md },
+  divided: { borderLeftColor: colors.border, borderLeftWidth: 1 },
   tileLabel: {
     color: colors.textMuted,
     fontSize: fontSize.xs,

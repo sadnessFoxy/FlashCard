@@ -6,6 +6,12 @@ header {
 	X-Content-Type-Options "nosniff"
 	X-Frame-Options "DENY"
 	Referrer-Policy "strict-origin-when-cross-origin"
+	# The web build has no inline scripts and self-hosts its fonts; React Native Web injects
+	# <style> tags, hence 'unsafe-inline' for styles only. Google sign-in is a pop-up
+	# (a navigation), so it needs no extra source here.
+	Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	Cross-Origin-Opener-Policy "same-origin-allow-popups"
 	-Server
 }
 

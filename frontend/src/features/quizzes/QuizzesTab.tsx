@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 
+import { EmptyState } from "../../components/ui/EmptyState";
 import { Button } from "../../components/ui/Button";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import type { QuizSummary } from "./api";
@@ -49,10 +50,12 @@ export function QuizzesTab({ spaceId }: { spaceId: string }) {
         testID="quizzes-create"
       />
       {quizzes.data.items.length === 0 ? (
-        <View style={styles.empty} testID="quizzes-empty">
-          <Text style={styles.emptyTitle}>{t("quizzes.emptyTitle")}</Text>
-          <Text style={styles.muted}>{t("quizzes.emptyHint")}</Text>
-        </View>
+        <EmptyState
+          icon="quiz"
+          title={t("quizzes.emptyTitle")}
+          hint={t("quizzes.emptyHint")}
+          testID="quizzes-empty"
+        />
       ) : (
         quizzes.data.items.map((quiz) => (
           <Pressable
@@ -85,16 +88,6 @@ export function QuizzesTab({ spaceId }: { spaceId: string }) {
 const styles = StyleSheet.create({
   container: { gap: spacing.md },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
-  empty: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    borderStyle: "dashed",
-    borderWidth: 1,
-    gap: spacing.sm,
-    padding: spacing.xxl,
-  },
-  emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
   row: {
     backgroundColor: colors.surface,
     borderColor: colors.border,

@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 
+import { EmptyState } from "../../components/ui/EmptyState";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { useDocuments } from "../documents/hooks";
 import type { Citation } from "./api";
@@ -95,10 +96,12 @@ export function ChatTab({ spaceId, initialConversationId }: Props) {
 
   if (ready.length === 0 && messages.length === 0) {
     return (
-      <View style={styles.empty} testID="chat-no-documents">
-        <Text style={styles.emptyTitle}>{t("chat.noDocumentsTitle")}</Text>
-        <Text style={styles.muted}>{t("chat.noDocumentsHint")}</Text>
-      </View>
+      <EmptyState
+        icon="message"
+        title={t("chat.noDocumentsTitle")}
+        hint={t("chat.noDocumentsHint")}
+        testID="chat-no-documents"
+      />
     );
   }
 
@@ -241,17 +244,6 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
   },
   center: { alignItems: "center", padding: spacing.xl },
-  empty: {
-    alignItems: "center",
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    borderStyle: "dashed",
-    borderWidth: 1.5,
-    gap: spacing.sm,
-    padding: spacing.xxl,
-  },
-  emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
   toolbar: {

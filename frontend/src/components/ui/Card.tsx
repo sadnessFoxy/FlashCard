@@ -1,13 +1,8 @@
 import type { ReactNode } from "react";
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { colors, radius, shadow, spacing } from "../../theme/tokens";
+import { AnimatedPressable } from "../motion/AnimatedPressable";
 
 /** White rounded card; pressable when onPress is given. */
 export function Card({
@@ -31,15 +26,16 @@ export function Card({
     );
   }
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}
+      style={[styles.card, style]}
+      pressedStyle={styles.pressed}
       testID={testID}
     >
       {children}
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 

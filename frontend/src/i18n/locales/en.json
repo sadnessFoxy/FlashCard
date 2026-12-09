@@ -149,7 +149,8 @@
     "documentCount_one": "{{count}} document",
     "documentCount_other": "{{count}} documents",
     "dueCount_one": "{{count}} card due",
-    "dueCount_other": "{{count}} cards due"
+    "dueCount_other": "{{count}} cards due",
+    "optionsFor": "Options for {{name}}"
   },
   "splash": {
     "unreachable": "Can't reach the server. Check your connection and try again."
@@ -341,7 +342,8 @@
     "nextDue": "Next review: {{time}}",
     "pendingSync_one": "{{count}} result is saved on this device and will sync when you're online.",
     "pendingSync_other": "{{count}} results are saved on this device and will sync when you're online.",
-    "done": "Done"
+    "done": "Done",
+    "title": "Review"
   },
   "forgot": {
     "title": "Reset password",

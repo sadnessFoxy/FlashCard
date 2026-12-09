@@ -24,9 +24,7 @@ export function Badge({
   const { bg, fg } = tones[tone];
   return (
     <View style={[styles.badge, { backgroundColor: bg }]} testID={testID}>
-      {icon ? (
-        <Icon name={icon} size={12} color={fg} strokeWidth={2.2} />
-      ) : null}
+      {icon ? <Icon name={icon} size={13} color={fg} weight="bold" /> : null}
       <Text style={[styles.text, { color: fg }]} numberOfLines={1}>
         {label}
       </Text>

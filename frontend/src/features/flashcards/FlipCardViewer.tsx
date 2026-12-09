@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Animated,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,12 +11,10 @@ import {
 
 import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
+import { nativeDriver, useReducedMotion } from "../../theme/motion";
 import { colors, fontSize, radius, shadow, spacing } from "../../theme/tokens";
 import type { Flashcard } from "./api";
 import { shuffle } from "./shuffle";
-
-const FLIP_MS = 380;
-const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 /** One card face: label on top, the text centred and scrollable when long. */
 function Face({
@@ -76,13 +73,19 @@ export function FlipCardViewer({ cards }: { cards: Flashcard[] }) {
     if (index >= order.length) setIndex(Math.max(0, order.length - 1));
   }, [index, order.length]);
 
+  const reduced = useReducedMotion();
   useEffect(() => {
-    Animated.timing(turn, {
+    if (reduced) {
+      turn.setValue(flipped ? 1 : 0);
+      return;
+    }
+    Animated.spring(turn, {
       toValue: flipped ? 1 : 0,
-      duration: FLIP_MS,
-      useNativeDriver: USE_NATIVE_DRIVER,
+      speed: 14,
+      bounciness: 5,
+      useNativeDriver: nativeDriver,
     }).start();
-  }, [flipped, turn]);
+  }, [flipped, turn, reduced]);
 
   const card = order[index];
   if (!card) return null;

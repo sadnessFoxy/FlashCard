@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { EmptyState } from "../../components/ui/EmptyState";
 import { Dialog } from "../../components/feedback/Dialog";
 import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
@@ -184,12 +185,12 @@ export function DocumentsTab({ spaceId }: { spaceId: string }) {
       )}
 
       {items.length === 0 ? (
-        <View style={styles.center} testID="documents-empty">
-          <Text style={styles.emptyTitle}>{t("documents.emptyTitle")}</Text>
-          <Text style={styles.muted}>
-            {t("documents.emptyHint", { mb: MAX_MB })}
-          </Text>
-        </View>
+        <EmptyState
+          icon="document"
+          title={t("documents.emptyTitle")}
+          hint={t("documents.emptyHint", { mb: MAX_MB })}
+          testID="documents-empty"
+        />
       ) : (
         <View style={styles.list}>
           {items.map((doc) => (
@@ -250,7 +251,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingVertical: spacing.xl,
   },
-  emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
   body: { color: colors.text, fontSize: fontSize.md, lineHeight: 22 },
   list: { gap: 10 },

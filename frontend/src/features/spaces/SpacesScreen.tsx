@@ -10,10 +10,13 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { FadeIn } from "../../components/motion/FadeIn";
+import { ActionSheet } from "../../components/ui/ActionSheet";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Icon } from "../../components/ui/Icon";
+import { IconButton } from "../../components/ui/IconButton";
 import {
   colors,
   fontSize,
@@ -56,6 +59,7 @@ export function SpacesScreen() {
   const [creating, setCreating] = useState(false);
   const [renaming, setRenaming] = useState<Space | null>(null);
   const [deleting, setDeleting] = useState<Space | null>(null);
+  const [acting, setActing] = useState<Space | null>(null);
 
   const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString(i18n.language);
@@ -98,58 +102,52 @@ export function SpacesScreen() {
         keyExtractor={(s) => s.id}
         contentContainerStyle={styles.list}
         renderItem={({ item, index }) => (
-          <Card style={styles.card} testID={`space-${item.id}`}>
-            <Pressable
-              accessibilityRole="link"
-              onPress={() =>
-                router.push({
-                  pathname: "/spaces/[id]",
-                  params: { id: item.id },
-                })
-              }
-              style={styles.cardMain}
-            >
-              <SpaceIcon index={index} />
-              <View style={styles.cardText}>
-                <Text style={styles.cardTitle} numberOfLines={2}>
-                  {item.name}
-                </Text>
-                <Text style={styles.meta}>
-                  {t("spaces.documentCount", { count: item.document_count })}
-                  {" · "}
-                  {t("spaces.updatedAt", { date: formatDate(item.updated_at) })}
-                </Text>
-                {item.due_card_count > 0 ? (
-                  <View style={styles.badges}>
-                    <Badge
-                      label={t("spaces.dueCount", {
-                        count: item.due_card_count,
-                      })}
-                      tone="due"
-                      icon="cards"
-                    />
-                  </View>
-                ) : null}
-              </View>
-              <Icon name="chevronRight" size={20} color={colors.textMuted} />
-            </Pressable>
-            <View style={styles.cardActions}>
+          <FadeIn index={index}>
+            <Card style={styles.card} testID={`space-${item.id}`}>
               <Pressable
-                accessibilityRole="button"
-                onPress={() => setRenaming(item)}
-                hitSlop={6}
+                accessibilityRole="link"
+                onPress={() =>
+                  router.push({
+                    pathname: "/spaces/[id]",
+                    params: { id: item.id },
+                  })
+                }
+                style={styles.cardMain}
               >
-                <Text style={styles.link}>{t("spaces.rename")}</Text>
+                <SpaceIcon index={index} />
+                <View style={styles.cardText}>
+                  <Text style={styles.cardTitle} numberOfLines={2}>
+                    {item.name}
+                  </Text>
+                  <Text style={styles.meta}>
+                    {t("spaces.documentCount", { count: item.document_count })}
+                    {" · "}
+                    {t("spaces.updatedAt", {
+                      date: formatDate(item.updated_at),
+                    })}
+                  </Text>
+                  {item.due_card_count > 0 ? (
+                    <View style={styles.badges}>
+                      <Badge
+                        label={t("spaces.dueCount", {
+                          count: item.due_card_count,
+                        })}
+                        tone="due"
+                        icon="cards"
+                      />
+                    </View>
+                  ) : null}
+                </View>
               </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => setDeleting(item)}
-                hitSlop={6}
-              >
-                <Text style={styles.linkDanger}>{t("common.delete")}</Text>
-              </Pressable>
-            </View>
-          </Card>
+              <IconButton
+                icon="more"
+                variant="plain"
+                label={t("spaces.optionsFor", { name: item.name })}
+                onPress={() => setActing(item)}
+                testID={`space-${item.id}-more`}
+              />
+            </Card>
+          </FadeIn>
         )}
       />
     );
@@ -173,6 +171,28 @@ export function SpacesScreen() {
         />
       )}
 
+      <ActionSheet
+        visible={acting !== null}
+        title={acting?.name}
+        cancelLabel={t("common.cancel")}
+        onClose={() => setActing(null)}
+        testID="space-actions"
+        actions={[
+          {
+            label: t("spaces.rename"),
+            icon: "edit",
+            onPress: () => setRenaming(acting),
+            testID: "space-rename",
+          },
+          {
+            label: t("common.delete"),
+            icon: "trash",
+            destructive: true,
+            onPress: () => setDeleting(acting),
+            testID: "space-delete",
+          },
+        ]}
+      />
       <SpaceNameDialog
         visible={creating}
         mode="create"
@@ -227,8 +247,13 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   list: { gap: spacing.md, paddingBottom: spacing.md },
-  card: { gap: spacing.md },
-  cardMain: { alignItems: "center", flexDirection: "row", gap: 14 },
+  card: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: spacing.xs,
+    paddingRight: spacing.sm,
+  },
+  cardMain: { alignItems: "center", flex: 1, flexDirection: "row", gap: 14 },
   spaceIcon: {
     alignItems: "center",
     borderRadius: radius.md + 2,
@@ -240,11 +265,4 @@ const styles = StyleSheet.create({
   cardTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "700" },
   meta: { color: colors.textMuted, fontSize: fontSize.sm },
   badges: { flexDirection: "row", marginTop: spacing.xs },
-  cardActions: { flexDirection: "row", gap: spacing.lg, paddingLeft: 62 },
-  link: { color: colors.primary, fontSize: fontSize.sm, fontWeight: "600" },
-  linkDanger: {
-    color: colors.danger,
-    fontSize: fontSize.sm,
-    fontWeight: "600",
-  },
 });

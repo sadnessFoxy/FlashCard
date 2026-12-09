@@ -67,11 +67,7 @@ export function ProfileScreen() {
             <Text style={styles.email} numberOfLines={1} testID="profile-email">
               {user?.email}
             </Text>
-            <Badge
-              label={t("profile.verified")}
-              tone="success"
-              icon="check"
-            />
+            <Badge label={t("profile.verified")} tone="success" icon="check" />
           </View>
         </View>
       </Card>

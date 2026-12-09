@@ -1,33 +1,54 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, fontSize, radius, shadow } from "../../theme/tokens";
+import { Icon, type IconName } from "./Icon";
 
-/** Pill-shaped tab switcher (space tabs, login/register). */
+/**
+ * Pill-shaped tab switcher (space tabs, login/register). With icons, each tab stacks
+ * the icon over a short label so four tabs fit a phone without truncating.
+ */
 export function SegmentedTabs<T extends string>({
   options,
   value,
   onChange,
   testID,
 }: {
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; icon?: IconName }[];
   value: T;
   onChange: (value: T) => void;
   testID?: string;
 }) {
+  const stacked = options.some((o) => o.icon);
   return (
     <View style={styles.track} accessibilityRole="tablist" testID={testID}>
       {options.map((o) => {
         const on = o.value === value;
+        const color = on ? colors.primary : colors.textMuted;
         return (
           <Pressable
             key={o.value}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
-            style={[styles.tab, on && styles.tabOn]}
+            style={[
+              styles.tab,
+              stacked && styles.tabStacked,
+              on && styles.tabOn,
+            ]}
             testID={testID ? `${testID}-${o.value}` : undefined}
           >
-            <Text style={[styles.text, on && styles.textOn]} numberOfLines={1}>
+            {o.icon ? (
+              <Icon
+                name={o.icon}
+                size={18}
+                color={color}
+                weight={on ? "fill" : "regular"}
+              />
+            ) : null}
+            <Text
+              style={[styles.text, stacked && styles.textSmall, { color }]}
+              numberOfLines={1}
+            >
               {o.label}
             </Text>
           </Pressable>
@@ -51,9 +72,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     minHeight: 40,
-    paddingHorizontal: 6,
+    paddingHorizontal: 4,
   },
+  tabStacked: { gap: 2, minHeight: 52, paddingVertical: 6 },
   tabOn: { backgroundColor: colors.surface, ...shadow },
-  text: { color: colors.textMuted, fontSize: fontSize.sm, fontWeight: "600" },
-  textOn: { color: colors.primary },
+  text: { fontSize: fontSize.sm, fontWeight: "600" },
+  textSmall: { fontSize: fontSize.xs },
 });

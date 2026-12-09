@@ -8,7 +8,7 @@ export const colors = {
   text: "#17212B",
   textMuted: "#5B6671",
   textLabel: "#3A4651",
-  border: "#E4DFD5",
+  border: "#E8E4DB",
   inputBorder: "#8B949C",
   surface: "#ffffff",
   surfaceMuted: "#ECE9E2",
@@ -56,9 +56,9 @@ export const fontSize = {
 /** Soft card shadow (web and iOS; Android uses elevation). */
 export const shadow = {
   shadowColor: "#17212B",
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.06,
-  shadowRadius: 2,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.05,
+  shadowRadius: 10,
   elevation: 1,
 } as const;
 

@@ -141,5 +141,9 @@ const styles = StyleSheet.create({
   message: { alignItems: "center", flexDirection: "row", gap: spacing.sm },
   messageText: { color: colors.textMuted, flex: 1, fontSize: fontSize.sm },
   error: { color: colors.danger },
-  muted: { color: colors.textMuted, fontSize: fontSize.sm, textAlign: "center" },
+  muted: {
+    color: colors.textMuted,
+    fontSize: fontSize.sm,
+    textAlign: "center",
+  },
 });

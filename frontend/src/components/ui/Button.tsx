@@ -1,4 +1,6 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+
+import { AnimatedPressable } from "../motion/AnimatedPressable";
 
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import { Icon, type IconName } from "./Icon";
@@ -65,18 +67,14 @@ export function Button({
   const inactive = disabled || loading;
   const look = LOOK[variant];
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityState={{ disabled: inactive, busy: loading }}
       onPress={onPress}
       disabled={inactive}
       testID={testID}
-      style={({ pressed }) => [
-        styles.base,
-        look.box,
-        pressed && styles.pressed,
-        inactive && styles.inactive,
-      ]}
+      style={[styles.base, look.box, inactive && styles.inactive]}
+      pressedStyle={styles.pressed}
     >
       {loading ? (
         <ActivityIndicator color={look.text} />
@@ -91,7 +89,7 @@ export function Button({
           ) : null}
         </>
       )}
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -105,7 +103,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     paddingHorizontal: 18,
   },
-  pressed: { opacity: 0.85 },
+  pressed: { opacity: 0.9 },
   inactive: { opacity: 0.55 },
   label: { fontSize: fontSize.md, fontWeight: "600" },
 });

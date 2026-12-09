@@ -149,7 +149,8 @@
     "documentCount_one": "{{count}} tài liệu",
     "documentCount_other": "{{count}} tài liệu",
     "dueCount_one": "{{count}} thẻ cần ôn",
-    "dueCount_other": "{{count}} thẻ cần ôn"
+    "dueCount_other": "{{count}} thẻ cần ôn",
+    "optionsFor": "Tùy chọn cho {{name}}"
   },
   "splash": {
     "unreachable": "Không kết nối được tới máy chủ. Hãy kiểm tra mạng rồi thử lại."
@@ -341,7 +342,8 @@
     "nextDue": "Lần ôn kế tiếp: {{time}}",
     "pendingSync_one": "{{count}} kết quả đang lưu trên máy, sẽ đồng bộ khi có mạng.",
     "pendingSync_other": "{{count}} kết quả đang lưu trên máy, sẽ đồng bộ khi có mạng.",
-    "done": "Xong"
+    "done": "Xong",
+    "title": "Ôn tập"
   },
   "forgot": {
     "title": "Đặt lại mật khẩu",

@@ -12,7 +12,9 @@ import {
 } from "react-native";
 
 import { Button } from "../../components/ui/Button";
-import { colors, fontSize, radius, spacing } from "../../theme/tokens";
+import { FadeIn } from "../../components/motion/FadeIn";
+import { ProgressBar } from "../../components/ui/ProgressBar";
+import { colors, fontSize, radius, shadow, spacing } from "../../theme/tokens";
 import type { ReviewGrade } from "./api";
 import { ReviewSummary } from "./ReviewSummary";
 import { useReviewSession } from "./useReviewSession";
@@ -61,27 +63,33 @@ export function ReviewScreen({
   } else {
     body = (
       <>
-        <Text style={styles.muted} testID="review-progress">
-          {t("review.progress", {
-            current: session.index + 1,
-            total: session.queue.length,
-          })}
-        </Text>
-        <View style={styles.card}>
+        <View style={styles.progress}>
+          <Text style={styles.muted} testID="review-progress">
+            {t("review.progress", {
+              current: session.index + 1,
+              total: session.queue.length,
+            })}
+          </Text>
+          <ProgressBar value={session.index / session.queue.length} />
+        </View>
+        {/* Keyed by card: each new card slides in. */}
+        <FadeIn key={card.id} style={styles.card}>
+          <Text style={styles.side}>{t("cards.study.question")}</Text>
           <Text style={styles.front} testID="review-front">
             {card.front}
           </Text>
           {session.flipped ? (
-            <>
+            <FadeIn style={styles.answer}>
               <View style={styles.divider} />
+              <Text style={styles.side}>{t("cards.study.answer")}</Text>
               <Text style={styles.back} testID="review-back">
                 {card.back}
               </Text>
-            </>
+            </FadeIn>
           ) : null}
-        </View>
+        </FadeIn>
         {session.flipped ? (
-          <View style={styles.grades}>
+          <FadeIn style={styles.grades}>
             <Text style={styles.muted}>{t("review.howWell")}</Text>
             <View style={styles.gradeRow}>
               {GRADES.map(({ grade: g, variant }) => (
@@ -95,10 +103,11 @@ export function ReviewScreen({
                 </View>
               ))}
             </View>
-          </View>
+          </FadeIn>
         ) : (
           <Button
             label={t("review.flip")}
+            icon="refresh"
             onPress={flip}
             testID="review-flip"
           />
@@ -116,6 +125,10 @@ export function ReviewScreen({
           onPress={leave}
           testID="screen-back"
         />
+        <Text style={styles.title} accessibilityRole="header">
+          {t("review.title")}
+        </Text>
+        <View style={styles.topBarSpacer} />
       </View>
       {body}
     </ScrollView>
@@ -123,7 +136,24 @@ export function ReviewScreen({
 }
 
 const styles = StyleSheet.create({
-  topBar: { alignSelf: "stretch", flexDirection: "row" },
+  topBar: { alignItems: "center", alignSelf: "stretch", flexDirection: "row" },
+  topBarSpacer: { width: 44 },
+  title: {
+    color: colors.text,
+    flex: 1,
+    fontSize: fontSize.lg,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  progress: { gap: spacing.sm },
+  side: {
+    color: colors.primary,
+    fontSize: fontSize.xs,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
+  },
+  answer: { gap: spacing.md },
   container: {
     alignSelf: "center",
     gap: spacing.lg,
@@ -137,13 +167,14 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: radius.lg,
+    borderRadius: radius.lg + 4,
     borderWidth: 1,
-    gap: spacing.lg,
-    minHeight: 220,
+    gap: spacing.md,
+    minHeight: 240,
     padding: spacing.xl,
+    ...shadow,
   },
-  front: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
+  front: { color: colors.text, fontSize: fontSize.xl, fontWeight: "600" },
   divider: { backgroundColor: colors.border, height: 1 },
   back: { color: colors.text, fontSize: fontSize.md, lineHeight: 22 },
   grades: { gap: spacing.sm },

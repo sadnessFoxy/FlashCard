@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/errors";
 import { Button } from "../../components/ui/Button";
+import { ActionSheet } from "../../components/ui/ActionSheet";
+import type { IconName } from "../../components/ui/Icon";
 import { IconButton } from "../../components/ui/IconButton";
 import { SegmentedTabs } from "../../components/ui/SegmentedTabs";
 import { colors, fontSize, spacing } from "../../theme/tokens";
@@ -17,6 +19,13 @@ import { DeleteSpaceDialog, SpaceNameDialog } from "./SpaceDialogs";
 
 const TABS = ["documents", "chat", "cards", "quizzes"] as const;
 export type SpaceTab = (typeof TABS)[number];
+
+const TAB_ICONS: Record<SpaceTab, IconName> = {
+  documents: "document",
+  chat: "message",
+  cards: "cards",
+  quizzes: "quiz",
+};
 
 export function isSpaceTab(value: unknown): value is SpaceTab {
   return TABS.includes(value as SpaceTab);
@@ -91,38 +100,39 @@ export function SpaceDetailScreen({ id, initialTab, conversationId }: Props) {
         <IconButton
           icon="more"
           label={t("spaces.options")}
-          onPress={() => setMenuOpen((v) => !v)}
+          onPress={() => setMenuOpen(true)}
           testID="space-options"
         />
       </View>
 
-      {menuOpen ? (
-        <View style={styles.menu} testID="space-menu">
-          <Button
-            label={t("spaces.rename")}
-            variant="secondary"
-            icon="edit"
-            onPress={() => {
-              setMenuOpen(false);
-              setRenaming(true);
-            }}
-          />
-          <Button
-            label={t("common.delete")}
-            variant="danger"
-            icon="trash"
-            onPress={() => {
-              setMenuOpen(false);
-              setDeleting(true);
-            }}
-          />
-        </View>
-      ) : null}
+      <ActionSheet
+        visible={menuOpen}
+        title={space.data.name}
+        cancelLabel={t("common.cancel")}
+        onClose={() => setMenuOpen(false)}
+        testID="space-menu"
+        actions={[
+          {
+            label: t("spaces.rename"),
+            icon: "edit",
+            onPress: () => setRenaming(true),
+            testID: "space-rename",
+          },
+          {
+            label: t("common.delete"),
+            icon: "trash",
+            destructive: true,
+            onPress: () => setDeleting(true),
+            testID: "space-delete",
+          },
+        ]}
+      />
 
       <SegmentedTabs
         options={TABS.map((key) => ({
           value: key,
           label: t(`spaces.tabs.${key}`),
+          icon: TAB_ICONS[key],
         }))}
         value={tab}
         onChange={setTab}
@@ -191,7 +201,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     textAlign: "center",
   },
-  menu: { flexDirection: "row", gap: spacing.md, justifyContent: "flex-end" },
   muted: {
     color: colors.textMuted,
     fontSize: fontSize.md,

@@ -1,15 +1,13 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
+import { EmptyState } from "../../components/ui/EmptyState";
+import { FadeIn } from "../../components/motion/FadeIn";
 import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { Icon } from "../../components/ui/Icon";
 import { colors, fontSize, radius, spacing } from "../../theme/tokens";
 import type { Deck } from "./api";
 import { DeckNameDialog } from "./DeckNameDialog";
@@ -51,33 +49,44 @@ export function DecksTab({ spaceId }: { spaceId: string }) {
       ) : null}
       <Button
         label={t("cards.newDeck")}
-        variant={totalDue > 0 ? "secondary" : "primary"}
+        icon="plus"
+        variant={totalDue > 0 ? "outline" : "primary"}
         onPress={() => setCreating(true)}
         testID="decks-create"
       />
       {decks.data.items.length === 0 ? (
-        <View style={styles.empty} testID="decks-empty">
-          <Text style={styles.emptyTitle}>{t("cards.emptyTitle")}</Text>
-          <Text style={styles.muted}>{t("cards.emptyHint")}</Text>
-        </View>
+        <EmptyState
+          icon="cards"
+          title={t("cards.emptyTitle")}
+          hint={t("cards.emptyHint")}
+          testID="decks-empty"
+        />
       ) : (
-        decks.data.items.map((deck) => (
-          <Pressable
-            key={deck.id}
-            style={styles.row}
-            accessibilityRole="button"
-            onPress={() => openDeck(deck)}
-            testID={`deck-${deck.id}`}
-          >
-            <Text style={styles.name}>{deck.name}</Text>
-            <Text style={styles.muted}>
-              {t("cards.cardCount", { count: deck.card_count })}
-              {" · "}
-              {deck.due_count > 0
-                ? t("cards.dueCount", { count: deck.due_count })
-                : t("cards.nothingDue")}
-            </Text>
-          </Pressable>
+        decks.data.items.map((deck, index) => (
+          <FadeIn key={deck.id} index={index}>
+            <Card
+              style={styles.row}
+              onPress={() => openDeck(deck)}
+              testID={`deck-${deck.id}`}
+            >
+              <View style={styles.deckIcon}>
+                <Icon name="cards" size={22} color={colors.primary} />
+              </View>
+              <View style={styles.rowText}>
+                <Text style={styles.name} numberOfLines={2}>
+                  {deck.name}
+                </Text>
+                <Text style={styles.muted}>
+                  {t("cards.cardCount", { count: deck.card_count })}
+                  {" · "}
+                  {deck.due_count > 0
+                    ? t("cards.dueCount", { count: deck.due_count })
+                    : t("cards.nothingDue")}
+                </Text>
+              </View>
+              <Icon name="chevronRight" size={18} color={colors.textMuted} />
+            </Card>
+          </FadeIn>
         ))
       )}
 
@@ -97,23 +106,20 @@ export function DecksTab({ spaceId }: { spaceId: string }) {
 const styles = StyleSheet.create({
   container: { gap: spacing.md },
   muted: { color: colors.textMuted, fontSize: fontSize.sm },
-  empty: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    borderStyle: "dashed",
-    borderWidth: 1,
-    gap: spacing.sm,
-    padding: spacing.xxl,
-  },
-  emptyTitle: { color: colors.text, fontSize: fontSize.lg, fontWeight: "600" },
   row: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    gap: spacing.xs,
+    alignItems: "center",
+    flexDirection: "row",
+    gap: spacing.md,
     padding: spacing.md,
   },
+  deckIcon: {
+    alignItems: "center",
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.md,
+    height: 44,
+    justifyContent: "center",
+    width: 44,
+  },
+  rowText: { flex: 1, gap: 2 },
   name: { color: colors.text, fontSize: fontSize.md, fontWeight: "600" },
 });

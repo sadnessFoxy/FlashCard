@@ -4,7 +4,6 @@ import {
   render,
   screen,
   waitFor,
-  within,
 } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 
@@ -156,9 +155,8 @@ describe("SpacesScreen", () => {
     rename.mockResolvedValue(space("Mới", "a"));
     renderWithQuery(<SpacesScreen />);
 
-    fireEvent.press(
-      within(await screen.findByTestId("space-a")).getByText("Đổi tên"),
-    );
+    fireEvent.press(await screen.findByTestId("space-a-more"));
+    fireEvent.press(screen.getByTestId("space-rename"));
     fireEvent.changeText(screen.getByTestId("space-name-input"), "Mới");
     fireEvent.press(screen.getByTestId("space-name-save"));
 
@@ -175,9 +173,8 @@ describe("SpacesScreen", () => {
     });
     renderWithQuery(<SpacesScreen />);
 
-    fireEvent.press(
-      within(await screen.findByTestId("space-a")).getByText("Xóa"),
-    );
+    fireEvent.press(await screen.findByTestId("space-a-more"));
+    fireEvent.press(screen.getByTestId("space-delete"));
     expect(screen.getByText(/sẽ bị xóa vĩnh viễn/)).toBeTruthy();
     expect(remove).not.toHaveBeenCalled();
 
@@ -191,9 +188,8 @@ describe("SpacesScreen", () => {
     list.mockResolvedValue([space("Tạm", "a")]);
     renderWithQuery(<SpacesScreen />);
 
-    fireEvent.press(
-      within(await screen.findByTestId("space-a")).getByText("Xóa"),
-    );
+    fireEvent.press(await screen.findByTestId("space-a-more"));
+    fireEvent.press(screen.getByTestId("space-delete"));
     fireEvent.press(screen.getByText("Hủy"));
 
     expect(remove).not.toHaveBeenCalled();

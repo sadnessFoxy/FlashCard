@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { FadeIn } from "../../components/motion/FadeIn";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "../../components/ui/Button";
@@ -100,15 +101,13 @@ export function LoginScreen() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.brand}>
-          <LogoMark size={44} />
-          <View>
-            <Text style={styles.title} accessibilityRole="header">
-              {t("common.appName")}
-            </Text>
-            <Text style={styles.subtitle}>{t("auth.tagline")}</Text>
-          </View>
-        </View>
+        <FadeIn style={styles.brand}>
+          <LogoMark size={64} />
+          <Text style={styles.title} accessibilityRole="header">
+            {t("common.appName")}
+          </Text>
+          <Text style={styles.subtitle}>{t("auth.tagline")}</Text>
+        </FadeIn>
 
         <SegmentedTabs
           options={(["login", "register"] as const).map((m) => ({
@@ -209,21 +208,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg + 4,
     paddingBottom: spacing.xl,
     paddingTop: 36,
+    // Centred on tall screens; scrolls when the keyboard takes the space.
+    flexGrow: 1,
+    justifyContent: "center",
     width: "100%",
   },
   brand: {
     alignItems: "center",
-    flexDirection: "row",
-    gap: spacing.md,
-    marginBottom: spacing.sm,
+    gap: spacing.xs,
+    marginBottom: spacing.md,
   },
   title: {
-    color: colors.primaryPressed,
-    fontSize: 26,
+    color: colors.text,
+    fontSize: fontSize.xxl,
     fontWeight: "700",
-    letterSpacing: -0.3,
+    letterSpacing: -0.5,
+    marginTop: spacing.sm,
   },
-  subtitle: { color: colors.textMuted, fontSize: 14 },
+  subtitle: {
+    color: colors.textMuted,
+    fontSize: fontSize.md,
+    textAlign: "center",
+  },
   form: { gap: spacing.lg },
   hint: { color: colors.textMuted, fontSize: fontSize.sm },
   formError: {

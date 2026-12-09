@@ -16,6 +16,7 @@ function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
         name={name}
         size={22}
         color={focused ? colors.primary : colors.textMuted}
+        weight={focused ? "fill" : "regular"}
       />
     </View>
   );
@@ -38,6 +39,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        animation: "fade",
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: styles.bar,
@@ -71,6 +73,7 @@ const styles = StyleSheet.create({
   bar: {
     backgroundColor: colors.surface,
     borderTopColor: colors.border,
+    elevation: 0,
     height: 72,
     paddingBottom: 10,
     paddingTop: 8,

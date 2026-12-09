@@ -16,7 +16,7 @@
 
 | Đề xuất | Lợi ích | Công sức | Tài khoản/tiền |
 |---|---|---|---|
-| Header bảo mật ở Caddy: CSP, HSTS, X-Frame-Options, Referrer-Policy | Chặn nhúng trang, giảm rủi ro XSS | S | Không |
+| ✅ Header bảo mật ở Caddy: CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy | Chặn nhúng trang, giảm rủi ro XSS | Xong | Không |
 | Xác thực hai bước (mã TOTP qua app Authenticator) cho admin, tùy chọn cho người dùng | Lộ mật khẩu admin vẫn chưa vào được | M | Không |
 | Danh sách thiết bị đang đăng nhập trong Hồ sơ, đăng xuất từng thiết bị; email báo khi đăng nhập ở thiết bị mới | Người dùng tự phát hiện bị chiếm tài khoản | M | Không |
 | Chặn email dùng một lần (mailinator, temp-mail…) khi đăng ký | Bớt tài khoản rác ngay từ đầu | S | Không |
@@ -46,17 +46,20 @@ Dùng `react-native-reanimated` (chạy mượt 60 khung hình, có sẵn trong 
 
 | Hiệu ứng | Ở đâu | Công sức |
 |---|---|---|
-| Lật thẻ 3D có độ nảy | Học và ôn thẻ | S |
+| ✅ Lật thẻ 3D có độ nảy; thẻ ôn tập trượt vào, đáp án hiện dần | Học và ôn thẻ | Xong |
 | Vuốt thẻ để chấm (trái: Quên, phải: Nhớ, lên: Dễ) kèm rung nhẹ | Ôn tập | M |
 | Khung xương (skeleton) thay vòng xoay khi tải | Mọi danh sách | S |
 | Chữ câu trả lời hiện mượt, chip trích dẫn bật ra | Hỏi đáp | S |
+| ✅ Phản hồi khi nhấn (thu nhỏ nhẹ) cho nút và thẻ; danh sách hiện lần lượt; menu tác vụ trượt từ dưới lên; chuyển màn trượt ngang, đổi tab mờ dần | Toàn app | Xong |
 | Vòng tiến độ chạy số, pháo giấy khi ôn xong hoặc trắc nghiệm đạt 100% | Kết quả ôn, kết quả trắc nghiệm | S |
 | Chuyển màn có phần tử nối tiếp (thẻ bộ thẻ mở rộng thành màn chi tiết) | Danh sách → chi tiết | M |
 | Thanh tab có vạch trượt theo tab đang chọn | Không gian, chi tiết bộ thẻ | S |
 
 ## 5. Bộ biểu tượng và nhận diện riêng
 
-Hiện app dùng bộ biểu tượng nét tự vẽ trong `Icon.tsx` và một logo đơn giản. Chưa có biểu tượng app, màn khởi động và favicon, trong khi bản Android **bắt buộc** phải có.
+✅ **Đã làm:** giao diện chuyển sang bộ icon **Phosphor** (một họ nét thống nhất, kiểu tô khi đang chọn), qua `Icon.tsx` nên đổi bộ icon chỉ sửa một file. Tab trong không gian có icon, trạng thái trống có hình minh họa, menu "⋯" thay cho các link Đổi tên/Xóa.
+
+Còn thiếu: biểu tượng app, màn khởi động và favicon, trong khi bản Android **bắt buộc** phải có.
 
 Đề xuất bộ **FlashCard Symbols**:
 - **Quy cách:** lưới 24 px, nét 1,75 px, đầu nét bo tròn, góc bo 2 px. Có một chấm tròn màu xanh mòng két lặp lại ở góc, lấy từ logo, để nhận ra ngay là của FlashCard.
