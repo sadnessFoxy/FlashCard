@@ -44,9 +44,15 @@ if [[ ! -f "$ENV_FILE" ]]; then
   default_site="${ip//./-}.sslip.io"
   read -r -p "Web address [${default_site}]: " site < /dev/tty
   site="${site:-$default_site}"
-  read -r -p "Your email (certificate notices, Resend account email): " email < /dev/tty
+  read -r -p "Your email (HTTPS certificate notices): " email < /dev/tty
   read -r -s -p "Gemini API key (hidden): " gemini < /dev/tty; echo
-  read -r -s -p "Resend API key (hidden, Enter to skip for now): " resend < /dev/tty; echo
+  # Sign-up needs an emailed code, so mail must reach everyone: Gmail does without a domain.
+  read -r -p "Gmail address that sends the app's emails (Enter to skip for now): " gmail < /dev/tty
+  gmail_password=""
+  if [[ -n "$gmail" ]]; then
+    read -r -s -p "Gmail app password, 16 letters (hidden): " gmail_password < /dev/tty; echo
+    gmail_password="${gmail_password// /}"
+  fi
   rand() { openssl rand -hex "$1"; }
   umask 077
   cat > "$ENV_FILE" <<EOF
@@ -62,14 +68,13 @@ S3_BUCKET_NAME=flashcard
 S3_ACCESS_KEY=$(rand 12)
 S3_SECRET_KEY=$(rand 24)
 
-# Email through Resend (https://resend.com). Without your own domain Resend only
-# delivers to your own account email (docs/DEPLOY_ORACLE.md).
-SMTP_HOST=smtp.resend.com
+# Email through Gmail with an app password (docs/DEPLOY_ORACLE.md, step 4).
+SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USE_TLS=true
-SMTP_USERNAME=resend
-SMTP_PASSWORD=${resend}
-SMTP_FROM_EMAIL=onboarding@resend.dev
+SMTP_USERNAME=${gmail}
+SMTP_PASSWORD=${gmail_password}
+SMTP_FROM_EMAIL=${gmail}
 
 # Google sign-in (optional, docs/SETUP_GOOGLE.md)
 GOOGLE_CLIENT_IDS=

@@ -4,7 +4,7 @@ Kết quả: app chạy 24/7 tại một địa chỉ dạng `https://152-67-1-2
 
 Code và cấu hình đã có sẵn trong repo (`infra/deploy/`) và đã được thử chạy đủ trên Docker. Phần dưới đây là việc chỉ bạn làm được, vì cần tài khoản của bạn. Tổng thời gian khoảng 45 phút.
 
-**Cần chuẩn bị:** thẻ ngân hàng (Visa hoặc Mastercard) để Oracle xác minh (không trừ tiền), khóa Gemini (đang có trong `backend/.env`), một email của bạn.
+**Cần chuẩn bị:** thẻ ngân hàng (Visa hoặc Mastercard) để Oracle xác minh (không trừ tiền), khóa Gemini (đang có trong `backend/.env`), một Gmail để app gửi thư (nên là Gmail riêng cho app).
 
 ---
 
@@ -42,11 +42,12 @@ Mặc định Oracle chỉ cho kết nối SSH. Mở thêm cổng web:
    - IP Protocol **TCP**, Destination Port **443**
    - IP Protocol **UDP**, Destination Port **443**
 
-## Bước 4. Lấy khóa gửi email Resend (3 phút)
-1. Vào https://resend.com → đăng ký **bằng chính email bạn sẽ dùng để đăng nhập app**.
-2. **API Keys** → **Create API Key**, quyền *Sending access* → chép khóa (dạng `re_...`).
+## Bước 4. Lấy mật khẩu ứng dụng Gmail (3 phút)
+Người đăng ký phải nhập mã gửi qua email, nên app cần gửi được thư cho mọi người. Gmail làm được việc này miễn phí (khoảng 500 thư mỗi ngày).
+1. Đăng nhập Gmail sẽ dùng để gửi thư, bật **xác minh 2 bước**: https://myaccount.google.com/signinoptions/twosv
+2. Tạo **mật khẩu ứng dụng**: https://myaccount.google.com/apppasswords → đặt tên `FlashCard` → chép dãy 16 chữ.
 
-> Chưa có tên miền, Resend chỉ gửi được thư tới email của bạn. Vì vậy app tạm **không bắt xác minh email trước khi tải tài liệu**; người khác vẫn dùng được, chỉ chưa nhận được thư (mã xác minh, quên mật khẩu). Xem mục "Khi có tên miền".
+> Nếu bạn đã làm việc này cho bản chạy trên máy (`4. Dung Gmail gui email.cmd`), dùng lại đúng Gmail và mật khẩu ứng dụng đó.
 
 ## Bước 5. Cài app lên máy ảo (5 phút làm, 15 phút chờ)
 Trên máy bạn, mở **PowerShell**:
@@ -66,14 +67,15 @@ git clone https://github.com/sadnessFoxy/FlashCard.git flashcard
 cd flashcard
 sudo bash infra/deploy/setup.sh
 ```
-Script hỏi 4 câu:
+Script hỏi 5 câu (dán trong cửa sổ SSH bằng chuột phải):
 
 | Câu hỏi | Trả lời |
 |---|---|
 | Web address | Nhấn **Enter** (dùng địa chỉ sslip.io tự tạo từ IP) |
-| Your email | Email của bạn (trùng email Resend) |
+| Your email | Email của bạn (để nhận thông báo chứng chỉ HTTPS) |
 | Gemini API key | Dán khóa Gemini (chữ không hiện ra là bình thường) |
-| Resend API key | Dán khóa `re_...` |
+| Gmail address | Gmail ở bước 4 |
+| Gmail app password | Dán mật khẩu ứng dụng 16 chữ |
 
 Script tự cài Docker, mở tường lửa, tạo mật khẩu ngẫu nhiên cho database và kho file, dựng app và đặt lịch sao lưu hằng ngày. Lần đầu mất 10 đến 20 phút. Cuối cùng nó in ra địa chỉ web.
 
@@ -112,8 +114,7 @@ sudo docker compose exec -T postgres pg_restore -U flashcard -d flashcard --clea
 ## Khi có tên miền (tùy chọn, khoảng 1 đến 3 USD/năm)
 1. Trỏ tên miền (ví dụ `app.ten-mien.xyz`) về IP máy ảo (bản ghi **A**).
 2. Trong `infra/deploy/.env`: đổi `SITE_ADDRESS=app.ten-mien.xyz`.
-3. Trong Resend: **Domains** → thêm tên miền, làm theo hướng dẫn DNS; rồi đổi `SMTP_FROM_EMAIL=noreply@ten-mien.xyz`. Tài khoản đăng ký bằng email phải nhập mã xác minh mới dùng được app, nên cần gửi được email tới mọi người (tên miền riêng hoặc Gmail như docs/RUN_APP.md).
-4. `sudo bash infra/deploy/update.sh`.
+3. `sudo bash infra/deploy/update.sh`.
 
 ## Bật đăng nhập Google trên bản mạng
 Làm theo docs/SETUP_GOOGLE.md, thêm địa chỉ `https://...sslip.io` vào *Authorized JavaScript origins* và *redirect URIs*. Sau đó điền `GOOGLE_CLIENT_IDS` và `GOOGLE_WEB_CLIENT_ID` trong `infra/deploy/.env` rồi chạy `update.sh`. Phải dựng lại vì client ID được gắn vào bản web lúc dựng.
