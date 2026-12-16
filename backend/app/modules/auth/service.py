@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.exceptions import (
     AccountBlockedError,
+    DisposableEmailError,
     EmailUnavailableError,
     InvalidCredentialsError,
     InvalidRefreshTokenError,
@@ -31,6 +32,7 @@ from app.core.security import (
     password_needs_rehash,
     verify_password,
 )
+from app.modules.auth.disposable_email import is_disposable
 from app.modules.auth.email import normalize_email
 from app.modules.auth.models import AuthIdentity, RefreshToken
 from app.modules.auth.password_policy import check_password
@@ -80,6 +82,9 @@ class AuthService:
         )
         if status.blocked:
             raise TooManyAttemptsError(status.retry_after_seconds)
+
+        if is_disposable(email):
+            raise DisposableEmailError()
 
         problem = check_password(password, email)
         if problem is not None:

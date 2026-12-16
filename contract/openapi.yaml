@@ -123,7 +123,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "422":
-          description: "`VALIDATION_ERROR`, or `WEAK_PASSWORD` with `reason`."
+          description: "`VALIDATION_ERROR`, `DISPOSABLE_EMAIL` (throwaway inbox service), or `WEAK_PASSWORD` with `reason`."
           content:
             application/json:
               schema:

@@ -171,6 +171,11 @@ class EmailUnavailableError(AppError):
         )
 
 
+class DisposableEmailError(AppError):
+    def __init__(self) -> None:
+        super().__init__("DISPOSABLE_EMAIL", "Throwaway email addresses are not accepted", 422)
+
+
 class WeakPasswordError(AppError):
     def __init__(self, reason: str) -> None:
         super().__init__(

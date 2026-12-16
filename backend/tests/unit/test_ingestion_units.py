@@ -205,9 +205,7 @@ def test_per_minute_429_with_gemini_billing_wording_is_still_rate_limited() -> N
         [
             {
                 "@type": "type.googleapis.com/google.rpc.QuotaFailure",
-                "violations": [
-                    {"quotaId": "EmbedContentInputTokensPerModelPerMinute-FreeTier"}
-                ],
+                "violations": [{"quotaId": "EmbedContentInputTokensPerModelPerMinute-FreeTier"}],
             },
             {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "41s"},
         ],

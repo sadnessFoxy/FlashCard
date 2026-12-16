@@ -39,7 +39,8 @@
         "too_common": "This password is too common, choose another",
         "same_as_email": "Password can't be the same as your email"
       },
-      "invalidCode": "That code is wrong or has expired. Check it or send a new one."
+      "invalidCode": "That code is wrong or has expired. Check it or send a new one.",
+      "disposableEmail": "Throwaway email addresses are not accepted. Use an inbox you read (Gmail, Outlook…) to get the verification code."
     },
     "google": {
       "button": "Continue with Google",

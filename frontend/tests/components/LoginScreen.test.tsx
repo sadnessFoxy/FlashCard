@@ -158,6 +158,19 @@ describe("sign up", () => {
     expect(await screen.findByText(/quá phổ biến/)).toBeTruthy();
   });
 
+  it("asks for a real inbox when the email is a throwaway one", async () => {
+    mockedRegister.mockRejectedValue(
+      new ApiError("DISPOSABLE_EMAIL", "x", 422),
+    );
+
+    fill("an@mailinator.com", "correct horse battery", "correct horse battery");
+    submit();
+
+    expect(
+      await screen.findByText(/Không nhận email dùng một lần/),
+    ).toBeTruthy();
+  });
+
   it("uses the generic message for an existing email", async () => {
     mockedRegister.mockRejectedValue(
       new ApiError("EMAIL_UNAVAILABLE", "x", 409),

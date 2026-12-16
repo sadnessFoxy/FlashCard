@@ -12,6 +12,8 @@ export function authErrorMessage(error: unknown, t: TFunction): string {
       return t("auth.errors.accountBlocked");
     case "EMAIL_UNAVAILABLE":
       return t("auth.errors.emailUnavailable");
+    case "DISPOSABLE_EMAIL":
+      return t("auth.errors.disposableEmail");
     case "WEAK_PASSWORD":
       return t(
         `auth.errors.weakPassword.${error.details.reason ?? "too_short"}`,

@@ -51,7 +51,7 @@ Tất cả nằm trong tag `auth`, viết vào `contract/openapi.yaml` trước 
 
 | Endpoint | Phương thức | Yêu cầu | Phản hồi | Mã lỗi |
 |---|---|---|---|---|
-| `/v1/auth/register` | POST | `{email, password, locale?}` + header `X-Client-Platform` | 201 `AuthSession` | 422 `VALIDATION_ERROR`, 422 `WEAK_PASSWORD` (kèm `reason`), 409 `EMAIL_UNAVAILABLE`, 429 `TOO_MANY_ATTEMPTS` |
+| `/v1/auth/register` | POST | `{email, password, locale?}` + header `X-Client-Platform` | 201 `AuthSession` | 422 `VALIDATION_ERROR`, 422 `WEAK_PASSWORD` (kèm `reason`), 422 `DISPOSABLE_EMAIL` (email dùng một lần), 409 `EMAIL_UNAVAILABLE`, 429 `TOO_MANY_ATTEMPTS` |
 | `/v1/auth/login` | POST | `{email, password}` + `X-Client-Platform` | 200 `AuthSession` | 401 `INVALID_CREDENTIALS`, 403 `ACCOUNT_BLOCKED`, 429 `TOO_MANY_ATTEMPTS` |
 | `/v1/auth/refresh` | POST | Mobile: `{refresh_token}`; web: cookie | 200 `AuthSession` (token mới, token cũ hết hiệu lực) | 401 `INVALID_REFRESH_TOKEN`, 403 `ACCOUNT_BLOCKED` |
 | `/v1/auth/logout` | POST | Mobile: `{refresh_token}`; web: cookie | 204 | Luôn 204 (token sai cũng vậy) |

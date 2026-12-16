@@ -39,7 +39,8 @@
         "too_common": "Mật khẩu này quá phổ biến, hãy chọn mật khẩu khác",
         "same_as_email": "Mật khẩu không được trùng với email"
       },
-      "invalidCode": "Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại hoặc gửi mã mới."
+      "invalidCode": "Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại hoặc gửi mã mới.",
+      "disposableEmail": "Không nhận email dùng một lần. Hãy dùng email bạn vẫn đọc thư (Gmail, Outlook…) để nhận mã xác minh."
     },
     "google": {
       "button": "Tiếp tục với Google",

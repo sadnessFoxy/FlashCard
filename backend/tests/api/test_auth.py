@@ -124,6 +124,15 @@ async def test_register_rejects_password_equal_to_email_local_part(client: Async
     assert response.json()["reason"] == "same_as_email"
 
 
+@pytest.mark.parametrize("email", ["a@mailinator.com", "a@Box.YopMail.com"])
+async def test_register_refuses_disposable_email(client: AsyncClient, email: str) -> None:
+    response = await register(client, email=email)
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "DISPOSABLE_EMAIL"
+    assert await scalar("SELECT count(*) FROM users") == 0
+
+
 async def test_register_existing_email_is_generic_and_creates_nothing(client: AsyncClient) -> None:
     await register(client)
 

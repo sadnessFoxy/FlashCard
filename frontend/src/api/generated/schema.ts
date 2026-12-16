@@ -1943,7 +1943,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `VALIDATION_ERROR`, or `WEAK_PASSWORD` with `reason`. */
+            /** @description `VALIDATION_ERROR`, `DISPOSABLE_EMAIL` (throwaway inbox service), or `WEAK_PASSWORD` with `reason`. */
             422: {
                 headers: {
                     [name: string]: unknown;

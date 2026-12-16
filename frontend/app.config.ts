@@ -1,5 +1,8 @@
 import { ExpoConfig, ConfigContext } from "expo/config";
 
+// Cream page colour of the app, behind the icon and splash logo.
+const BRAND_BACKGROUND = "#F6F4EF";
+
 const APP_ENV = process.env.APP_ENV ?? "development";
 
 const envConfig = {
@@ -46,6 +49,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: env.slug,
   version: "1.0.0",
   orientation: "portrait",
+  icon: "./assets/images/icon.png",
   userInterfaceStyle: "automatic",
   assetBundlePatterns: ["**/*"],
   ios: {
@@ -55,15 +59,29 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: env.androidPackage,
+    adaptiveIcon: {
+      foregroundImage: "./assets/images/adaptive-icon.png",
+      backgroundColor: BRAND_BACKGROUND,
+    },
     // Test builds only: not submitted to Google Play
   },
   web: {
     bundler: "metro",
+    favicon: "./assets/images/favicon.png",
   },
   plugins: [
     "expo-router",
     "expo-secure-store",
     "expo-localization",
+    [
+      "expo-splash-screen",
+      {
+        image: "./assets/images/splash-icon.png",
+        imageWidth: 160,
+        resizeMode: "contain",
+        backgroundColor: BRAND_BACKGROUND,
+      },
+    ],
     [
       "expo-dev-client",
       {
